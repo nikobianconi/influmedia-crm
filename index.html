@@ -120,6 +120,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradi
 .pill.active.f-grey{background:rgba(127,140,141,.15);border-color:var(--grey);color:var(--grey)}
 .pill.active.f-blue{background:rgba(52,152,219,.15);border-color:var(--blue);color:var(--blue)}
 .pill.active.f-purple{background:rgba(155,89,182,.15);border-color:var(--purple);color:var(--purple)}
+.pill.active.f-conv{background:var(--green);border-color:var(--green);color:#fff}
 .btn-primary{background:var(--coral);color:white;border:none;border-radius:8px;padding:9px 18px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s,transform .15s;white-space:nowrap}
 .btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px)}
 .sort-sel{background:var(--dark2);border:1px solid var(--border);border-radius:8px;color:var(--cream);font-size:12px;padding:7px 10px;outline:none;cursor:pointer;font-family:'Barlow',sans-serif}
@@ -151,6 +152,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradi
 .b-blue{background:rgba(52,152,219,.15);color:var(--blue);border:1px solid rgba(52,152,219,.25)}.b-blue .badge-dot{background:var(--blue)}
 .b-purple{background:rgba(155,89,182,.15);color:var(--purple);border:1px solid rgba(155,89,182,.25)}.b-purple .badge-dot{background:var(--purple)}
 .b-grey{background:rgba(127,140,141,.15);color:var(--grey);border:1px solid rgba(127,140,141,.25)}.b-grey .badge-dot{background:var(--grey)}
+.b-conv{background:var(--green);color:#fff;border:1px solid var(--green)}.b-conv .badge-dot{background:#fff}
 .b-teal{background:rgba(17,103,118,.2);color:var(--teal-light);border:1px solid rgba(17,103,118,.3)}
 .tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;margin:1px;font-family:'Barlow Condensed',sans-serif}
 .tag-ads{background:rgba(52,152,219,.2);color:#5dade2;border:1px solid rgba(52,152,219,.2)}
@@ -2234,6 +2236,7 @@ select.lead-inline-st option{color:#0F172A;background:#fff;text-transform:none;f
 /* Mode jour adaptations */
 [data-theme="day"] .stat-hero-card{background:#FFFFFF;border:1px solid rgba(15,23,42,.08);box-shadow:0 1px 3px rgba(15,23,42,.05)}
 [data-theme="day"] .stat-hero-card .value{color:#0F172A}
+[data-theme="day"] .stat-hero-card .label,[data-theme="day"] .stat-hero-card .sub{color:#475569} /* 28/11/2026 : libellés lisibles en thème jour */
 [data-theme="day"] .level-card{background:linear-gradient(135deg,rgba(17,103,118,.06) 0%,rgba(212,175,55,.06) 100%);border:1px solid rgba(15,23,42,.08)}
 [data-theme="day"] .level-rank{color:#0F172A}
 [data-theme="day"] .level-bar{background:rgba(15,23,42,.06)}
@@ -3085,7 +3088,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <h2 id="prospModalTitle">🎯 Nouveau prospect</h2>
     <div class="fg-row">
       <div class="fg"><label>Prospect *</label><input id="p_name" placeholder="Ex: OuiGlass Suisse"></div>
-      <div class="fg"><label>Statut *</label><select id="p_status"><option>A prospecter</option><option>R1 à venir</option><option>R2 à venir</option><option>Devis signé</option><option>Accord verbal</option><option>blocage</option></select></div>
+      <div class="fg"><label>Statut *</label><select id="p_status"><option>A prospecter</option><option>R1 à venir</option><option>R2 à venir</option><option>Devis signé</option><option>Accord verbal</option><option>Client converti</option><option>blocage</option></select></div>
     </div>
     <div class="fg-row">
       <div class="fg"><label>Mois d'ouverture</label><select id="p_date"><option value="">—</option><option>JANVIER</option><option>FÉVRIER</option><option>MARS</option><option>AVRIL</option><option>MAI</option><option>JUIN</option><option>JUILLET</option><option>AOÛT</option><option>SEPTEMBRE</option><option>OCTOBRE</option><option>NOVEMBRE</option><option>DÉCEMBRE</option></select></div>
@@ -4105,7 +4108,7 @@ function importData(event){
 }
 
 const cStatusMap={'Prestations en cours':{cls:'b-green'},'En difficulté CA':{cls:'b-red'},'En pause':{cls:'b-pause'},'Fin de contrat':{cls:'b-orange'},'A venir':{cls:'b-grey'}};
-const pStatusMap={'A prospecter':{cls:'b-grey'},'R1 à venir':{cls:'b-blue'},'R2 à venir':{cls:'b-purple'},'Devis signé':{cls:'b-teal'},'Accord verbal':{cls:'b-green'},'blocage':{cls:'b-red'}};
+const pStatusMap={'A prospecter':{cls:'b-grey'},'R1 à venir':{cls:'b-blue'},'R2 à venir':{cls:'b-purple'},'Devis signé':{cls:'b-teal'},'Accord verbal':{cls:'b-green'},'Client converti':{cls:'b-conv'},'blocage':{cls:'b-red'}};
 const accompMap={'Com complète':'tag-com','Social média':'tag-social','Google Ads':'tag-ads','Meta Ads':'tag-meta','Création contenu':'tag-crea','Créa + community':'tag-crea'};
 
 function bdg(map,val){const c=map[val]||{cls:'b-grey'};return `<span class="badge ${c.cls}"><span class="badge-dot"></span>${val}</span>`;}
@@ -4286,8 +4289,8 @@ const NAV_MENU=[
     {id:'dashboard',label:'Dashboard',icon:'📊',pages:['dashboard']}
   ]},
   {id:'clients',label:'Clients',entries:[
-    {id:'clients',label:'Clients',icon:'👥',pages:['clients','fins','contacts','services']},
-    {id:'avis',label:'Avis Google',icon:'⭐',pages:['avis']}
+    {id:'clients',label:'Clients',icon:'👥',pages:['clients','fins','contacts','services']}
+    // « Avis Google » retiré du menu le 28/11/2026 (demande de Niko) : page et données gardées, hors menu
   ]},
   {id:'production',label:'Production',entries:[
     {id:'todo',label:'To-Do',icon:'✅',pages:['todo','agenda','trips','cnotes'],badge:'navTodoBadge'}
@@ -4295,7 +4298,10 @@ const NAV_MENU=[
   {id:'commerce',label:'Commerce',entries:[
     {id:'prospection',label:'Prospection',icon:'🎯',pages:['prospection','leads']},
     {id:'pipeline',label:'Pipeline Cial',icon:'📊',pages:['pipeline']},
-    {id:'stats',label:'Mes stats',icon:'🏆',pages:['leadstats','adshow']}
+    {id:'stats',label:'Mes stats',icon:'🏆',pages:['leadstats']}
+  ]},
+  {id:'detente',label:'Détente',entries:[
+    {id:'adshow',label:'AD Show Game',icon:'🎮',pages:['adshow']}
   ]},
   {id:'compte',label:'Compte',entries:[
     {id:'settings',label:'Mon compte & rôles',icon:'⚙️',pages:['settings']}
@@ -4634,6 +4640,7 @@ var PIPELINE_STAGES=[
   {id:'R2 à venir',label:'R2 à venir',color:'#e67e22'},
   {id:'Accord verbal',label:'Accord verbal',color:'#27ae60'},
   {id:'Signé',label:'Signé',color:'#116776'},
+  {id:'Client converti',label:'Client converti',color:'#2ecc71'},
   {id:'blocage',label:'Bloqué',color:'#c0392b'}
 ];
 function renderPipeline(){
@@ -4659,8 +4666,8 @@ function movePipeline(event,id,newStatus){
 function renderProspects(){
   const search=(document.getElementById('prospSearch')?.value||'').toLowerCase();
   const sort=document.getElementById('prospSortSel')?.value||'manual';
-  const statuses=['all','A prospecter','R1 à venir','R2 à venir','Devis signé','Accord verbal','blocage'];
-  const fCls={'all':'','A prospecter':'f-grey','R1 à venir':'f-blue','R2 à venir':'f-purple','Devis signé':'f-teal','Accord verbal':'f-green','blocage':'f-red'};
+  const statuses=['all','A prospecter','R1 à venir','R2 à venir','Devis signé','Accord verbal','Client converti','blocage'];
+  const fCls={'all':'','A prospecter':'f-grey','R1 à venir':'f-blue','R2 à venir':'f-purple','Devis signé':'f-teal','Accord verbal':'f-green','Client converti':'f-conv','blocage':'f-red'};
   document.getElementById('prospFilters').innerHTML=statuses.map(s=>{
     const act=prospFilter===s?'active '+(fCls[s]||''):'';
     const cnt=s==='all'?prospects.length:prospects.filter(p=>p.status===s).length;
@@ -4698,7 +4705,7 @@ function renderProspects(){
       <td>${tgs(p.solutions)}</td>
       <td>${p.ca?`<span style="color:var(--green);font-family:'Barlow Condensed',sans-serif;font-weight:700">~${p.ca.toLocaleString('fr-FR')} €</span>`:'<span style="color:var(--muted)">—</span>'}</td>
       <td style="max-width:140px;font-size:12px;color:var(--muted)">${escapeHtml(p.notes||'—')}</td>
-      <td><div class="actions-cell">${isAdmin()?`<button class="act-btn act-conv" onclick="convertToClient(${p.id})" title="Convertir en client ✅">✅</button>`:''}<button class="act-btn act-edit" onclick="editProspect(${p.id})" title="Modifier">✏️</button><button class="act-btn act-del" onclick="deleteProspect(${p.id})" title="Supprimer">✕</button></div></td>
+      <td><div class="actions-cell">${isAdmin()&&p.status!=='Client converti'?`<button class="act-btn act-conv" onclick="convertToClient(${p.id})" title="Convertir en client ✅">✅</button>`:''}<button class="act-btn act-edit" onclick="editProspect(${p.id})" title="Modifier">✏️</button><button class="act-btn act-del" onclick="deleteProspect(${p.id})" title="Supprimer">✕</button></div></td>
     </tr>`;
   }).join('');
 }
@@ -4748,10 +4755,14 @@ function pDragDrop(e,targetId){
 
 function convertToClient(id){
   const p=prospects.find(p=>p.id===id);
+  if(!p) return;
+  if(p.status==='Client converti'){ toast(`${p.name} est déjà un client converti`); return; }
   if(!confirm(`Convertir "${p.name}" en client actif ?`)) return;
   const months={};MONTHS.forEach(m=>months[m]=0);
   clients.push({id:nextClientId(),name:p.name,status:'Prestations en cours',ca:p.ca||0,prel:'',accomp:p.solutions||[],months,notes:`Converti depuis prospection (${p.date||''})`});
-  prospects=prospects.filter(x=>x.id!==id);
+  // 28/11/2026 : le prospect reste dans la liste, au statut « Client converti » (historique de la prospection)
+  p.status='Client converti';
+  p.convertedAt=todayISO();
   saveData();renderProspects();renderClients();renderDashboard();
   toast(`✅ ${p.name} ajouté aux clients !`);
 }
@@ -4773,7 +4784,7 @@ function renderDashboard(){
   const nActifs=clients.filter(isActive).length;
   const nAvenir=clients.filter(c=>c.status==='A venir').length;
   const due=late.reduce((s,c)=>s+amountDue(c),0);
-  const prospEnCours=prospects.filter(p=>p.status!=='blocage');
+  const prospEnCours=prospects.filter(p=>p.status!=='blocage'&&p.status!=='Client converti');
   const prospSigned=prospects.filter(p=>p.status==='Devis signé'||p.status==='Accord verbal').length;
   document.getElementById('kpiGrid').innerHTML=`
     <div class="kpi k-green"><div class="kpi-icon">💰</div><div class="kpi-val">${caTotal.toLocaleString('fr-FR')} €</div><div class="kpi-label">CA mensuel HT</div><div class="kpi-sub">${diffHtml}</div></div>
@@ -4786,7 +4797,7 @@ function renderDashboard(){
   const maxCa=top[0]?.ca||1;
   document.getElementById('topClients').innerHTML=top.map(c=>`<div class="ca-bar"><div class="ca-bar-label"><span class="nm">${escapeHtml(c.name)}</span><span class="vl">${(c.ca||0).toLocaleString('fr-FR')} €</span></div><div class="ca-bar-track"><div class="ca-bar-fill" style="width:${Math.round((c.ca||0)/maxCa*100)}%"></div></div></div>`).join('');
 
-  const funnelData=[{l:'A prospecter',c:'var(--grey)',s:'A prospecter'},{l:'R1 à venir',c:'var(--blue)',s:'R1 à venir'},{l:'R2 à venir',c:'var(--purple)',s:'R2 à venir'},{l:'Devis signé',c:'var(--teal-light)',s:'Devis signé'},{l:'Accord verbal',c:'var(--green)',s:'Accord verbal'},{l:'Blocage',c:'var(--red)',s:'blocage'}];
+  const funnelData=[{l:'A prospecter',c:'var(--grey)',s:'A prospecter'},{l:'R1 à venir',c:'var(--blue)',s:'R1 à venir'},{l:'R2 à venir',c:'var(--purple)',s:'R2 à venir'},{l:'Devis signé',c:'var(--teal-light)',s:'Devis signé'},{l:'Accord verbal',c:'var(--green)',s:'Accord verbal'},{l:'Client converti',c:'var(--green)',s:'Client converti'},{l:'Blocage',c:'var(--red)',s:'blocage'}];
   document.getElementById('funnelChart').innerHTML=funnelData.map(f=>{const cnt=prospects.filter(p=>p.status===f.s).length;return `<div class="funnel-item"><div class="funnel-label"><div class="funnel-dot" style="background:${f.c}"></div>${f.l}</div><div class="funnel-count" style="color:${f.c}">${cnt}</div></div>`;}).join('');
 
   document.getElementById('payTitle').textContent=`📅 Suivi paiements — ${CUR_MF} ${CUR_Y}`;
@@ -9418,8 +9429,28 @@ function currentLevel(total){
   return {cur, next};
 }
 
+// 28/11/2026 : l'admin (Niko) peut afficher les stats & trophées de Nicolas, le commercial
+let statsViewOwner = null; // null = mes stats
+function statsViewMembers(){
+  if(!isAdmin()) return [];
+  const seen={}, out=[];
+  const pool=[].concat(typeof commerceMembers==='function'?commerceMembers():[], typeof getCommercialMembers==='function'?getCommercialMembers():[]);
+  pool.forEach(m=>{ if(m&&m.id&&m.id!==currentUser.id&&!seen[m.id]){ seen[m.id]=1; out.push(m); } });
+  return out;
+}
+function setStatsViewOwner(id){ statsViewOwner = (id && id!==currentUser.id) ? id : null; renderLeadStats(); }
 function renderLeadStats(){
-  const my = myLeads();
+  const viewMembers = statsViewMembers();
+  if(statsViewOwner && !viewMembers.some(m=>m.id===statsViewOwner)) statsViewOwner=null;
+  const viewing = statsViewOwner ? viewMembers.find(m=>m.id===statsViewOwner) : null;
+  const vName = viewing ? memberFirstName(viewing.id) : '';
+  const my = viewing ? leads.filter(l=>l.owner===viewing.id) : myLeads();
+  const pageTitle = document.querySelector('#tab-leadstats .page-title span');
+  if(pageTitle) pageTitle.textContent = viewing ? `Stats & trophées de ${vName}` : 'Mes stats & trophées';
+  const viewPillsHtml = viewMembers.length ? `<div class="filter-pills" style="margin:0 0 16px">
+      <button class="pill ${viewing?'':'active'}" onclick="setStatsViewOwner(null)">🏆 Mes stats</button>
+      ${viewMembers.map(m=>`<button class="pill ${viewing&&viewing.id===m.id?'active':''}" onclick="setStatsViewOwner('${m.id}')">📊 Stats ${escapeHtml(memberFirstName(m.id))}</button>`).join('')}
+    </div>` : '';
   const signed = my.filter(l=>l.status==='signe' && l.signDate);
   const total = signed.length;
   const now = new Date();
@@ -9459,9 +9490,9 @@ function renderLeadStats(){
 
   // Trend vs mois précédent
   const trend = curMonthCount - prevMonthCount;
-  const trendHtml = trend>0 ? `<span style="color:#fff;font-weight:700">↑ +${trend} vs mois dernier</span>`
-                   : trend<0 ? `<span style="color:#fff;font-weight:700">↓ ${trend} vs mois dernier</span>`
-                   : `<span style="color:#fff;font-weight:700">= idem mois dernier</span>`;
+  const trendHtml = trend>0 ? `<span style="color:inherit;font-weight:700">↑ +${trend} vs mois dernier</span>`
+                   : trend<0 ? `<span style="color:inherit;font-weight:700">↓ ${trend} vs mois dernier</span>`
+                   : `<span style="color:inherit;font-weight:700">= idem mois dernier</span>`;
 
   // Niveau
   const {cur:lvl, next} = currentLevel(total);
@@ -9513,7 +9544,7 @@ function renderLeadStats(){
         <span class="icon">⭐</span>
         <div class="label">Meilleur mois</div>
         <div class="value">${allTimeBest}</div>
-        <div class="sub">${allTimeBest>0?'record à battre !':'à toi de poser le 1ᵉʳ jalon'}</div>
+        <div class="sub">${allTimeBest>0?'record à battre !':(viewing?'aucun signé pour l\'instant':'à toi de poser le 1ᵉʳ jalon')}</div>
       </div>
     </div>
   `;
@@ -9534,7 +9565,7 @@ function renderLeadStats(){
 
   const barsHtml = `
     <div class="stat-chart-card">
-      <div class="stat-chart-title">📊 Mes signatures sur 12 mois</div>
+      <div class="stat-chart-title">📊 ${viewing?'Signatures de '+escapeHtml(vName):'Mes signatures'} sur 12 mois</div>
       <div class="stat-bars">
         ${buckets.map(b=>{
           const h = b.count===0 ? 3 : Math.max(8, Math.round((b.count/maxCount)*180));
@@ -9553,7 +9584,7 @@ function renderLeadStats(){
 
   const trophyHtml = `
     <div class="stat-chart-card">
-      <div class="stat-chart-title">🎖️ Mes trophées (${trophies.filter(t=>t.unlocked).length}/${trophies.length})</div>
+      <div class="stat-chart-title">🎖️ ${viewing?'Trophées de '+escapeHtml(vName):'Mes trophées'} (${trophies.filter(t=>t.unlocked).length}/${trophies.length})</div>
       <div class="trophy-grid">
         ${trophies.map(t=>`<div class="trophy ${t.unlocked?'unlocked':''}" title="${t.unlocked?'Débloqué ✓':'À débloquer'}">
           <span class="ic">${t.ic}</span>
@@ -9566,18 +9597,18 @@ function renderLeadStats(){
 
   const recentHtml = `
     <div class="recent-signed">
-      <h3>🤝 Mes derniers signés</h3>
+      <h3>🤝 ${viewing?'Derniers signés de '+escapeHtml(vName):'Mes derniers signés'}</h3>
       ${recent.length ? recent.map(l=>{
         const d=new Date(l.signDate+'T00:00:00');
         const dStr=d.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
         const presta=l.prestation?` · ${l.prestation}`:'';
         return `<div class="recent-row"><div><span class="co">${escapeHtml(l.company||'?')}</span><span style="color:var(--muted);font-size:12px">${escapeHtml(presta)}</span></div><span class="date">✓ ${dStr}</span></div>`;
-      }).join('') : `<div class="recent-empty">Aucun contrat signé pour l'instant.<br><br>Mets <strong>"✅ Signé"</strong> + une date de finalisation sur un lead → il apparaîtra ici 🚀</div>`}
+      }).join('') : (viewing ? `<div class="recent-empty">${escapeHtml(vName)} n'a pas encore de contrat signé dans ses leads.</div>` : `<div class="recent-empty">Aucun contrat signé pour l'instant.<br><br>Mets <strong>"✅ Signé"</strong> + une date de finalisation sur un lead → il apparaîtra ici 🚀</div>`)}
     </div>
   `;
 
   const teamHtml = renderTeamLeaderboard();
-  document.getElementById('leadStatsBody').innerHTML = teamHtml + heroHtml + levelHtml + barsHtml + trophyHtml + recentHtml;
+  document.getElementById('leadStatsBody').innerHTML = viewPillsHtml + teamHtml + heroHtml + levelHtml + barsHtml + trophyHtml + recentHtml;
 }
 
 // Listener pour fermer l'overlay quand un jeu (dans l'iframe) le demande
@@ -10742,7 +10773,7 @@ function toast(msg){const el=document.getElementById('toast');el.textContent=msg
 document.querySelectorAll('.app .overlay').forEach(o=>document.body.appendChild(o));
 const M_NATIVE={home:1,menu:1,clients:1,fins:1,contacts:1,todo:1,agenda:1,trips:1,cnotes:1,prospection:1,leads:1};
 const M_GROUPS=[
-  {k:'clients', pages:['clients','fins','contacts','services','avis']},
+  {k:'clients', pages:['clients','fins','contacts','services']},
   {k:'todo',    pages:['todo','agenda','trips','cnotes']},
   {k:'commerce',pages:['prospection','leads','pipeline','leadstats']}
 ];
@@ -10969,7 +11000,7 @@ function mScreenHome(){
   }
   const urgent=mUrgentMine().sort((a,b)=>(a.due||'').localeCompare(b.due||'')).slice(0,5);
   const teamPres=teamMembers.map(m=>{const st=(agenda[m.id]||{})[tk];return {m,info:AGENDA_STATUS.find(s=>s.k===st)};});
-  const sc=['clients','leads','prospection','agenda','trips','cnotes','avis','dashboard','pipeline','contacts'].filter(mAllowed).slice(0,8);
+  const sc=['clients','leads','prospection','agenda','trips','cnotes','dashboard','pipeline','contacts'].filter(mAllowed).slice(0,8);
   const nextTrips=(typeof trips!=='undefined'?trips:[]).filter(t=>t.status==='confirmed'||t.status==='planned').slice(0,3);
   return `${kpis}
     <div class="m-card">
@@ -11063,7 +11094,7 @@ function mListContacts(){
 // ── PROSPECTION (admin) ──
 function mSetProspFilter(k){ mProspFilter=k; mRenderScreen(); }
 function mScreenProsp(){
-  const sts=['A prospecter','R1 à venir','R2 à venir','Devis signé','Accord verbal','blocage'];
+  const sts=['A prospecter','R1 à venir','R2 à venir','Devis signé','Accord verbal','Client converti','blocage'];
   const fl=[{k:'all',l:'Tous',n:prospects.length}].concat(sts.map(s=>({k:s,l:s,n:prospects.filter(p=>p.status===s).length})).filter(f=>f.n));
   return mSearchBox('prospection','Rechercher un prospect…')+mFilterChips(fl,mProspFilter,'mSetProspFilter')+`<div class="m-list" id="mList">${mListProsp()}</div>`;
 }
