@@ -2714,6 +2714,18 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- ═══════════════════════════════════════════════════════════════
      DÉTENTE — AD SHOW GAME (Flappy spermato)
      ═══════════════════════════════════════════════════════════════ -->
+<div id="tab-hoops" class="tab-content">
+  <div class="page-header">
+    <div class="page-title">🏀 <span>INFLU HOOPS</span></div>
+  </div>
+  <div style="max-width:680px;margin:30px auto;padding:34px 26px;border-radius:22px;text-align:center;background:linear-gradient(180deg,#116776 0%,#13707F 58%,#2F4E57 58.2%,#2F4E57 100%);color:#fff;box-shadow:0 20px 40px -20px rgba(11,74,85,.7)">
+    <div style="font-family:'Avenir Next','Nunito',sans-serif;font-weight:900;font-size:44px;line-height:1;letter-spacing:.5px;text-shadow:0 4px 0 #0B4A55">INFLU HOOPS</div>
+    <p style="margin:10px 0 22px;font-weight:700;font-size:15px;opacity:.9">Choisis Léonie, Nicolas, Marina ou Niko. 60 secondes pour battre le record de l’agence.</p>
+    <button type="button" onclick="launchHoops()" style="display:inline-block;margin:0 auto;background:#FF5F5F;color:#FFFFFF;border:0;padding:14px 38px;font-size:17px;border-radius:99px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #C94545">▶ Jouer</button>
+    <p style="margin:18px 0 0;font-size:12px;opacity:.75">Panier : 2 pts · Panier direct sans toucher le cercle ni la planche : 3 pts · Record gardé sur cet appareil</p>
+  </div>
+</div>
+
 <div id="tab-adshow" class="tab-content">
   <div class="page-header">
     <div class="page-title">🏆 <span>AD Show Game</span></div>
@@ -4278,6 +4290,7 @@ const NAV_PAGES={
   leads:{icon:'🚀',label:'Leads prospects'},
   leadstats:{icon:'🏆',label:'Mes stats & trophées'},
   adshow:{icon:'🎮',label:'AD Show Game'},
+  hoops:{icon:'🏀',label:'INFLU HOOPS'},
   settings:{icon:'⚙️',label:'Mon compte & rôles'},
   tasks:{icon:'📌',label:'Tâches & Relances (archive)'}
 };
@@ -4301,7 +4314,8 @@ const NAV_MENU=[
     {id:'stats',label:'Mes stats',icon:'🏆',pages:['leadstats']}
   ]},
   {id:'detente',label:'Détente',entries:[
-    {id:'adshow',label:'AD Show Game',icon:'🎮',pages:['adshow']}
+    {id:'adshow',label:'AD Show Game',icon:'🎮',pages:['adshow']},
+    {id:'hoops',label:'INFLU HOOPS',icon:'🏀',pages:['hoops']}
   ]},
   {id:'compte',label:'Compte',entries:[
     {id:'settings',label:'Mon compte & rôles',icon:'⚙️',pages:['settings']}
@@ -9654,6 +9668,16 @@ let ADSHOW_GAME_B64 = ''; // le jeu est dans adshow-game.js, chargé à la deman
 
 function renderAdShow(){ /* HTML statique */ }
 
+function launchHoops(){
+  document.getElementById('hoops-overlay')?.remove();
+  const ov=document.createElement('div');
+  ov.id='hoops-overlay';
+  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#116776;display:flex;flex-direction:column';
+  ov.innerHTML=`<iframe id="hoopsFrame" title="INFLU HOOPS" src="influ-hoops.html?v=20261128d" allow="fullscreen" style="flex:1;width:100%;border:0;display:block"></iframe>
+    <button id="hoopsCloseBtn" style="position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:100000;background:rgba(255,255,255,.92);color:#116776;border:2px solid #116776;padding:8px 16px;border-radius:99px;font-weight:800;font-size:13px;cursor:pointer">✕ Retour au CRM</button>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#hoopsCloseBtn').onclick=()=>{ov.remove();toast('🏀 Retour au CRM');};
+}
 function launchAdShow(){
   if(!ADSHOW_GAME_B64 && window.ADSHOW_GAME_B64) ADSHOW_GAME_B64=window.ADSHOW_GAME_B64;
   if(!ADSHOW_GAME_B64){
@@ -10893,6 +10917,7 @@ function mGoTab(k,opts){
   opts=opts||{};
   if(k==='chat'){ if(typeof toggleChatWidget==='function'&&!chatWidgetOpen) toggleChatWidget(); return; }
   if(k==='adshow'){ if(typeof launchAdShow==='function') launchAdShow(); return; }
+  if(k==='hoops'){ if(typeof launchHoops==='function') launchHoops(); return; }
   if(!mAllowed(k)) k='home';
   const wantDesk=opts.desk?k:null;
   if((k!==mCurrentTab||wantDesk!==mForceDesk)&&!opts.noHist){
@@ -11024,7 +11049,7 @@ function mDateFr(iso){ if(!iso) return ''; const p=String(iso).slice(0,10).split
 function mScreenMenu(){
   const groups=NAV_MENU.map(g=>{
     const pages=[];
-    g.entries.forEach(e=>e.pages.forEach(p=>{ if(p!=='home'&&p!=='tasks'&&p!=='adshow'&&p!=='settings'&&mAllowed(p)&&pages.indexOf(p)===-1) pages.push(p); }));
+    g.entries.forEach(e=>e.pages.forEach(p=>{ if(p!=='home'&&p!=='tasks'&&p!=='adshow'&&p!=='hoops'&&p!=='settings'&&mAllowed(p)&&pages.indexOf(p)===-1) pages.push(p); }));
     return {label:g.label,pages};
   }).filter(g=>g.pages.length);
   const cloud=(document.getElementById('cloudStatus')||{}).textContent||'';
@@ -11034,6 +11059,7 @@ function mScreenMenu(){
       <button class="m-menu-item" onclick="mGoTab('settings')"><span class="ic">⚙️</span><span class="lb">Mon compte & rôles</span><span class="m-chev">›</span></button>
       <button class="m-menu-item" onclick="toggleTheme();renderMobile(true)"><span class="ic">🌗</span><span class="lb">Thème · ${theme}</span><span class="m-chev">⇄</span></button>
       ${mAllowed('adshow')?`<button class="m-menu-item" onclick="mGoTab('adshow')"><span class="ic">🎮</span><span class="lb">AD Show Game</span><span class="m-chev">▶</span></button>`:''}
+      ${mAllowed('hoops')?`<button class="m-menu-item" onclick="mGoTab('hoops')"><span class="ic">🏀</span><span class="lb">INFLU HOOPS</span><span class="m-chev">▶</span></button>`:''}
       <button class="m-menu-item danger" onclick="lockApp()"><span class="ic">🔒</span><span class="lb">Verrouiller la session</span><span class="m-chev"></span></button>
       ${cloud?`<div class="m-cloud">${mEsc(cloud.trim())}</div>`:''}
     </div>`;
