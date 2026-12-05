@@ -2687,6 +2687,90 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </div>
 
+
+<!-- ═══════════════════════════════════════════════════════════════
+     COMMERCE — Liste de Sam (prospection enrichie, 05/12/2026)
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="tab-samlist" class="tab-content">
+  <div class="page-header">
+    <div class="page-title">📬 <span>Liste de Sam</span> <small id="samWeek" style="font-size:13px;color:var(--muted);font-weight:600;margin-left:8px"></small></div>
+  </div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.5">
+    Chaque mardi, Sam dépose ici les entreprises à contacter, avec un message prêt pour chacune. Tu envoies toi-même (téléphone, Instagram, mail) : le SaaS n'envoie rien. « Message envoyé » crée le lead dans tes Leads.
+  </div>
+  <div class="toolbar">
+    <div class="search-box">
+      <span style="color:var(--muted)">🔍</span>
+      <input type="text" id="samSearch" placeholder="Rechercher entreprise, ville, secteur..." oninput="renderSamList()">
+    </div>
+    <div class="filter-pills" id="samOwnerFilters"></div>
+    <div class="filter-pills" id="samFilters"></div>
+  </div>
+  <div id="samKPIs" class="ux-kpis"></div>
+  <div class="ux-grid" id="samGrid"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     COMMERCE — Audits de site (Max-Audit, 05/12/2026)
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="tab-audits" class="tab-content">
+  <div class="page-header">
+    <div class="page-title">🔎 <span>Audits de site</span> <small id="auditsCount" style="font-size:13px;color:var(--muted);font-weight:600;margin-left:8px"></small></div>
+  </div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.5">
+    Les audits SEO de Max, prêts à montrer à un prospect ou à un client : la note, les 3 points à retenir et le rapport PDF.
+  </div>
+  <div class="dash-card" style="margin-bottom:14px">
+    <h3 style="margin-bottom:10px">➕ Demander un audit à Max</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="text" id="auditReqUrl" class="ux-input" placeholder="Adresse du site, ex. programme-forge.fr" style="flex:2 1 240px">
+      <input type="text" id="auditReqName" class="ux-input" placeholder="Nom de l'entreprise" style="flex:1 1 180px">
+      <button class="btn-primary" onclick="requestAudit()">Demander l'audit</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="search-box">
+      <span style="color:var(--muted)">🔍</span>
+      <input type="text" id="auditSearch" placeholder="Rechercher un site..." oninput="renderAudits()">
+    </div>
+    <div class="filter-pills" id="auditFilters"></div>
+  </div>
+  <div class="ux-grid" id="auditGrid"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PILOTAGE — Missions des agents (admin, 05/12/2026)
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="tab-missions" class="tab-content">
+  <div class="page-header">
+    <div class="page-title">🤖 <span>Missions des agents</span></div>
+    <div style="font-size:12px;color:var(--muted)" id="missionsUpdated"></div>
+  </div>
+  <div class="dash-card" style="margin-bottom:16px">
+    <h3 style="margin-bottom:10px">💬 Donner une mission à Alix</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start">
+      <textarea id="missionReqText" class="ux-input" rows="2" placeholder="Ex. : prépare le devis FORGE à 750 € HT, ou relance les leads intéressés de Nicolas" style="flex:1 1 320px;resize:vertical"></textarea>
+      <button class="btn-primary" onclick="sendMissionRequest()">Envoyer à Alix</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">Alix la reprend à sa prochaine passe et choisit le bon agent. Rien n'est envoyé, publié ni payé sans ton feu vert.</div>
+    <div id="missionReqList" style="margin-top:10px"></div>
+  </div>
+  <div class="ux-cols">
+    <div class="ux-col">
+      <div class="ux-col-title" style="color:var(--orange)">⏳ Attend ton feu vert <span id="mwCount"></span></div>
+      <div id="missionsWaiting"></div>
+    </div>
+    <div class="ux-col">
+      <div class="ux-col-title" style="color:var(--teal-light)">🗓 Planifiées</div>
+      <div id="missionsPlanned"></div>
+    </div>
+    <div class="ux-col">
+      <div class="ux-col-title" style="color:var(--green)">✅ Faites récemment</div>
+      <div id="missionsDone"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════════
      DÉTENTE — AD SHOW GAME (Flappy spermato)
      ═══════════════════════════════════════════════════════════════ -->
@@ -11919,5 +12003,312 @@ html[data-theme]:not([data-dap1]):not([data-dap2]) .av-status-badge{ font-size:1
   };
 })();
 </script>
+<style>
+/* ── Téléphone + thème Studio : le fond de l'appli recouvrait les pages « ordinateur »
+      (Pipeline, Stats, Dashboard…). On le rend transparent sur ces pages seulement. ── */
+@media (max-width:760px){
+  html[data-skin="studio"] body.m-desk #mApp{background:transparent!important}
+  html[data-skin="studio"][data-theme="day"] body.m-desk .main{background:var(--st-bg)!important}
+  html[data-skin="studio"][data-theme="night"] body.m-desk .main{background:var(--st-nbg)!important}
+}
+/* ── Liste de Sam · Audits · Missions agents (05/12/2026) ── */
+.ux-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.ux-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.ux-card{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ux-card.is-done{opacity:.62}
+.ux-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ux-card-title{font-weight:800;font-size:16px;color:var(--cream);line-height:1.25}
+.ux-card-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.ux-st{flex:none;font-size:11px;font-weight:800;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.ux-st.todo{background:rgba(17,103,118,.14);color:var(--teal-light)}
+.ux-st.sent{background:rgba(52,152,219,.14);color:var(--blue)}
+.ux-st.replied{background:rgba(46,204,113,.15);color:var(--green)}
+.ux-st.skipped{background:rgba(127,140,141,.15);color:var(--grey)}
+.ux-why{font-size:13px;color:var(--cream);line-height:1.5}
+.ux-msg{background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;color:var(--cream);white-space:pre-wrap}
+.ux-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ux-btn{display:inline-flex;white-space:nowrap;margin:0;flex:0 0 auto;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--cream);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;transition:transform .1s ease-out}
+.ux-btn:active{transform:scale(.97)}
+.ux-btn.ux-main{background:var(--teal);border-color:var(--teal);color:#fff}
+.ux-btn.ux-ghost{color:var(--muted)}
+.ux-input{background:var(--dark2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--cream);font-size:16px;font-family:inherit;min-width:0;box-sizing:border-box}
+.ux-empty{grid-column:1/-1;text-align:center;padding:34px 16px;color:var(--muted);font-size:13px;line-height:1.6;background:var(--dark2);border:1px dashed var(--border);border-radius:14px}
+.ux-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.ux-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ux-col-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:.3px}
+.ux-item{background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.ux-item.wait{border-color:rgba(243,156,18,.35);background:rgba(243,156,18,.06)}
+.ux-item-agent{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--teal-light)}
+.ux-item.wait .ux-item-agent{color:var(--orange)}
+.ux-item-what{font-size:14px;font-weight:700;color:var(--cream);line-height:1.35}
+.ux-item-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.ux-req{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--border);font-size:13px;color:var(--cream)}
+.ux-grade{flex:none;width:52px;height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;color:#fff;line-height:1}
+.ux-grade b{font-size:22px}.ux-grade span{font-size:11px;opacity:.9;margin-top:2px}
+.ux-points{margin:0;padding-left:18px;font-size:13px;color:var(--cream);line-height:1.55}
+</style>
+<script>
+// ╔══════════════════════════════════════════════════════════════
+// ║ Liste de Sam · Audits de site · Missions des agents (05/12/2026)
+// ║ Les agents déposent leurs données depuis le Chrome de Niko
+// ║ (Storage.set → synchro Firestore). Le SaaS n'envoie rien lui-même.
+// ╚══════════════════════════════════════════════════════════════
+(function(){
+  ['influ_sam_list','influ_audits','influ_missions','influ_mission_requests'].forEach(k=>{ if(SYNC_KEYS.indexOf(k)===-1) SYNC_KEYS.push(k); });
+  Object.assign(NAV_PAGES,{
+    samlist:{icon:'📬',label:'Liste de Sam'},
+    audits:{icon:'🔎',label:'Audits de site'},
+    missions:{icon:'🤖',label:'Missions agents'}
+  });
+  ['samlist','audits','missions'].forEach(p=>{ if(ADMIN_TABS.indexOf(p)===-1) ADMIN_TABS.push(p); });
+  ['samlist','audits'].forEach(p=>{ if(COMMERCE_TABS.indexOf(p)===-1) COMMERCE_TABS.push(p); });
+  const pil=NAV_MENU.find(g=>g.id==='pilotage');
+  if(pil&&!pil.entries.find(e=>e.id==='missions')) pil.entries.push({id:'missions',label:'Missions agents',icon:'🤖',pages:['missions'],badge:'navMissionBadge'});
+  const com=NAV_MENU.find(g=>g.id==='commerce');
+  if(com){
+    const pr=com.entries.find(e=>e.id==='prospection');
+    if(pr&&pr.pages.indexOf('samlist')===-1) pr.pages.push('samlist');
+    if(!com.entries.find(e=>e.id==='audits')) com.entries.splice(1,0,{id:'audits',label:'Audits de site',icon:'🔎',pages:['audits']});
+  }
+  // Appli téléphone : la Liste de Sam rejoint les pastilles Prospection · Leads · Pipeline
+  try{
+    const mg=M_GROUPS.find(g=>g.k==='commerce');
+    if(mg&&mg.pages.indexOf('samlist')===-1) mg.pages.splice(1,0,'samlist');
+    Object.assign(M_SHORT,{samlist:'Liste de Sam',audits:'Audits',missions:'Missions'});
+  }catch(e){}
+})();
+
+let samList = Storage.get('influ_sam_list', {week:'', items:[]});
+let siteAudits = Storage.get('influ_audits', []);
+let agentMissions = Storage.get('influ_missions', {updatedAt:'', waiting:[], planned:[], done:[]});
+let missionRequests = Storage.get('influ_mission_requests', []);
+let samFilter='todo', samOwnerFilter='all', auditFilter='all';
+
+function uxId(p){return p+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);}
+function uxDateFr(iso){if(!iso) return '';const d=new Date(iso.length<=10?iso+'T12:00:00':iso);if(isNaN(d)) return escapeHtml(iso);return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+(iso.length>10?' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':','h'):'');}
+function uxSafeUrl(u){u=String(u||'').trim();if(!u) return '';if(/^(https?:|tel:|mailto:)/i.test(u)) return u;if(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u)) return 'https://'+u;return '';}
+
+// ── LISTE DE SAM ───────────────────────────────────────────────
+const SAM_STATUSES=[{k:'todo',l:'📬 À contacter'},{k:'sent',l:'✉️ Envoyés'},{k:'replied',l:'💬 Ont répondu'},{k:'skipped',l:'🗑 Écartés'}];
+function samItems(){return Array.isArray(samList&&samList.items)?samList.items:[];}
+function samVisible(){
+  const all=samItems().filter(i=>isAdmin()||!i.owner||i.owner===currentUser.id||hasCommerce());
+  return samOwnerFilter==='all'?all:all.filter(i=>(i.owner||'')===samOwnerFilter);
+}
+function setSamFilter(k){samFilter=k;renderSamList();}
+function setSamOwnerFilter(k){samOwnerFilter=k;renderSamList();}
+function samContactLink(i){
+  const ch=(i.channel||'').toLowerCase(), h=String(i.handle||'').trim();
+  if(!h) return '';
+  if(ch.indexOf('insta')!==-1) return 'https://www.instagram.com/'+encodeURIComponent(h.replace(/^@/,''))+'/';
+  if(ch.indexOf('linkedin')!==-1) return uxSafeUrl(h);
+  if(ch.indexOf('mail')!==-1) return 'mailto:'+h;
+  if(ch.indexOf('tél')!==-1||ch.indexOf('tel')!==-1||/^[\d\s.+]+$/.test(h)) return 'tel:'+h.replace(/[^\d+]/g,'');
+  return uxSafeUrl(h);
+}
+function renderSamList(){
+  const grid=document.getElementById('samGrid'); if(!grid) return;
+  const search=(document.getElementById('samSearch')?.value||'').toLowerCase();
+  const vis=samVisible();
+  const wk=document.getElementById('samWeek'); if(wk) wk.textContent=samList&&samList.week?'· semaine du '+samList.week:'';
+  // Filtre par personne (Niko / Nicolas)
+  const ow=document.getElementById('samOwnerFilters');
+  if(ow){
+    const members=commerceMembers();
+    if(members.length<2){ow.innerHTML='';}
+    else{
+      const all=samItems();
+      const pills=[{k:'all',l:'👥 Tous',c:all.length}].concat(members.map(m=>({k:m.id,l:memberFirstName(m.id),c:all.filter(i=>i.owner===m.id).length})));
+      ow.innerHTML=pills.map(p=>`<button class="pill ${samOwnerFilter===p.k?'active':''}" onclick="setSamOwnerFilter('${p.k}')">${escapeHtml(p.l)} (${p.c})</button>`).join('');
+    }
+  }
+  document.getElementById('samFilters').innerHTML=SAM_STATUSES.map(s=>`<button class="pill ${samFilter===s.k?'active':''}" onclick="setSamFilter('${s.k}')">${s.l} (${vis.filter(i=>(i.status||'todo')===s.k).length})</button>`).join('');
+  const sent=vis.filter(i=>i.status==='sent'||i.status==='replied').length, rep=vis.filter(i=>i.status==='replied').length;
+  document.getElementById('samKPIs').innerHTML=`
+    <div class="lead-kpi"><span class="lbl">📬 À contacter</span><span class="val">${vis.filter(i=>(i.status||'todo')==='todo').length}</span></div>
+    <div class="lead-kpi"><span class="lbl">✉️ Messages envoyés</span><span class="val" style="color:var(--blue)">${sent}</span></div>
+    <div class="lead-kpi"><span class="lbl">💬 Réponses</span><span class="val" style="color:var(--green)">${rep}</span></div>
+    <div class="lead-kpi"><span class="lbl">📈 Taux de réponse</span><span class="val" style="color:var(--teal-light)">${sent?Math.round(rep/sent*100)+' %':'—'}</span></div>`;
+  let list=vis.filter(i=>(i.status||'todo')===samFilter);
+  if(search) list=list.filter(i=>[i.company,i.city,i.sector,i.contact,i.why].join(' ').toLowerCase().includes(search));
+  if(!samItems().length){grid.innerHTML='<div class="ux-empty">La liste de Sam arrive le mardi.<br>Il la dépose ici depuis ton Chrome, avec un message prêt pour chaque entreprise.</div>';return;}
+  if(!list.length){grid.innerHTML='<div class="ux-empty">Rien dans ce filtre.</div>';return;}
+  grid.innerHTML=list.map(i=>{
+    const st=i.status||'todo', stl=(SAM_STATUSES.find(s=>s.k===st)||{}).l||'';
+    const link=samContactLink(i);
+    const sub=[i.sector,i.city,i.contact].filter(Boolean).map(escapeHtml).join(' · ');
+    const ch=i.channel?`${escapeHtml(i.channel)}${i.handle?' · '+escapeHtml(i.handle):''}`:'';
+    const acts = st==='todo'
+      ? `<button class="ux-btn ux-main" onclick="samCopy('${i.id}')">📋 Copier le message</button>${link?`<a class="ux-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener">↗ Ouvrir</a>`:''}<button class="ux-btn" onclick="samMark('${i.id}','sent')">✉️ Message envoyé</button><button class="ux-btn ux-ghost" onclick="samMark('${i.id}','skipped')">Écarter</button>`
+      : st==='sent'
+      ? `<button class="ux-btn ux-main" onclick="samMark('${i.id}','replied')">💬 A répondu</button><button class="ux-btn" onclick="samCopy('${i.id}')">📋 Recopier</button><button class="ux-btn ux-ghost" onclick="samMark('${i.id}','todo')">Annuler</button>`
+      : `<button class="ux-btn ux-ghost" onclick="samMark('${i.id}','todo')">↩ Remettre à contacter</button>`;
+    return `<div class="ux-card ${st==='skipped'?'is-done':''}">
+      <div class="ux-card-head"><div style="min-width:0"><div class="ux-card-title">${escapeHtml(i.company||'')}</div><div class="ux-card-sub">${sub}</div></div><span class="ux-st ${st}">${stl}</span></div>
+      ${i.owner&&commerceMembers().length>1?`<div>${ownerBadge(i.owner)}</div>`:''}
+      ${i.why?`<div class="ux-why"><b>Pourquoi :</b> ${escapeHtml(i.why)}</div>`:''}
+      ${ch?`<div class="ux-card-sub">📍 ${ch}</div>`:''}
+      ${i.msg?`<div class="ux-msg">${escapeHtml(i.msg)}</div>`:''}
+      ${i.sentAt?`<div class="ux-card-sub">Envoyé le ${uxDateFr(i.sentAt)}${i.leadId?' · lead créé':''}</div>`:''}
+      <div class="ux-actions">${acts}</div>
+    </div>`;
+  }).join('');
+}
+function samCopy(id){
+  const i=samItems().find(x=>x.id===id); if(!i) return;
+  const txt=i.msg||'';
+  const done=()=>toast('Message copié');
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,()=>{prompt('Copie le message :',txt);});
+  else prompt('Copie le message :',txt);
+}
+function samMark(id,status){
+  const items=samItems(); const i=items.find(x=>x.id===id); if(!i) return;
+  i.status=status;
+  if(status==='sent'){
+    i.sentAt=todayISO();
+    if(!i.leadId){
+      const now=new Date().toISOString(), d=new Date().toLocaleDateString('fr-FR').replace(/\//g,'.');
+      const lead={id:uxId('lead'),company:i.company||'',contact:i.contact||'',phone:/t[ée]l/i.test(i.channel||'')?(i.handle||''):'',email:/mail/i.test(i.channel||'')?(i.handle||''):'',
+        source:'Liste de Sam',status:/mail/i.test(i.channel||'')?'mail':'contacte',owner:i.owner||currentUser.id,
+        notes:d+' : message envoyé ('+(i.channel||'contact')+') depuis la liste de Sam',prestation:'Influmedia',nextAction:'',nextStep:'',signDate:'',postalCode:'',createdAt:now,updatedAt:now};
+      leads.push(lead); i.leadId=lead.id;
+      Storage.set('influ_leads',leads);
+    }
+    toast('Lead créé dans tes Leads');
+  }
+  if(status==='replied'&&i.leadId){const l=leads.find(x=>x.id===i.leadId);if(l){l.notes=(l.notes?l.notes+'\n':'')+new Date().toLocaleDateString('fr-FR').replace(/\//g,'.')+' : a répondu';l.updatedAt=new Date().toISOString();Storage.set('influ_leads',leads);}}
+  if(status==='todo'){delete i.sentAt;}
+  Storage.set('influ_sam_list',samList);
+  renderSamList();
+}
+
+// ── AUDITS DE SITE ─────────────────────────────────────────────
+function auditColor(score){const s=+score;if(isNaN(s)) return 'var(--grey)';if(s>=80) return '#2e9e5b';if(s>=65) return '#116776';if(s>=50) return '#d68910';return '#DC4848';}
+function setAuditFilter(k){auditFilter=k;renderAudits();}
+function renderAudits(){
+  const grid=document.getElementById('auditGrid'); if(!grid) return;
+  const search=(document.getElementById('auditSearch')?.value||'').toLowerCase();
+  const all=Array.isArray(siteAudits)?siteAudits:[];
+  const cnt=document.getElementById('auditsCount'); if(cnt) cnt.textContent=all.length?all.length+' audit'+(all.length>1?'s':''):'';
+  const fs=[{k:'all',l:'Tous'},{k:'prospect',l:'🎯 Prospects'},{k:'client',l:'👥 Clients'},{k:'influmedia',l:'🏠 Influmedia'}];
+  document.getElementById('auditFilters').innerHTML=fs.map(f=>`<button class="pill ${auditFilter===f.k?'active':''}" onclick="setAuditFilter('${f.k}')">${f.l} (${f.k==='all'?all.length:all.filter(a=>a.type===f.k).length})</button>`).join('');
+  let list=auditFilter==='all'?all:all.filter(a=>a.type===auditFilter);
+  if(search) list=list.filter(a=>[a.name,a.site].join(' ').toLowerCase().includes(search));
+  list=list.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  if(!all.length){grid.innerHTML='<div class="ux-empty">Aucun audit pour l’instant.<br>Demande-en un à Max ci-dessus : il le range ici avec sa note et son PDF.</div>';return;}
+  if(!list.length){grid.innerHTML='<div class="ux-empty">Rien dans ce filtre.</div>';return;}
+  grid.innerHTML=list.map(a=>{
+    const pdf=uxSafeUrl(a.pdf), site=uxSafeUrl(a.site);
+    const pts=Array.isArray(a.points)?a.points.slice(0,3):[];
+    const typ={prospect:'🎯 Prospect',client:'👥 Client',influmedia:'🏠 Influmedia'}[a.type]||'';
+    return `<div class="ux-card">
+      <div class="ux-card-head" style="align-items:center">
+        <div style="min-width:0"><div class="ux-card-title">${escapeHtml(a.name||a.site||'')}</div><div class="ux-card-sub">${escapeHtml(a.site||'')}${a.date?' · '+uxDateFr(a.date):''}${typ?' · '+typ:''}</div></div>
+        <div class="ux-grade" style="background:${auditColor(a.score)}"><b>${escapeHtml(String(a.grade||'—'))}</b><span>${a.score!=null&&a.score!==''?escapeHtml(String(a.score))+'/100':''}</span></div>
+      </div>
+      ${pts.length?`<ul class="ux-points">${pts.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul>`:''}
+      <div class="ux-actions">${pdf?`<a class="ux-btn ux-main" href="${escapeHtml(pdf)}" target="_blank" rel="noopener">📄 Rapport PDF</a>`:'<span class="ux-card-sub">PDF en cours</span>'}${site?`<a class="ux-btn" href="${escapeHtml(site)}" target="_blank" rel="noopener">↗ Voir le site</a>`:''}</div>
+    </div>`;
+  }).join('');
+}
+function requestAudit(){
+  const url=(document.getElementById('auditReqUrl').value||'').trim(), name=(document.getElementById('auditReqName').value||'').trim();
+  if(!url){toast('Indique l’adresse du site');return;}
+  pushMissionRequest('Audit SEO & GEO de '+url+(name?' ('+name+')':''),'Max-Audit');
+  document.getElementById('auditReqUrl').value='';document.getElementById('auditReqName').value='';
+  toast('Demande transmise à Alix pour Max');
+}
+
+// ── MISSIONS DES AGENTS ────────────────────────────────────────
+function pushMissionRequest(text,agent){
+  missionRequests=Array.isArray(missionRequests)?missionRequests:[];
+  missionRequests.unshift({id:uxId('mreq'),text:String(text).slice(0,1000),agent:agent||'Alix-DO',by:currentUser.id,byName:(currentUser.name||'').split(' ')[0],createdAt:new Date().toISOString(),status:'new',note:''});
+  missionRequests=missionRequests.slice(0,60);
+  Storage.set('influ_mission_requests',missionRequests);
+  if(activeTabName&&activeTabName()==='missions') renderMissions();
+}
+function sendMissionRequest(){
+  const el=document.getElementById('missionReqText'); const t=(el.value||'').trim();
+  if(!t){toast('Écris la mission');return;}
+  pushMissionRequest(t,'Alix-DO'); el.value=''; toast('Mission envoyée à Alix');
+}
+function giveGreenLight(id){
+  const w=(agentMissions.waiting||[]).find(x=>x.id===id); if(!w) return;
+  if(!confirm('Donner ton feu vert à « '+(w.what||'')+' » ? Alix le transmet à '+(w.agent||'l’agent')+'.')) return;
+  w.greenLight=new Date().toISOString();
+  Storage.set('influ_missions',agentMissions);
+  pushMissionRequest('Feu vert de Niko : '+(w.agent||'')+' — '+(w.what||''),w.agent||'Alix-DO');
+  toast('Feu vert transmis à Alix');
+}
+function updateNavMissionBadge(){
+  const b=document.getElementById('navMissionBadge'); if(!b) return;
+  const n=(agentMissions.waiting||[]).filter(w=>!w.greenLight).length;
+  b.textContent=n; b.style.display=n?'inline-block':'none';
+}
+function renderMissions(){
+  const up=document.getElementById('missionsUpdated'); if(!up) return;
+  up.textContent=agentMissions.updatedAt?'Mis à jour par Alix le '+uxDateFr(agentMissions.updatedAt):'Alix remplit cette page à chaque passe';
+  const req=(Array.isArray(missionRequests)?missionRequests:[]).slice(0,6);
+  const stl={new:['En attente d’Alix','var(--orange)'],taken:['Prise en charge','var(--teal-light)'],done:['Faite','var(--green)']};
+  document.getElementById('missionReqList').innerHTML=req.map(r=>{const s=stl[r.status]||stl.new;return `<div class="ux-req"><span style="min-width:0">${escapeHtml(r.text)}${r.note?`<br><span class="ux-card-sub">${escapeHtml(r.note)}</span>`:''}</span><span style="flex:none;font-size:12px;font-weight:800;color:${s[1]}">${s[0]}</span></div>`;}).join('');
+  const w=agentMissions.waiting||[], p=agentMissions.planned||[], d=agentMissions.done||[];
+  const open=w.filter(x=>!x.greenLight);
+  document.getElementById('mwCount').textContent=open.length?'('+open.length+')':'';
+  const item=(x,cls,extra)=>`<div class="ux-item ${cls}"><span class="ux-item-agent">${escapeHtml(x.agent||'')}</span><span class="ux-item-what">${escapeHtml(x.what||'')}</span>${x.detail?`<span class="ux-item-meta">${escapeHtml(x.detail)}</span>`:''}${x.when?`<span class="ux-item-meta">🕒 ${escapeHtml(x.when)}</span>`:''}${extra||''}</div>`;
+  document.getElementById('missionsWaiting').innerHTML=w.length?w.map(x=>{
+    const link=uxSafeUrl(x.link);
+    const acts=x.greenLight?'<span class="ux-item-meta" style="color:var(--green);font-weight:700">✓ Feu vert transmis</span>':`<div class="ux-actions" style="margin-top:6px"><button class="ux-btn ux-main" onclick="giveGreenLight('${escapeHtml(x.id||'')}')">✓ Feu vert</button>${link?`<a class="ux-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener">↗ Voir</a>`:''}</div>`;
+    return item(x,'wait',acts);
+  }).join(''):'<div class="ux-item"><span class="ux-item-meta">Rien n’attend ton feu vert.</span></div>';
+  document.getElementById('missionsPlanned').innerHTML=p.length?p.map(x=>item(x,'')).join(''):'<div class="ux-item"><span class="ux-item-meta">Aucune passe planifiée transmise.</span></div>';
+  document.getElementById('missionsDone').innerHTML=d.length?d.slice(0,12).map(x=>item(x,'')).join(''):'<div class="ux-item"><span class="ux-item-meta">Rien pour l’instant.</span></div>';
+  updateNavMissionBadge();
+}
+
+// ── Branchements : navigation, synchro, widgets ────────────────
+(function(){
+  const _show=showTab;
+  showTab=function(name,btn){
+    _show(name,btn);
+    const t=typeof activeTabName==='function'?activeTabName():name;
+    if(t==='samlist') renderSamList();
+    if(t==='audits') renderAudits();
+    if(t==='missions') renderMissions();
+  };
+  const _ext=applyExternalUpdate;
+  applyExternalUpdate=function(key){
+    const map={influ_sam_list:'samlist',influ_audits:'audits',influ_missions:'missions',influ_mission_requests:'missions'};
+    if(map[key]){
+      let v; try{v=JSON.parse(localStorage.getItem(key));}catch(e){return;}
+      if(v==null) return;
+      if(key==='influ_sam_list') samList=v;
+      if(key==='influ_audits') siteAudits=v;
+      if(key==='influ_missions') agentMissions=v;
+      if(key==='influ_mission_requests') missionRequests=v;
+      const t=activeTabName();
+      if(t===map[key]) ({samlist:renderSamList,audits:renderAudits,missions:renderMissions})[t]();
+      if(t==='home') renderHome();
+      updateNavMissionBadge();
+      return;
+    }
+    return _ext(key);
+  };
+  const _bs=buildSidebar;
+  buildSidebar=function(){ _bs(); updateNavMissionBadge(); };
+  const _wa=widgetIsAllowed;
+  widgetIsAllowed=function(type){ const w=WIDGET_CATALOG[type]; if(w&&w.commerceOnly&&!hasCommerce()) return false; return _wa(type); };
+  WIDGET_CATALOG['agent-greenlight']={name:'Feu vert attendu',icon:'🤖',desc:'Ce que tes agents attendent de toi',adminOnly:true,render(){
+    const open=(agentMissions.waiting||[]).filter(w=>!w.greenLight);
+    if(!open.length) return '<div class="hw-empty">Rien n’attend ton feu vert ✓</div>';
+    return `<div class="hw-kpi-val coral" style="cursor:pointer" onclick="showTab('missions')">${open.length}</div>`+open.slice(0,3).map(w=>`<div class="hw-list-item" style="cursor:pointer" onclick="showTab('missions')"><span class="li-dot" style="background:#f39c12"></span><span class="li-txt">${escapeHtml((w.agent||'')+' · '+(w.what||''))}</span></div>`).join('');
+  }};
+  WIDGET_CATALOG['sam-list']={name:'Liste de Sam',icon:'📬',desc:'Entreprises à contacter cette semaine',commerceOnly:true,render(){
+    const vis=samVisible(); const todo=vis.filter(i=>(i.status||'todo')==='todo').length; const rep=vis.filter(i=>i.status==='replied').length;
+    return `<div class="hw-kpi-val teal" style="cursor:pointer" onclick="showTab('samlist')">${todo}</div><div class="hw-kpi-sub">à contacter${rep?' · '+rep+' réponse(s)':''}</div>`;
+  }};
+  try{ if(document.getElementById('sidebarNav')&&document.getElementById('sidebarNav').children.length) buildSidebar(); }catch(e){}
+})();
+</script>
+
 </body>
 </html>
