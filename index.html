@@ -12308,6 +12308,22 @@ function renderMissions(){
   }};
   try{ if(document.getElementById('sidebarNav')&&document.getElementById('sidebarNav').children.length) buildSidebar(); }catch(e){}
 })();
+
+// ── Lien direct vers une page : …/influmedia-crm/#missions (bouton d'Influ City) ──
+(function(){
+  function go(){
+    const p=(location.hash||'').replace('#','');
+    if(!p||typeof NAV_PAGES==='undefined'||!NAV_PAGES[p]) return;
+    const ls=document.getElementById('lockScreen');
+    if(ls&&!ls.classList.contains('hidden')) return;   // pas encore connecté : on attend
+    if(typeof pageAllowed==='function'&&!pageAllowed(p)) return;
+    showTab(p);
+  }
+  window.addEventListener('hashchange',go);
+  const ls=document.getElementById('lockScreen');
+  if(ls&&window.MutationObserver) new MutationObserver(function(){ if(ls.classList.contains('hidden')) setTimeout(go,120); }).observe(ls,{attributes:true,attributeFilter:['class']});
+  setTimeout(go,400);
+})();
 </script>
 
 </body>
