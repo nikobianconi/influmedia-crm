@@ -1998,6 +1998,9 @@ select:focus{box-shadow:0 0 0 3px rgba(17,103,118,.18)!important;border-color:va
 .lead-st-nouveau {background:rgba(52,152,219,.18);color:#3498db}
 .lead-st-contacte{background:rgba(243,156,18,.18);color:#f39c12}
 .lead-st-mail    {background:rgba(0,188,212,.18);color:#00bcd4}
+.lead-st-mail2   {background:rgba(41,182,246,.18);color:#29b6f6}
+.lead-st-mail3   {background:rgba(92,107,192,.22);color:#8c9eff}
+.lead-st-relancetel{background:rgba(255,95,95,.18);color:#ff5f5f}
 .lead-st-interesse{background:rgba(255,193,7,.18);color:#ffc107}
 .lead-st-rdv     {background:rgba(155,89,182,.18);color:#9b59b6}
 .lead-st-devis   {background:rgba(26,143,163,.18);color:var(--teal-light)}
@@ -2006,6 +2009,9 @@ select:focus{box-shadow:0 0 0 3px rgba(17,103,118,.18)!important;border-color:va
 [data-theme="day"] .lead-st-nouveau {background:rgba(37,99,235,.12);color:#2563EB}
 [data-theme="day"] .lead-st-contacte{background:rgba(217,119,6,.14);color:#D97706}
 [data-theme="day"] .lead-st-mail    {background:rgba(8,145,178,.12);color:#0891B2}
+[data-theme="day"] .lead-st-mail2   {background:rgba(2,132,199,.12);color:#0284C7}
+[data-theme="day"] .lead-st-mail3   {background:rgba(79,70,229,.12);color:#4F46E5}
+[data-theme="day"] .lead-st-relancetel{background:rgba(220,38,38,.12);color:#DC2626}
 [data-theme="day"] .lead-st-interesse{background:rgba(202,138,4,.14);color:#CA8A04}
 [data-theme="day"] .lead-st-rdv     {background:rgba(124,58,237,.12);color:#7C3AED}
 [data-theme="day"] .lead-st-devis   {background:rgba(14,90,107,.12);color:#0E5A6B}
@@ -2863,7 +2869,10 @@ document.addEventListener('DOMContentLoaded',function(){
         <select id="le_status" style="width:100%">
           <option value="nouveau">🆕 Nouveau</option>
           <option value="contacte">📞 Contacté</option>
-          <option value="mail">✉️ Mail envoyé</option>
+          <option value="mail">✉️ Mail envoyé relance 1</option>
+          <option value="mail2">✉️ Mail envoyé relance 2</option>
+          <option value="mail3">✉️ Mail envoyé relance 3</option>
+          <option value="relancetel">☎️ Relance téléphonique dernière chance</option>
           <option value="interesse">🌟 Intéressé</option>
           <option value="rdv">📅 RDV pris</option>
           <option value="devis">📄 Devis envoyé</option>
@@ -9029,7 +9038,10 @@ if(backfillSignDates()){
 const LEAD_STATUSES = [
   {k:'nouveau',  l:'🆕 Nouveau',     cls:'lead-st-nouveau'},
   {k:'contacte', l:'📞 Contacté',    cls:'lead-st-contacte'},
-  {k:'mail',     l:'✉️ Mail envoyé', cls:'lead-st-mail'},
+  {k:'mail',     l:'✉️ Mail envoyé relance 1', cls:'lead-st-mail'},
+  {k:'mail2',    l:'✉️ Mail envoyé relance 2', cls:'lead-st-mail2'},
+  {k:'mail3',    l:'✉️ Mail envoyé relance 3', cls:'lead-st-mail3'},
+  {k:'relancetel',l:'☎️ Relance téléphonique dernière chance', cls:'lead-st-relancetel'},
   {k:'interesse',l:'🌟 Intéressé',   cls:'lead-st-interesse'},
   {k:'rdv',      l:'📅 RDV pris',    cls:'lead-st-rdv'},
   {k:'devis',    l:'📄 Devis envoyé',cls:'lead-st-devis'},
@@ -9110,7 +9122,7 @@ function importAutoecoles(){
 // Toggle checkbox : Nouveau ↔ Contacté
 function toggleLeadContacted(id){
   const l=leads.find(x=>x.id===id);if(!l)return;
-  const advanced=['contacte','interesse','rdv','devis','signe'].includes(l.status);
+  const advanced=['contacte','mail','mail2','mail3','relancetel','interesse','rdv','devis','signe'].includes(l.status);
   l.status=advanced?'nouveau':'contacte';
   l.updatedAt=new Date().toISOString();
   Storage.set('influ_leads',leads);
@@ -9232,7 +9244,7 @@ function renderLeads(){
       prestaBadge=`<div style="margin-top:3px"><span style="display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-family:'Barlow Condensed',sans-serif;padding:2px 8px;border-radius:8px;background:${pColor}">${pIcon} ${escapeHtml(l.prestation)}</span></div>`;
     }
     // Checkbox : cochée si statut "contacté" ou +
-    const advancedStatus=['contacte','mail','interesse','rdv','devis','signe'].includes(l.status);
+    const advancedStatus=['contacte','mail','mail2','mail3','relancetel','interesse','rdv','devis','signe'].includes(l.status);
     const checkColor=advancedStatus?'background:var(--green);border-color:var(--green);color:#fff':'background:transparent;border:2px solid rgba(255,255,255,.25);color:transparent';
     return `<tr ondblclick="openLeadEdit('${l.id}')" style="cursor:pointer">
       <td style="text-align:center;padding:8px 4px"><div onclick="event.stopPropagation();toggleLeadContacted('${l.id}')" style="width:24px;height:24px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;transition:all .15s;${checkColor}" title="${advancedStatus?'Décocher (revenir à Nouveau)':'Cocher = marquer comme Contacté'}">${advancedStatus?'✓':''}</div></td>
