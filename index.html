@@ -268,6 +268,23 @@ tr.drag-over{border-top:2px solid var(--teal-light)!important;background:rgba(17
 .btn-save{background:var(--teal);color:white;border:none;border-radius:8px;padding:9px 22px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s}
 .btn-save:hover{background:var(--teal-light)}
 .months-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:4px}
+.months-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.year-wrap{display:flex;align-items:center;gap:8px}
+.year-lbl{font-size:12px;color:var(--muted);font-weight:600}
+.year-switch{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--border);background:var(--dark2)}
+.year-switch button{min-width:56px;min-height:32px;padding:0 12px;border:none;border-radius:999px;background:transparent;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s ease-out,color .15s ease-out,transform .1s ease-out}
+.year-switch button:hover{color:var(--cream)}
+.year-switch button:active{transform:scale(.97)}
+.year-switch button.on{background:var(--teal);color:#fff}
+.year-switch button:focus-visible{outline:2px solid var(--teal-light);outline-offset:2px}
+.th-year{display:block;font-size:9px;font-weight:700;letter-spacing:.04em;opacity:.7;margin-top:1px}
+@media (max-width:760px){.year-switch button{min-height:44px;min-width:64px;font-size:16px}}
+[data-theme="day"] .year-switch{background:#F1F5F9;border-color:#E2E8F0}
+[data-theme="day"] .year-switch button{color:#475569}
+[data-theme="day"] .year-switch button:hover{color:#0F172A}
+[data-theme="day"] .year-switch button.on{background:#116776;color:#fff}
+html[data-skin="studio"][data-theme="day"] .year-switch{background:var(--st-card);border:none;box-shadow:inset 0 0 0 1px rgba(13,31,36,.08)}
+html[data-skin="studio"][data-theme="day"] .year-switch button.on{background:var(--st-ink);color:#fff}
 .month-toggle{padding:5px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:var(--dark);color:var(--muted);text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;cursor:pointer;transition:all .15s;user-select:none}
 .month-toggle.on{background:rgba(17,103,118,.3);border-color:var(--teal);color:var(--teal-light)}
 .month-toggle.st2{background:rgba(231,76,60,.18);border-color:#e74c3c;color:#e74c3c}
@@ -2580,6 +2597,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <input type="text" id="clientSearch" placeholder="Rechercher un client..." oninput="renderClients()">
     </div>
     <div class="filter-pills" id="clientFilters"></div>
+    <div class="year-wrap"><span class="year-lbl">Facturation</span><div id="clientYearSwitch"></div></div>
     <select class="sort-sel" id="sortSel" onchange="renderClients()">
       <option value="manual">Ordre personnalisé</option>
       <option value="name">Trier A→Z</option>
@@ -2605,6 +2623,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <span style="color:var(--muted)">🔍</span>
       <input type="text" id="finsSearch" placeholder="Rechercher..." oninput="renderFins()">
     </div>
+    <div class="year-wrap"><span class="year-lbl">Facturation</span><div id="finsYearSwitch"></div></div>
     <select class="sort-sel" id="finsSortSel" onchange="renderFins()">
       <option value="manual">Ordre personnalisé</option>
       <option value="name">Trier A→Z</option>
@@ -3154,7 +3173,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <select id="c_accomp" multiple style="height:85px"><option>Com complète</option><option>Social média</option><option>Google Ads</option><option>Meta Ads</option><option>Création contenu</option><option>Autre</option></select>
       <div style="font-size:10px;color:var(--muted);margin-top:3px">Cmd/Ctrl+clic pour plusieurs</div>
     </div>
-    <div class="fg"><label>Mois payés</label><div class="months-grid" id="clientMonthsGrid"></div></div>
+    <div class="fg"><div class="months-head"><label id="clientMonthsLabel">Mois payés</label><div id="clientMonthsYear"></div></div><div class="months-grid" id="clientMonthsGrid"></div></div>
     <div class="fg"><label>Notes</label><input id="c_notes" placeholder="Informations complémentaires"></div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('clientOverlay')">Annuler</button>
@@ -4056,6 +4075,45 @@ const CUR_MF=MONTHS_FULL[CM];
 const PREV_M=MONTHS[CM>0?CM-1:11];
 const CUR_Y=NOW.getFullYear();
 
+// ── Années de facturation (21/12/2026) ──
+// c.months = les mois de l'année c.monthsYear (2026 si absent) : c'est l'année en cours,
+// lue telle quelle par Influ City, le connecteur du SaaS et les agents.
+// c.years = les autres années ({"2027":{Jan:1,...}}). Au 1er janvier, l'année écoulée
+// part dans c.years et c.months reprend la nouvelle année (rolloverYears).
+const BASE_Y=2026;
+function monthsYearOf(c){return +(c&&c.monthsYear)||BASE_Y;}
+function monthsOf(c,y){if(!c)return {};if(y===monthsYearOf(c))return c.months||{};return (c.years&&c.years[y])||{};}
+function stateOf(c,y,m){return monthsOf(c,y)[m]||0;}
+function setStateOf(c,y,m,v){
+  if(y===monthsYearOf(c)){if(!c.months)c.months={};c.months[m]=v;return;}
+  if(!c.years)c.years={};if(!c.years[y])c.years[y]={};c.years[y][m]=v;
+}
+function rolloverYears(){
+  let changed=false;
+  (clients||[]).forEach(c=>{
+    const my=monthsYearOf(c);
+    if(my>=CUR_Y) return;
+    if(!c.years)c.years={};
+    c.years[my]={...(c.months||{})};
+    c.months={...(c.years[CUR_Y]||{})};
+    delete c.years[CUR_Y];
+    c.monthsYear=CUR_Y;
+    changed=true;
+  });
+  if(changed) saveData();
+  return changed;
+}
+function billingYears(){const out=[];const last=CM===11?CUR_Y+1:CUR_Y;for(let y=Math.max(BASE_Y,CUR_Y-1);y<=last;y++)out.push(y);return out;}
+let clientYear=(()=>{try{const v=parseInt(localStorage.getItem('influ_client_year')||'',10);return billingYears().includes(v)?v:CUR_Y;}catch(e){return CUR_Y;}})();
+function yearSwitchHtml(sel,fn){return `<div class="year-switch" role="group" aria-label="Année de facturation">${billingYears().map(y=>`<button type="button" class="${y===sel?'on':''}" aria-pressed="${y===sel}" onclick="${fn}(${y})">${y}</button>`).join('')}</div>`;}
+function renderYearSwitches(){
+  ['clientYearSwitch','finsYearSwitch'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=yearSwitchHtml(clientYear,'setClientYear');});
+}
+function setClientYear(y){
+  clientYear=y;try{localStorage.setItem('influ_client_year',String(y));}catch(e){}
+  renderClients(); if(typeof renderFins==='function') renderFins();
+}
+
 // Sécurité (24/10/2026) : plus aucune donnée client écrite en dur dans ce fichier public.
 // Les vraies données arrivent du cloud après connexion.
 let clients=JSON.parse(localStorage.getItem('influ_clients3')||'null')||[];
@@ -4207,20 +4265,33 @@ function parisTodayISO(){
   catch(e){ return localISO(new Date()); }
 }
 function prelDayOf(c){const d=parseInt(String((c&&c.prel)||'').replace(/\D+/g,' ').trim().split(' ')[0],10);return d>0&&d<=31?d:1;}
-function firstDueIdx(c){
+function hasMarks(c,y){const mo=monthsOf(c,y);return MONTHS.some(m=>(mo[m]||0)>=1);}
+function firstDueIdxY(c,y){
   if(c&&c.start){
-    const y=+String(c.start).slice(0,4),m=+String(c.start).slice(5,7)-1,cy=+parisTodayISO().slice(0,4);
-    if(y<cy) return 0; if(y>cy) return 99; return m;
+    const sy=+String(c.start).slice(0,4),sm=+String(c.start).slice(5,7)-1;
+    if(sy<y) return 0; if(sy>y) return 99; return sm;
   }
-  let f=-1; MONTHS.forEach((m,i)=>{ if(f<0&&c&&c.months&&c.months[m]>=1) f=i; }); return f;
+  const mo=monthsOf(c,y);
+  let f=-1; MONTHS.forEach((m,i)=>{ if(f<0&&(mo[m]||0)>=1) f=i; });
+  if(f<0&&y>BASE_Y&&hasMarks(c,y-1)) f=0;
+  return f;
 }
-function unpaidMonths(c){
-  if(!c||!c.months) return [];
-  const t=parisTodayISO(),mi=parseInt(t.slice(5,7),10)-1,day=parseInt(t.slice(8,10),10),first=firstDueIdx(c),out=[];
-  if(first<0) return out;
-  MONTHS.forEach((m,i)=>{ if(i<first||i>mi) return; if(i===mi&&day<prelDayOf(c)+3) return; if(c.months[m]!==1&&c.months[m]!==3) out.push(m); });
+function firstDueIdx(c){return firstDueIdxY(c,+parisTodayISO().slice(0,4));}
+// Mois impayés, année par année : [{y,m}] (l'année précédente entière, l'année en cours jusqu'au mois en cours)
+function unpaidList(c){
+  if(!c) return [];
+  const t=parisTodayISO(),ty=+t.slice(0,4),mi=parseInt(t.slice(5,7),10)-1,day=parseInt(t.slice(8,10),10),out=[];
+  const py=ty-1;
+  if(py>=BASE_Y){
+    const pf=firstDueIdxY(c,py),pm=monthsOf(c,py);
+    if(pf>=0&&pf<12) MONTHS.forEach((m,i)=>{ if(i<pf) return; if(pm[m]!==1&&pm[m]!==3) out.push({y:py,m}); });
+  }
+  const first=firstDueIdxY(c,ty),mo=monthsOf(c,ty);
+  if(first>=0) MONTHS.forEach((m,i)=>{ if(i<first||i>mi) return; if(i===mi&&day<prelDayOf(c)+3) return; if(mo[m]!==1&&mo[m]!==3) out.push({y:ty,m}); });
   return out;
 }
+function unpaidMonths(c){const ty=+parisTodayISO().slice(0,4);return unpaidList(c).map(x=>x.y===ty?x.m:x.m+' '+x.y);}
+function unpaidMonthsOfYear(c,y){return unpaidList(c).filter(x=>x.y===y).map(x=>x.m);}
 function isLate(c){return isActive(c)&&(c.ca||0)>0&&unpaidMonths(c).length>0;}
 function amountDue(c){return isLate(c)?(c.ca||0)*unpaidMonths(c).length:0;}
 
@@ -4488,6 +4559,7 @@ function showTab(name,btn){
 }
 
 function renderClients(){
+  if(rolloverYears()) return renderClients();
   const search=(document.getElementById('clientSearch')?.value||'').toLowerCase();
   const sort=document.getElementById('sortSel')?.value||'manual';
   // Only active clients — fins de contrat have their own page
@@ -4523,20 +4595,23 @@ function renderClients(){
     return a.name.localeCompare(b.name,'fr');
   });
 
-  document.getElementById('clientsHead').innerHTML=`<th style="width:36px"></th><th>Statut</th><th>Client</th><th>CA</th><th>Accompagnement</th><th>Prélèvement</th>${MONTHS.map(m=>`<th class="${m===CUR_M?'th-current':''}" style="padding:10px 5px">${m}</th>`).join('')}<th></th>`;
+  renderYearSwitches();
+  const vy=clientYear, isCurY=vy===CUR_Y;
+  document.getElementById('clientsHead').innerHTML=`<th style="width:36px"></th><th>Statut</th><th>Client</th><th>CA</th><th>Accompagnement</th><th>Prélèvement</th>${MONTHS.map((m,i)=>`<th class="${isCurY&&m===CUR_M?'th-current':''}" style="padding:10px 5px">${m}${i===0?`<span class="th-year">${vy}</span>`:''}</th>`).join('')}<th></th>`;
 
   const tbody=document.getElementById('clientsBody');
   if(!filtered.length){tbody.innerHTML=`<tr><td colspan="20" class="empty">Aucun client trouvé</td></tr>`;return;}
 
   tbody.innerHTML=filtered.map((c,idx)=>{
     const late=isLate(c);
-    const unpaidNow=isActive(c)&&!isSettled(c.months[CUR_M]);
-    const lateList=late?unpaidMonths(c):[];
+    const unpaidNow=isActive(c)&&!isSettled(stateOf(c,CUR_Y,CUR_M));
+    const lateList=late?unpaidMonthsOfYear(c,vy):[];
+    const mo=monthsOf(c,vy);
     const mCells=MONTHS.map(m=>{
       const pastUnpaid=lateList.indexOf(m)!==-1;
-      const monthCls = monthClass(c.months[m]);
-      const titleTxt = c.months[m]===3?'Sans facturation (pause)':(c.months[m]===2?(pastUnpaid?'Facture envoyée — en retard de paiement':'Facture envoyée — en attente de paiement'):(c.months[m]===1?'Payé':(pastUnpaid?'En retard':'À faire')));
-      return `<td style="text-align:center;padding:8px 3px" class="${m===CUR_M?'td-current':''}"><div class="month-check ${monthCls} ${pastUnpaid&&c.months[m]!==2?'late-month':''}" onclick="toggleMonth(${c.id},'${m}',event)" title="${titleTxt}"></div></td>`;
+      const monthCls = monthClass(mo[m]);
+      const titleTxt = (mo[m]===3?'Sans facturation (pause)':(mo[m]===2?(pastUnpaid?'Facture envoyée — en retard de paiement':'Facture envoyée — en attente de paiement'):(mo[m]===1?'Payé':(pastUnpaid?'En retard':'À faire'))))+' · '+m+' '+vy;
+      return `<td style="text-align:center;padding:8px 3px" class="${isCurY&&m===CUR_M?'td-current':''}"><div class="month-check ${monthCls} ${pastUnpaid&&mo[m]!==2?'late-month':''}" onclick="toggleMonth(${c.id},'${m}',event,${vy})" title="${titleTxt}"></div></td>`;
     }).join('');
     const noteRow=openNoteId===c.id?`<tr class="inline-note-row"><td colspan="20"><div class="inline-note-form"><input id="ni_${c.id}" value="${escapeHtml(c.notes)}" placeholder="Note rapide..." onkeydown="if(event.key==='Enter')saveNote(${c.id})"><button style="background:var(--teal);color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700" onclick="saveNote(${c.id})">Sauver</button><button style="background:rgba(255,255,255,.07);color:var(--muted);border:none;border-radius:6px;padding:5px 10px;cursor:pointer" onclick="openNoteId=null;renderClients()">✕</button></div></td></tr>`:'';
     return `<tr class="${late?'late-row':''}" draggable="true" data-id="${c.id}"
@@ -4576,13 +4651,16 @@ function renderFins(){
     filtered=[...filtered].sort((a,b)=>num(a.prel)-num(b.prel));
   }
 
-  document.getElementById('finsHead').innerHTML=`<th style="width:28px"></th><th>Client</th><th>Accompagnement</th><th>Prélèvement</th>${MONTHS.map(m=>`<th style="padding:10px 5px;font-size:10px">${m}</th>`).join('')}<th></th>`;
+  renderYearSwitches();
+  const fy=clientYear;
+  document.getElementById('finsHead').innerHTML=`<th style="width:28px"></th><th>Client</th><th>Accompagnement</th><th>Prélèvement</th>${MONTHS.map((m,i)=>`<th style="padding:10px 5px;font-size:10px">${m}${i===0?`<span class="th-year">${fy}</span>`:''}</th>`).join('')}<th></th>`;
 
   const tbody=document.getElementById('finsBody');
   if(!filtered.length){tbody.innerHTML=`<tr><td colspan="18" class="empty">Aucun fin de contrat</td></tr>`;return;}
 
   tbody.innerHTML=filtered.map(c=>{
-    const mCells=MONTHS.map(m=>{const cls=monthClass(c.months[m]);return `<td style="text-align:center;padding:8px 3px"><div class="month-check ${cls}" onclick="toggleMonth(${c.id},'${m}',event)"></div></td>`;}).join('');
+    const fmo=monthsOf(c,fy);
+    const mCells=MONTHS.map(m=>{const cls=monthClass(fmo[m]);return `<td style="text-align:center;padding:8px 3px"><div class="month-check ${cls}" onclick="toggleMonth(${c.id},'${m}',event,${fy})"></div></td>`;}).join('');
     const noteRow=openNoteId===c.id?`<tr class="inline-note-row"><td colspan="18"><div class="inline-note-form"><input id="ni_${c.id}" value="${escapeHtml(c.notes)}" placeholder="Note..." onkeydown="if(event.key==='Enter')saveNote(${c.id})"><button style="background:var(--teal);color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700" onclick="saveNote(${c.id})">Sauver</button><button style="background:rgba(255,255,255,.07);color:var(--muted);border:none;border-radius:6px;padding:5px 10px;cursor:pointer" onclick="openNoteId=null;renderFins()">✕</button></div></td></tr>`:'';
     return `<tr draggable="true" data-fid="${c.id}"
       ondragstart="fDragStart(event,${c.id})"
@@ -4689,19 +4767,21 @@ function openMonthMenu(anchor,cur,title,onPick){
   const first=menu.querySelector('button.cur')||menu.querySelector('button');if(first)first.focus({preventScroll:true});
   setTimeout(()=>{document.addEventListener('mousedown',monthMenuOutside,true);document.addEventListener('keydown',monthMenuKey,true);window.addEventListener('scroll',closeMonthMenu,true);window.addEventListener('resize',closeMonthMenu);},0);
 }
-function setMonth(id,m,v){
+function setMonth(id,m,v,y){
+  y=y||CUR_Y;
   const c=clients.find(c=>String(c.id)===String(id)); if(!c) return;
-  if(!c.months) c.months={};
-  if((c.months[m]||0)===v) return;
-  c.months[m]=v;
+  if(stateOf(c,y,m)===v) return;
+  setStateOf(c,y,m,v);
   saveData(); renderClients(); renderDashboard(); if(typeof renderFins==='function') renderFins();
-  const labels={0:'⬜ '+m+' remis à zéro', 1:'✓ '+m+' marqué payé', 2:'🔴 '+m+' en attente (facture envoyée)', 3:'⏸ '+m+' sans facturation (pause)'};
+  const ml=y===CUR_Y?m:m+' '+y;
+  const labels={0:'⬜ '+ml+' remis à zéro', 1:'✓ '+ml+' marqué payé', 2:'🔴 '+ml+' en attente (facture envoyée)', 3:'⏸ '+ml+' sans facturation (pause)'};
   toast(labels[v]);
 }
-function toggleMonth(id,m,ev){
+function toggleMonth(id,m,ev,y){
+  y=y||CUR_Y;
   const c=clients.find(c=>c.id===id); if(!c) return;
-  const cur=(c.months&&c.months[m])||0;
-  openMonthMenu(ev&&ev.currentTarget?ev.currentTarget:(ev&&ev.target)||null,cur,c.name+' · '+m,v=>setMonth(id,m,v));
+  const cur=stateOf(c,y,m);
+  openMonthMenu(ev&&ev.currentTarget?ev.currentTarget:(ev&&ev.target)||null,cur,c.name+' · '+m+' '+y,v=>setMonth(id,m,v,y));
 }
 function toggleNote(id){openNoteId=openNoteId===id?null:id;renderClients();if(openNoteId)setTimeout(()=>document.getElementById('ni_'+id)?.focus(),50);}
 function saveNote(id){
@@ -4842,7 +4922,7 @@ function convertToClient(id){
   if(p.status==='Client converti'){ toast(`${p.name} est déjà un client converti`); return; }
   if(!confirm(`Convertir "${p.name}" en client actif ?`)) return;
   const months={};MONTHS.forEach(m=>months[m]=0);
-  clients.push({id:nextClientId(),name:p.name,status:'Prestations en cours',ca:p.ca||0,prel:'',accomp:p.solutions||[],months,notes:`Converti depuis prospection (${p.date||''})`});
+  clients.push({id:nextClientId(),name:p.name,status:'Prestations en cours',ca:p.ca||0,prel:'',accomp:p.solutions||[],months,monthsYear:CUR_Y,notes:`Converti depuis prospection (${p.date||''})`});
   // 28/11/2026 : le prospect reste dans la liste, au statut « Client converti » (historique de la prospection)
   p.status='Client converti';
   p.convertedAt=todayISO();
@@ -4857,10 +4937,11 @@ function renderDashboard(){
   const caTotal=([...actifs,...enDiff]).reduce((s,c)=>s+(c.ca||0),0);
   const late=clients.filter(isLate);
   const activeAll=[...actifs,...enDiff];
-  const paidNow=activeAll.filter(c=>c.months[CUR_M]===1);
-  const pausedNow=activeAll.filter(c=>c.months[CUR_M]===3);
+  const paidNow=activeAll.filter(c=>stateOf(c,CUR_Y,CUR_M)===1);
+  const pausedNow=activeAll.filter(c=>stateOf(c,CUR_Y,CUR_M)===3);
   const taux=Math.round(paidNow.length/Math.max(activeAll.length-pausedNow.length,1)*100);
-  const prevCa=activeAll.filter(c=>c.months[PREV_M]===1||c.months[PREV_M]===2).reduce((s,c)=>s+(c.ca||0),0);
+  const PREV_Y=CM>0?CUR_Y:CUR_Y-1;
+  const prevCa=activeAll.filter(c=>stateOf(c,PREV_Y,PREV_M)===1||stateOf(c,PREV_Y,PREV_M)===2).reduce((s,c)=>s+(c.ca||0),0);
   const diff=caTotal-prevCa;
   const diffHtml=diff>=0?`<span style="color:var(--green)">▲ +${diff.toLocaleString('fr-FR')} € vs ${PREV_M}</span>`:`<span style="color:var(--red)">▼ ${Math.abs(diff).toLocaleString('fr-FR')} € vs ${PREV_M}</span>`;
 
@@ -4884,7 +4965,7 @@ function renderDashboard(){
   document.getElementById('funnelChart').innerHTML=funnelData.map(f=>{const cnt=prospects.filter(p=>p.status===f.s).length;return `<div class="funnel-item"><div class="funnel-label"><div class="funnel-dot" style="background:${f.c}"></div>${f.l}</div><div class="funnel-count" style="color:${f.c}">${cnt}</div></div>`;}).join('');
 
   document.getElementById('payTitle').textContent=`📅 Suivi paiements — ${CUR_MF} ${CUR_Y}`;
-  const unpaidNow=activeAll.filter(c=>!isSettled(c.months[CUR_M]));
+  const unpaidNow=activeAll.filter(c=>!isSettled(stateOf(c,CUR_Y,CUR_M)));
   const caPaid=paidNow.reduce((s,c)=>s+(c.ca||0),0);
   document.getElementById('paymentStatus').innerHTML=`
     <div style="display:flex;gap:12px;margin-bottom:12px">
@@ -4905,7 +4986,7 @@ function renderDashboard(){
     ${unpaidNow.length===0?`<div style="text-align:center;padding:10px;color:var(--green);font-weight:600">🎉 Tous ont payé ce mois !</div>`:''}
   `;
 
-  const last6=[...Array(6)].map((_,i)=>{const idx=(CM-5+i+12)%12;const m=MONTHS[idx];const ca=activeAll.filter(c=>c.months[m]===1).reduce((s,c)=>s+(c.ca||0),0);return{m,ca};});
+  const last6=[...Array(6)].map((_,i)=>{const k=CM-5+i;const idx=(k+12)%12;const yy=k<0?CUR_Y-1:CUR_Y;const m=MONTHS[idx];const ca=activeAll.filter(c=>stateOf(c,yy,m)===1).reduce((s,c)=>s+(c.ca||0),0);return{m,ca};});
   const maxBar=Math.max(...last6.map(x=>x.ca),1);
 
   // Compute % change vs previous month for each bar
@@ -4998,24 +5079,30 @@ function goToTrips(){const navBtn=document.querySelector(`.nav-btn[data-tab="tri
 function goToAgenda(){const navBtn=document.querySelector(`.nav-btn[data-tab="agenda"]`);if(navBtn) showTab('agenda',navBtn);else showTab('agenda');}
 
 function monthToggleCls(v){return v===1?'on':(v===2?'st2':(v===3?'st3':''));}
+let modalYears={},modalYear=CUR_Y;
+function initModalYears(c){modalYears={};billingYears().forEach(y=>{modalYears[y]={...monthsOf(c,y)};});modalYear=clientYear;renderModalYear();}
+function readModalGrid(){const g={};document.querySelectorAll('#clientMonthsGrid .month-toggle').forEach(el=>g[el.dataset.month]=parseInt(el.dataset.state||'0',10)||0);return g;}
+function renderModalYear(){const el=document.getElementById('clientMonthsYear');if(el)el.innerHTML=yearSwitchHtml(modalYear,'setModalYear');const lb=document.getElementById('clientMonthsLabel');if(lb)lb.textContent='Mois payés · '+modalYear;buildMonthsGrid(modalYears[modalYear]||{});}
+function setModalYear(y){modalYears[modalYear]=readModalGrid();modalYear=y;renderModalYear();}
 function buildMonthsGrid(sel){document.getElementById('clientMonthsGrid').innerHTML=MONTHS.map(m=>{const v=sel[m]||0;return `<div class="month-toggle ${monthToggleCls(v)}" onclick="pickModalMonth(this,event)" data-month="${m}" data-state="${v}" title="${v===3?'Sans facturation (pause)':(v===2?'Facture envoyée':(v===1?'Payé':'À faire'))}">${m}</div>`;}).join('');}
 function pickModalMonth(el,ev){const cur=parseInt(el.dataset.state||'0',10)||0;openMonthMenu(el,cur,'Mois · '+el.dataset.month,v=>{el.dataset.state=v;el.className='month-toggle '+monthToggleCls(v);el.title=v===3?'Sans facturation (pause)':(v===2?'Facture envoyée':(v===1?'Payé':'À faire'));});}
 
-function openClientModal(){editClientId=null;document.getElementById('clientModalTitle').textContent='👥 Nouveau client';document.getElementById('clientSaveLabel').textContent='Enregistrer';['c_name','c_ca','c_prel','c_notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('c_status').value='Prestations en cours';Array.from(document.getElementById('c_accomp').options).forEach(o=>o.selected=false);buildMonthsGrid({});['c_start','c_end','c_prodNote'].forEach(id=>document.getElementById(id).value='');fillRespOptions('');document.getElementById('c_prod').value='';toggleProdNote();buildLaunchRows(null);document.getElementById('clientOverlay').classList.add('open');}
+function openClientModal(){editClientId=null;document.getElementById('clientModalTitle').textContent='👥 Nouveau client';document.getElementById('clientSaveLabel').textContent='Enregistrer';['c_name','c_ca','c_prel','c_notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('c_status').value='Prestations en cours';Array.from(document.getElementById('c_accomp').options).forEach(o=>o.selected=false);buildMonthsGrid({});['c_start','c_end','c_prodNote'].forEach(id=>document.getElementById(id).value='');fillRespOptions('');document.getElementById('c_prod').value='';toggleProdNote();buildLaunchRows(null);initModalYears(null);document.getElementById('clientOverlay').classList.add('open');}
 
-function editClient(id){const c=clients.find(c=>c.id===id);editClientId=id;document.getElementById('clientModalTitle').textContent='✏️ Modifier le client';document.getElementById('clientSaveLabel').textContent='Mettre à jour';document.getElementById('c_name').value=c.name;document.getElementById('c_status').value=c.status;document.getElementById('c_ca').value=c.ca||'';document.getElementById('c_prel').value=c.prel||'';document.getElementById('c_notes').value=c.notes||'';Array.from(document.getElementById('c_accomp').options).forEach(o=>o.selected=(c.accomp||[]).includes(o.value));buildMonthsGrid(c.months||{});document.getElementById('c_start').value=c.start||'';document.getElementById('c_end').value=c.end||'';fillRespOptions(c.resp||'');document.getElementById('c_prod').value=prodOf(c);document.getElementById('c_prodNote').value=c.prodNote||'';toggleProdNote();buildLaunchRows(c);document.getElementById('clientOverlay').classList.add('open');}
+function editClient(id){const c=clients.find(c=>c.id===id);editClientId=id;document.getElementById('clientModalTitle').textContent='✏️ Modifier le client';document.getElementById('clientSaveLabel').textContent='Mettre à jour';document.getElementById('c_name').value=c.name;document.getElementById('c_status').value=c.status;document.getElementById('c_ca').value=c.ca||'';document.getElementById('c_prel').value=c.prel||'';document.getElementById('c_notes').value=c.notes||'';Array.from(document.getElementById('c_accomp').options).forEach(o=>o.selected=(c.accomp||[]).includes(o.value));initModalYears(c);document.getElementById('c_start').value=c.start||'';document.getElementById('c_end').value=c.end||'';fillRespOptions(c.resp||'');document.getElementById('c_prod').value=prodOf(c);document.getElementById('c_prodNote').value=c.prodNote||'';toggleProdNote();buildLaunchRows(c);document.getElementById('clientOverlay').classList.add('open');}
 
 function saveClient(){
   const name=document.getElementById('c_name').value.trim();if(!name){alert('Nom requis');return;}
   const accomp=Array.from(document.getElementById('c_accomp').selectedOptions).map(o=>o.value);
-  const months={};document.querySelectorAll('#clientMonthsGrid .month-toggle').forEach(el=>months[el.dataset.month]=parseInt(el.dataset.state||'0',10)||0);
+  modalYears[modalYear]=readModalGrid();
   const prod=document.getElementById('c_prod').value||'';
-  const data={name,status:document.getElementById('c_status').value,ca:parseFloat(document.getElementById('c_ca').value)||0,prel:document.getElementById('c_prel').value.trim(),accomp,months,notes:document.getElementById('c_notes').value.trim(),
+  const data={name,status:document.getElementById('c_status').value,ca:parseFloat(document.getElementById('c_ca').value)||0,prel:document.getElementById('c_prel').value.trim(),accomp,notes:document.getElementById('c_notes').value.trim(),
     start:document.getElementById('c_start').value||'',end:document.getElementById('c_end').value||'',resp:document.getElementById('c_resp').value||'',
     prod,prodNote:prod?document.getElementById('c_prodNote').value.trim():''};
   const launch=readLaunch(); if(Object.keys(launch).length||launchHadKey) data.launch=launch;
-  if(editClientId!==null){const i=clients.findIndex(c=>c.id===editClientId);if(prodOf(clients[i])!==prod) data.prodSince=parisTodayISO();clients[i]={...clients[i],...data};toast('Client mis à jour ✓');}
-  else{if(prod) data.prodSince=parisTodayISO();clients.push({id:nextClientId(),...data});toast('Client ajouté ✓');}
+  const applyYears=c=>{Object.keys(modalYears).forEach(k=>{const y=+k,g=modalYears[k]||{};if(y===monthsYearOf(c)){c.months={...g};}else{const any=MONTHS.some(m=>(g[m]||0)!==0);if(any||(c.years&&c.years[y])){if(!c.years)c.years={};c.years[y]={...g};}}});};
+  if(editClientId!==null){const i=clients.findIndex(c=>c.id===editClientId);if(prodOf(clients[i])!==prod) data.prodSince=parisTodayISO();clients[i]={...clients[i],...data};applyYears(clients[i]);toast('Client mis à jour ✓');}
+  else{if(prod) data.prodSince=parisTodayISO();const nc={id:nextClientId(),...data,months:{},monthsYear:CUR_Y};applyYears(nc);clients.push(nc);toast('Client ajouté ✓');}
   saveData();closeModal('clientOverlay');renderClients();renderDashboard();
 }
 
@@ -8454,6 +8541,7 @@ function applyExternalUpdate(key){
   switch(key){
     case 'influ_clients3':
       clients = parsed;
+      rolloverYears();
       if(tab==='clients') renderClients();
       else if(tab==='fins') renderFins();
       else if(tab==='services') renderServices();
@@ -11154,14 +11242,14 @@ function mListClients(){
   list.sort((a,b)=>(b.ca||0)-(a.ca||0));
   if(!list.length) return '<div class="m-empty">Aucun client</div>';
   return list.map(c=>{
-    const st=(c.months&&c.months[CUR_M])||0;
+    const st=stateOf(c,CUR_Y,CUR_M);
     let lbl=st===1?'✓ Payé':st===2?'🔴 En attente':st===3?'⏸ Sans fact.':'✕ Non payé';
     let cls=st===1?'':(st===2?'pend':(st===3?'pause':'un'));
     if(c.status==='En pause'&&!st){ lbl='⏸ En pause'; cls='pause'; }
     return `<div class="m-client tap" onclick="editClient(${mArg(c.id)})"><div class="ci"><div class="cn">${mEsc(c.name)}</div><div class="cs">${mStatusPill(c.status)}${c.prel?'<span>· '+mEsc(c.prel)+'</span>':''}</div>${typeof clientChipsHtml==='function'?clientChipsHtml(c):''}</div><div class="cm"><div class="ca">${mFmt(c.ca)}</div><button class="m-paybtn ${cls}" onclick="event.stopPropagation();mTogglePay(${mArg(c.id)},event)" aria-label="Paiement de ${mAttr(CUR_M)}">${lbl}</button></div></div>`;
   }).join('');
 }
-function mTogglePay(id,ev){ const c=clients.find(x=>String(x.id)===String(id)); if(!c) return; const cur=(c.months&&c.months[CUR_M])||0; openMonthMenu(ev&&ev.currentTarget?ev.currentTarget:null,cur,(c.name||'')+' · '+CUR_M,v=>{ setMonth(c.id,CUR_M,v); mScheduleRender(); }); }
+function mTogglePay(id,ev){ const c=clients.find(x=>String(x.id)===String(id)); if(!c) return; const cur=stateOf(c,CUR_Y,CUR_M); openMonthMenu(ev&&ev.currentTarget?ev.currentTarget:null,cur,(c.name||'')+' · '+CUR_M,v=>{ setMonth(c.id,CUR_M,v,CUR_Y); mScheduleRender(); }); }
 
 // ── FINS DE CONTRAT ──
 function mScreenFins(){ return mSearchBox('fins','Rechercher un ancien client…')+`<div class="m-list" id="mList">${mListFins()}</div>`; }
