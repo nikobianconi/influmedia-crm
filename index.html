@@ -2471,9 +2471,9 @@ select.lead-inline-st option{color:#0F172A;background:#fff;text-transform:none;f
 #tab-cnotes{--cn-bg:var(--dark2);--cn-ink:#F4F2ED;--cn-ink2:rgba(244,242,237,.8);--cn-mut:#9DB9C2;--cn-line:rgba(255,255,255,.08);--cn-sel:rgba(26,143,163,.24);--cn-field:rgba(255,255,255,.06);--cn-acc:#5CC3D4}
 #cnMob{--cn-bg:#11252A;--cn-ink:#F4F2ED;--cn-ink2:rgba(244,242,237,.8);--cn-mut:#9DB9C2;--cn-line:rgba(255,255,255,.08);--cn-sel:rgba(26,143,163,.24);--cn-field:rgba(255,255,255,.06);--cn-acc:#5CC3D4}
 [data-theme="day"] #tab-cnotes,[data-theme="day"] #cnMob{--cn-bg:#fff;--cn-ink:#0D1F24;--cn-ink2:#33474C;--cn-mut:#586C71;--cn-line:rgba(13,31,36,.09);--cn-sel:#E3EFF0;--cn-field:#F4F3EF;--cn-acc:#116776}
-.cn3{display:grid;grid-template-columns:236px 300px minmax(0,1fr);height:calc(100vh - 178px);min-height:480px;background:var(--cn-bg);border:1px solid var(--cn-line);border-radius:22px;overflow:hidden;color:var(--cn-ink)}
-[data-theme="day"] .cn3{box-shadow:0 1px 2px rgba(13,31,36,.04),0 12px 32px -14px rgba(13,31,36,.16)}
-.cn3>*{min-width:0;min-height:0}
+.cn2{display:grid;grid-template-columns:270px minmax(0,1fr);height:calc(100vh - 178px);min-height:480px;background:var(--cn-bg);border:1px solid var(--cn-line);border-radius:22px;overflow:hidden;color:var(--cn-ink)}
+[data-theme="day"] .cn2{box-shadow:0 1px 2px rgba(13,31,36,.04),0 12px 32px -14px rgba(13,31,36,.16)}
+.cn2>*{min-width:0;min-height:0}
 .cn-side,.cn-mid{display:flex;flex-direction:column;border-right:1px solid var(--cn-line)}
 .cn-scroll{overflow-y:auto;flex:1;min-height:0;padding:6px 10px 14px}
 .cn-field{display:flex;align-items:center;gap:8px;background:var(--cn-field)!important;border-radius:12px;margin:12px 12px 6px;padding:0 12px}
@@ -2540,7 +2540,7 @@ select.cn-midh option{font-size:14px;font-weight:500;color:#0D1F24;background:#f
 #cnTitle::placeholder{color:var(--cn-mut);opacity:.75}
 #cnText{outline:none;font-size:15.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-height:180px;-webkit-user-select:text;user-select:text;caret-color:var(--st-coral,#FF5F5F)}
 #cnText .ln{min-height:1.6em;position:relative}
-#cnText.vide .ln:first-child::after{content:'Écris ici. Tout le monde la voit, tout s\'enregistre seul.';color:var(--cn-mut);position:absolute;left:0;top:0;pointer-events:none}
+#cnText.vide .ln:first-child::after{content:'Écris ici. Toute l\'équipe voit la note, elle s\'enregistre toute seule.';color:var(--cn-mut);position:absolute;left:0;top:0;pointer-events:none}
 #cnText .ln.chk{padding-left:32px;margin:3px 0}
 #cnText .ln.chk::before{content:'';position:absolute;left:0;top:.12em;width:21px;height:21px;border-radius:50%;border:2px solid var(--cn-mut);cursor:pointer;box-sizing:border-box}
 #cnText .ln.chk.on::before{background:#1A8A9E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.4 3.4L15 7'/%3E%3C/svg%3E") center/17px no-repeat;border-color:#1A8A9E}
@@ -2559,26 +2559,43 @@ select.cn-midh option{font-size:14px;font-weight:500;color:#0D1F24;background:#f
 .cn-trashbar{display:flex;align-items:center;gap:10px;margin:12px 18px 0;padding:10px 14px;border-radius:12px;background:var(--cn-field);font-size:13px;color:var(--cn-ink2)}
 .cn-trashbar[hidden]{display:none}.cn-trashbar span{flex:1}
 #cnBack{display:none}
-@media(max-width:1240px) and (min-width:761px){.cn-lg{display:none}.cn3{grid-template-columns:186px 236px minmax(0,1fr)}.cn-stat{display:none}.cn-stat.ko{display:block}.cn-doc{padding:14px 20px 60px}}
-@media(max-width:980px) and (min-width:761px){.cn3{grid-template-columns:0 220px minmax(0,1fr)}.cn-side{display:none}.cn3{grid-template-columns:220px minmax(0,1fr)}}
+.cn-name{flex:1;min-width:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0;color:var(--cn-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cnEd .cn-top{padding:14px 26px 12px;border-bottom:none}
+#cnEd .cn-new{flex:none;width:auto;white-space:nowrap}#cnEd .cn-new[hidden]{display:none!important}
+.cn-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 26px 12px}.cn-tabs[hidden]{display:none}
+.cn-tab{border:none;background:var(--cn-field);color:var(--cn-ink2);font:600 13px/1.2 inherit;font-family:inherit;min-height:36px;padding:8px 14px;border-radius:99px;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.cn-tab:hover{background:var(--cn-sel)}.cn-tab.on{background:#116776;color:#fff}
+.cn-tab:focus-visible{outline:2px solid var(--cn-acc);outline-offset:2px}
+#cnEd .cn-doc{border-top:1px solid var(--cn-line);padding-top:18px}
+.cn-foot{display:flex;align-items:center;gap:8px;padding:10px 18px;border-top:1px solid var(--cn-line)}
+.cn-foot .cn-who{font-size:12px;color:var(--cn-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px}.cn-foot .cn-who b{color:var(--cn-acc)}
+#cnEd .cn-menu{top:auto;bottom:62px;transform-origin:bottom right}
+.cn-sep{border-top:1px solid var(--cn-line);margin:10px}
+.cn-nav.two{font-size:12px;line-height:1.35;color:var(--cn-mut)}.cn-nav.two b{color:var(--cn-ink);font-size:13.5px}
 /* Téléphone : la note s'ouvre en plein écran */
 #cnMob{display:none;padding:0!important;background:var(--cn-bg)!important;align-items:stretch!important;justify-content:stretch!important;backdrop-filter:none!important}
 #cnMob.open{display:flex;flex-direction:column}
 @media(max-width:760px){
   #cnMob .cn-lg{display:none}
-  #cnMob .cn-top{padding:calc(8px + env(safe-area-inset-top)) 12px 8px;gap:8px}
+  #cnMob .cn-name{font-size:19px}#cnMob .cn-new{min-width:44px;height:44px;padding:0 14px!important;justify-content:center}
+  #cnMob .cn-tabs{flex-wrap:nowrap;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}#cnMob .cn-tab{min-height:44px}
+  #cnMob .cn-foot{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}#cnMob .cn-foot .cn-who{font-size:11.5px;line-height:1.3}#cnMob .cn-foot:has(.ko) .cn-who{display:none}#cnMob .cn-stat.ko{flex:1;white-space:normal}
+  #cnMob .cn-foot .cn-who b,#cnMob .cn-foot .cn-who span{display:block;overflow:hidden;text-overflow:ellipsis}#cnMob .cn-foot .cn-who span{text-indent:0}
+  #cnMob .cn-top{padding:calc(8px + env(safe-area-inset-top)) 12px 10px;gap:10px}
   #cnMob #cnBack{display:inline-flex}
   #cnMob .cn-ib{min-width:44px;height:44px}#cnMob .cn-avs{display:none}
   #cnMob .cn-tools{padding:10px 14px 0}#cnMob .cn-tools select{height:44px;max-width:150px;font-size:16px}#cnMob .cn-tools .cn-ib{min-width:44px;height:44px}#cnMob .cn-share{height:44px}
-  #cnMob .cn-doc{padding:12px 18px calc(80px + env(safe-area-inset-bottom))}
+  #cnMob .cn-doc{padding:14px 18px 40px}
   #cnMob #cnText{font-size:17px}#cnMob .cn-stat:not(.ko){display:none}
-  #cnMob .cn-menu{top:calc(60px + env(safe-area-inset-top));right:10px}#cnMob .cn-menu button{min-height:44px}#cnMob .cn-menu .cols button{min-height:36px}#cnMob .cn-menu input,#cnMob .cn-menu .mv select{font-size:16px!important}
+  #cnMob .cn-menu{bottom:calc(70px + env(safe-area-inset-bottom));right:10px}#cnMob .cn-menu button{min-height:44px}#cnMob .cn-menu .cols button{min-height:36px}#cnMob .cn-menu input,#cnMob .cn-menu .mv select{font-size:16px!important}
   .m-note-card{width:100%;text-align:left;font-family:inherit;color:inherit;display:block}
   .m-note-card .cm{font-size:12px;color:var(--muted);margin-top:7px}
   .m-cnsel{width:100%;height:46px;border-radius:14px;padding:0 14px;font-size:16px;font-family:inherit;margin:0 0 12px;background:var(--dark2);color:var(--cream);border:1px solid var(--border)}
   [data-theme="day"] .m-cnsel{background:#fff;color:#0D1F24}
 }
 @media(prefers-reduced-motion:reduce){.cn-menu{animation:none}}
+@media(max-width:1100px) and (min-width:761px){.cn2{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:760px){.m-cnrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;font-family:inherit;color:inherit}.m-cnrow .x{flex:1;min-width:0}.m-cnrow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m-cnrow .n{font-weight:800;font-size:14px;color:var(--teal-light)}.m-cnrow .p{margin-top:3px!important}}
 </style>
 </head>
 <body>
@@ -3235,44 +3252,33 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <!-- NOTES CLIENTS -->
 <div id="tab-cnotes" class="tab-content">
-  <div class="page-header">
-    <div class="page-title">📝 <span>Notes clients</span></div>
-    <button class="btn-primary" onclick="openClientNoteModal()" id="cnAddBtn">＋ Nouvelle note</button>
-  </div>
-  <div class="cn3">
+  <div class="page-header"><div class="page-title">📝 <span>Notes clients</span></div></div>
+  <div class="cn2">
     <aside class="cn-side" aria-label="Clients">
-      <label class="cn-field"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input type="text" id="cnSidebarSearch" placeholder="Rechercher un client" aria-label="Rechercher un client" oninput="cnRenderSide()"></label>
+      <label class="cn-field"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input type="text" id="cnSearch" placeholder="Rechercher" aria-label="Rechercher un client ou un mot dans les notes" oninput="cnRenderSide()"></label>
       <div class="cn-scroll" id="cnotesSidebar"></div>
     </aside>
-    <section class="cn-mid" aria-label="Liste des notes">
-      <label class="cn-field"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input type="text" id="cnSearchAll" placeholder="Rechercher dans les notes" aria-label="Rechercher dans les notes" oninput="cnRenderList()"></label>
-      <select class="cn-midh" id="cnMidTitle" aria-label="Choisir le client dont on voit les notes" onchange="cnGoTo(this.value)"></select>
-      <div class="cn-scroll" id="cnotesBody"></div>
-    </section>
-    <section class="cn-pane" id="cnPane" aria-label="Note ouverte">
-      <div class="cn-void" id="cnPaneVoid"></div>
-      <div id="cnEd" hidden>
+    <section class="cn-pane" id="cnPane" aria-label="Notes du client">
+      <div id="cnEd">
         <div class="cn-top">
-          <button class="cn-ib" id="cnBack" onclick="cnMobClose()" aria-label="Retour aux notes"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4L6.500 10l6 6"/></svg></button>
-          <div class="cn-avs" id="cnAvs"></div>
+          <button class="cn-ib" id="cnBack" onclick="cnMobClose()" aria-label="Retour aux clients"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4L6.500 10l6 6"/></svg></button>
+          <h2 class="cn-name" id="cnName"></h2>
+          <button class="btn-primary cn-new" id="cnAddBtn" onclick="cnNew()">＋<span class="cn-lg"> Nouvelle note</span></button>
+        </div>
+        <div class="cn-tabs" id="cnTabs"></div>
+        <div class="cn-trashbar" id="cnTrashBar" hidden><span>Note supprimée.</span><button class="cn-ib" onclick="cnRestore()">Remettre</button></div>
+        <div class="cn-doc" id="cnDoc">
+          <input id="cnTitle" placeholder="Titre" aria-label="Titre de la note" autocomplete="off" maxlength="160">
+          <div id="cnText" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de la note" spellcheck="true"></div>
+        </div>
+        <div class="cn-foot">
+          <button class="cn-ib" onmousedown="event.preventDefault()" onclick="cnToggleCheck()" title="Case à cocher" aria-label="Case à cocher"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M6.800 10.300l2.200 2.200 4.200-4.600"/></svg></button>
+          <button class="cn-ib" onmousedown="event.preventDefault()" onclick="cnBold()" title="Gras" aria-label="Gras"><b>B</b></button>
           <div class="cn-who" id="cnWho"></div>
           <div class="cn-stat" id="cnStat" role="status"></div>
           <button class="cn-ib" onclick="cnMenu()" id="cnMenuBtn" aria-label="Options de la note" aria-haspopup="true">•••</button>
         </div>
         <div class="cn-menu" id="cnMenuBox" hidden></div>
-        <div class="cn-trashbar" id="cnTrashBar" hidden><span>Cette note est dans « Supprimées ».</span><button class="cn-ib" onclick="cnRestore()">Remettre</button></div>
-        <div class="cn-tools">
-          <span class="cn-share"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3.6"/><path d="M1.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="9" r="2.9"/><path d="M15.4 13.2c3.9-.8 7.1 1.4 7.1 5.1h-6c0-2-.4-3.700-1.100-5.100z"/></svg><span>Partagée<span class="cn-lg"> avec l'équipe</span></span></span>
-          <span class="cn-cli" id="cnCli"></span><select id="cnClient" aria-label="Client de cette nouvelle note" onchange="cnChangeClient(this.value)" hidden></select>
-          <span class="sp"></span>
-          <button class="cn-ib" onmousedown="event.preventDefault()" onclick="cnToggleCheck()" title="Case à cocher" aria-label="Case à cocher"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M6.800 10.300l2.200 2.200 4.200-4.600"/></svg></button>
-          <button class="cn-ib" onmousedown="event.preventDefault()" onclick="cnBold()" title="Gras" aria-label="Gras"><b>B</b></button>
-        </div>
-        <div class="cn-doc" id="cnDoc">
-          <input id="cnTitle" placeholder="Titre" aria-label="Titre de la note" autocomplete="off" maxlength="160">
-          <div class="cn-tags" id="cnTags"></div>
-          <div id="cnText" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de la note" spellcheck="true"></div>
-        </div>
       </div>
     </section>
   </div>
@@ -8993,7 +8999,6 @@ function clientColorFor(clientId){
 // ║ editors[], trashedAt.
 // ╚══════════════════════════════════════════════════════════════
 const CN_KEY='influ_client_notes', CN_WAIT_KEY='influ_cnotes_attente';
-let cnFresh=null; // note tout juste créée hors d'une fiche client : on peut encore choisir son client
 let cnOpenId=null, cnDraft=null, cnShown={title:'',content:''}, cnDirty=false, cnTimer=null, cnSince=0;
 let cnWait=Storage.get(CN_WAIT_KEY,{})||{}, cnBusy=false, cnRetry=null, cnState='ok';
 const cnCopy=o=>JSON.parse(JSON.stringify(o));
@@ -9096,9 +9101,10 @@ function cnReceive(list){
 }
 function cnAfterSync(){
   if(cnOpenId!==null){
-    const n=cnGet(cnOpenId);
-    if(!n) cnCloseNote();
-    else{
+    const n=cnGet(cnOpenId), chez=n&&(n===cnDraft||cnNotesOf(cnSelectedClient).includes(n));
+    // note partie ailleurs, ou premier texte d'un collègue pendant que ma page est blanche
+    if(!cnDirty&&(!chez||(n===cnDraft&&cnAuto&&cnNotesOf(cnSelectedClient).length))){ cnOpenId=null; selectCnoteClient(cnSelectedClient,{calme:true}); }
+    else if(n){
       const ed=document.getElementById('cnText'), ti=document.getElementById('cnTitle');
       const txt=cnRead(ed), t=ti.value;
       const nt=t===cnShown.title?(n.title||''):t, nc=cnMerge3(cnShown.content,txt,n.content||'');
@@ -9110,7 +9116,7 @@ function cnAfterSync(){
       cnRenderHead();
     }
   }
-  if(activeTabName()==='cnotes'&&!isMobileView()){ cnRenderSide(); cnRenderList(); }
+  if(activeTabName()==='cnotes'&&!isMobileView()) cnRenderSide();
   if(isMobileView()&&typeof mScheduleRender==='function') mScheduleRender();
 }
 function cnPlan(){
@@ -9129,8 +9135,7 @@ function cnSaveNow(){
   if(title===(n.title||'')&&content===(n.content||'')){ if(!Object.keys(cnWait).length) cnSetState('ok'); return; }
   cnShown={title,content};
   cnCommit(cnOpenId,{title,content});
-  cnRenderHead(); cnRenderSide(); cnRenderList();
-  if(isMobileView()) mScheduleRender();
+  cnRefresh();
 }
 function cnSetState(s){
   cnState=s; const el=document.getElementById('cnStat'); if(!el) return;
@@ -9293,174 +9298,117 @@ function cnTitres(n){
   return {t:t.slice(0,120),p:(l[0]||'Aucun autre texte').slice(0,140)};
 }
 const cnAlive=n=>!n.trashedAt;
-function cnMatch(n,q){ return !q||[n.title,n.content,(n.tags||[]).join(' '),n.clientId?cnoteClientName(n.clientId):''].join(' ').toLowerCase().includes(q); }
-function cnListFor(sel,q){
-  let l=clientNotes.filter(n=>sel==='trash'?!cnAlive(n):cnAlive(n));
-  if(sel==='mine') l=l.filter(n=>n.author===currentUser.id);
-  else if(sel==='free') l=l.filter(n=>!n.clientId);
-  else if(typeof sel==='number') l=l.filter(n=>n.clientId===sel);
-  return l.filter(n=>cnMatch(n,q)).sort((a,b)=>String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||'')));
+
+// ── Un client = sa page de notes ──
+// cnSelectedClient : numéro du client, 'free' (Influmedia) ou 'trash' (supprimées)
+let cnAuto=false; // page blanche ouverte toute seule pour un client sans note
+const CN_LAST='influ_cnotes_dernier';
+function cnNotesOf(k){
+  return clientNotes.filter(n=>k==='trash'?!cnAlive(n):cnAlive(n)&&(k==='free'?!n.clientId:n.clientId===k))
+    .sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
 }
+function cnRecent(l){ return l.slice().sort((a,b)=>String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||'')))[0]||null; }
 function cnClientsList(){
   return clients.filter(c=>c.status!=='Fin de contrat'||clientNotes.some(n=>cnAlive(n)&&n.clientId===c.id)).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
 }
-const CN_PPL='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3.6"/><path d="M1.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="9" r="2.9"/><path d="M15.4 13.2c3.9-.8 7.1 1.400 7.1 5.100h-6c0-2-.4-3.700-1.100-5.100z"/></svg>';
-function cnIco(p){ return `<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; }
+function cnName(k){ return k==='free'?'Influmedia':k==='trash'?'Notes supprimées':cnoteClientName(k); }
+function cnDefault(){
+  let k=Storage.get(CN_LAST,null);
+  if(k==='free'||cnClientsList().some(c=>c.id===k)) return k;
+  const n=cnRecent(clientNotes.filter(cnAlive)); return n&&n.clientId?n.clientId:'free';
+}
+function cnFind(q){ return clientNotes.filter(n=>cnAlive(n)&&[n.title,n.content].join(' ').toLowerCase().includes(q)).slice(0,30); }
 
-// ── Colonnes ──
 function cnRenderSide(){
   const sb=document.getElementById('cnotesSidebar'); if(!sb) return;
-  const q=(document.getElementById('cnSidebarSearch').value||'').toLowerCase().trim(), al=clientNotes.filter(cnAlive);
-  const row=(k,ic,nm,n,extra)=>`<button class="cn-nav${cnSelectedClient===k?' on':''}${extra||''}" onclick="selectCnoteClient(${typeof k==='string'?`'${k}'`:k})">${ic}<span class="nm">${escapeHtml(nm)}</span><span class="n">${n||''}</span></button>`;
-  let h='';
-  if(!q){
-    h+=row(null,cnIco('<path d="M5 3h7l4 4v10H5z"/><path d="M8 10h5M8 13h5"/>'),'Toutes les notes',al.length);
-    h+=row('free',cnIco('<path d="M3 9l7-6 7 6v8H3z"/><path d="M8 17v-5h4v5"/>'),'Influmedia (hors client)',al.filter(n=>!n.clientId).length);
-    h+=row('mine',cnIco('<circle cx="10" cy="7" r="3.200"/><path d="M4 17c.6-3.300 3-5 6-5s5.400 1.700 6 5"/>'),'Créées par moi',al.filter(n=>n.author===currentUser.id).length);
-    const tr=clientNotes.length-al.length;
-    if(tr) h+=row('trash',cnIco('<path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/>'),'Supprimées',tr);
-  }
+  const q=(document.getElementById('cnSearch').value||'').toLowerCase().trim();
+  const row=(k,nm,col)=>{ const n=cnNotesOf(k).length; return `<button class="cn-nav${cnSelectedClient===k?' on':''}${n?'':' zero'}" data-k="${k}"${cnSelectedClient===k?' aria-current="true"':''} onclick="selectCnoteClient(${typeof k==='string'?`'${k}'`:k})"><span class="pt" style="background:${col}"></span><span class="nm">${escapeHtml(nm)}</span><span class="n">${n||''}</span></button>`; };
   const cl=cnClientsList().filter(c=>!q||c.name.toLowerCase().includes(q));
-  h+=`<div class="cn-h">Clients</div>`+(cl.map(c=>{ const n=al.filter(x=>x.clientId===c.id).length; return row(c.id,`<span class="pt" style="background:${clientColorFor(c.id)}"></span>`,c.name,n,n?'':' zero'); }).join('')||'<div class="cn-void">Aucun client trouvé</div>');
+  let h=(!q||'influmedia'.includes(q)?row('free','Influmedia','#FF5F5F'):'')+cl.map(c=>row(c.id,c.name,clientColorFor(c.id))).join('');
+  if(q){
+    const f=cnFind(q);
+    if(f.length) h+=`<div class="cn-h">Dans les notes</div>`+f.map(n=>`<button class="cn-nav two" onclick="cnGoNote(${n.id})"><span class="nm"><b>${escapeHtml(cnTitres(n).t)}</b><br>${escapeHtml(cnName(n.clientId||'free'))}</span></button>`).join('');
+    if(!h) h='<div class="cn-void">Rien trouvé</div>';
+  }else if(clientNotes.some(n=>!cnAlive(n))) h+=`<div class="cn-sep"></div>`+row('trash','Notes supprimées','#94A3A8');
   sb.innerHTML=h;
-}
-function cnItem(n,sel){
-  const x=cnTitres(n), pr=checklistProgress(n.content), who=cnFirst(n.updatedBy||n.author);
-  const cli=(typeof sel!=='number'&&n.clientId)?cnoteClientName(n.clientId):'';
-  return `<button class="cn-item${String(n.id)===String(cnOpenId)?' on':''}${n.done?' done':''}" data-nid="${n.id}" onclick="cnOpen(${n.id})">
-    <div class="t"><span class="cn-dot ${escapeHtml(n.color||'yellow')}"></span><span>${n.pinned?'📌 ':''}${escapeHtml(x.t)}</span></div>
-    ${cli?`<div class="k">${escapeHtml(cli)}</div>`:''}<div class="p">${escapeHtml(x.p)}</div>
-    <div class="m" title="Partagée avec l'équipe">${CN_PPL}<span class="g">${escapeHtml('Partagée · '+(who?who+' · ':'')+cnWhen(n.updatedAt||n.createdAt,true))}</span>${pr.total?`<span class="pr">${pr.faites}/${pr.total}</span>`:''}</div>
-  </button>`;
-}
-function cnGroups(l,sel,item){
-  if(sel==='trash') return l.map(n=>item(n,sel)).join('');
-  const pin=l.filter(n=>n.pinned&&!n.done), fin=l.filter(n=>n.done), std=l.filter(n=>!n.pinned&&!n.done);
-  return (pin.length?`<div class="cn-h">Épinglées</div>`+pin.map(n=>item(n,sel)).join(''):'')
-    +(std.length&&pin.length?`<div class="cn-h">Notes</div>`:'')+std.map(n=>item(n,sel)).join('')
-    +(fin.length?`<div class="cn-h">Réalisées</div>`+fin.map(n=>item(n,sel)).join(''):'');
-}
-// Menu de navigation : change le client AFFICHÉ, ne touche jamais aux notes
-function cnGoOptions(){
-  const al=clientNotes.filter(cnAlive), nb=n=>n?' ('+n+')':'', o=(k,l)=>`<option value="${k}">${escapeHtml(l)}</option>`;
-  return o('','Toutes les notes')+o('free','Influmedia (hors client)')+o('mine','Créées par moi')+(al.length<clientNotes.length?o('trash','Supprimées'):'')
-    +`<optgroup label="Clients">${cnClientsList().map(c=>o(c.id,c.name+nb(al.filter(n=>n.clientId===c.id).length))).join('')}</optgroup>`;
-}
-function cnGoTo(v){ document.getElementById('cnMidTitle').blur(); selectCnoteClient(v===''?null:(/^\d+$/.test(v)?+v:v)); }
-function cnClientOptions(n){
-  return '<option value="">Influmedia (hors client)</option>'+cnClientsList().map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')+(n.clientId&&!clients.some(c=>c.id===n.clientId)?`<option value="${n.clientId}">Client supprimé</option>`:'');
-}
-function cnSelLabel(s){ return s===null?'Toutes les notes':s==='free'?'Influmedia (hors client)':s==='mine'?'Créées par moi':s==='trash'?'Supprimées':cnoteClientName(s); }
-function cnRenderList(){
-  const b=document.getElementById('cnotesBody'); if(!b) return;
-  const q=(document.getElementById('cnSearchAll').value||'').toLowerCase().trim(), l=cnListFor(cnSelectedClient,q);
-  const ms=document.getElementById('cnMidTitle');
-  if(document.activeElement!==ms){ ms.innerHTML=cnGoOptions(); ms.value=cnSelectedClient===null?'':String(cnSelectedClient); }
-  b.innerHTML=l.length?cnGroups(l,cnSelectedClient,cnItem):`<div class="cn-void"><b>${q?'Rien trouvé':'Aucune note'}</b>${q?'Essaie un autre mot, ou cherche dans « Toutes les notes ».':cnSelectedClient==='trash'?'':'Clique sur « Nouvelle note » : toute l\'équipe la verra.'}</div>`;
 }
 function cnRenderHead(){
   const n=cnGet(cnOpenId); if(!n) return;
-  const eds=[...new Set([n.author,...(n.editors||[]),n.updatedBy].filter(Boolean))].slice(0,4);
-  document.getElementById('cnAvs').innerHTML=eds.map(cnAv).join('');
-  const by=cnFirst(n.updatedBy), au=cnFirst(n.author);
-  document.getElementById('cnWho').innerHTML=n===cnDraft?'<div>Nouvelle note</div>':
-    `<div>Modifiée ${by?'par <b>'+escapeHtml(by)+'</b> ':''}${escapeHtml(cnWhen(n.updatedAt||n.createdAt))}</div><div class="c">Créée ${au?'par '+escapeHtml(au)+' ':''}${escapeHtml(cnWhen(n.createdAt))}</div>`;
-  document.getElementById('cnTags').innerHTML=(n.tags||[]).map(t=>`<span>${escapeHtml(t)}</span>`).join('');
+  const tr=cnSelectedClient==='trash';
+  document.getElementById('cnName').textContent=cnName(cnSelectedClient);
+  document.getElementById('cnAddBtn').hidden=tr;
   document.getElementById('cnTrashBar').hidden=!n.trashedAt;
-  const s=document.getElementById('cnClient'), fr=String(cnFresh)===String(n.id), cl=document.getElementById('cnCli');
-  s.hidden=!fr; cl.hidden=fr; cl.textContent=n.clientId?cnoteClientName(n.clientId):'Influmedia (hors client)';
-  if(document.activeElement!==s){ s.innerHTML=cnClientOptions(n); s.value=n.clientId?String(n.clientId):''; }
+  const l=cnNotesOf(cnSelectedClient); if(n===cnDraft) l.push(n);
+  const tb=document.getElementById('cnTabs'); tb.hidden=l.length<2;
+  tb.innerHTML=l.map(x=>`<button class="cn-tab${x===n||x.id===n.id?' on':''}" data-nid="${x.id}"${x.id===n.id?' aria-current="true"':''} onclick="cnOpen(${x.id})">${escapeHtml(x===cnDraft?'Nouvelle note':cnTitres(x).t.slice(0,34))}</button>`).join('');
+  const by=cnFirst(n.updatedBy||n.author);
+  document.getElementById('cnWho').innerHTML=`<b>👥 Partagée avec l'équipe</b>`+(n===cnDraft?'':` <span>· ${n.updatedBy?'Modifiée':'Écrite'} ${by?'par '+escapeHtml(by)+' ':''}${escapeHtml(cnWhen(n.updatedAt||n.createdAt))}${n.updatedBy&&n.author&&n.author!==n.updatedBy&&cnFirst(n.author)?' · Créée par '+escapeHtml(cnFirst(n.author)):''}</span>`);
 }
 function renderClientNotes(){
-  cnRenderSide(); cnRenderList();
+  if(cnSelectedClient===null) cnSelectedClient=cnDefault();
   if(isMobileView()) return;
   cnPlace();
-  if(cnOpenId===null||!cnGet(cnOpenId)){ const l=cnListFor(cnSelectedClient,''); if(l.length) cnOpen(l[0].id,true); else cnCloseNote(); }
-  else cnRenderHead();
+  if(cnOpenId===null||!cnGet(cnOpenId)) selectCnoteClient(cnSelectedClient,{calme:true}); else { cnRenderSide(); cnRenderHead(); }
 }
-function selectCnoteClient(k){
-  cnSaveNow(); cnSelectedClient=k;
-  const l=cnListFor(k,(document.getElementById('cnSearchAll').value||'').toLowerCase().trim());
-  cnRenderSide(); cnRenderList();
-  if(l.length) cnOpen(l[0].id,true); else cnCloseNote();
+// Ouvre la page d'un client : sa dernière note, ou une page blanche prête à écrire
+function selectCnoteClient(k,o){
+  o=o||{}; cnSaveNow(); cnMenu(false); cnDraft=null;
+  if(k==='trash'&&!cnNotesOf('trash').length) k=cnDefault();
+  cnSelectedClient=k; if(k!=='trash') try{ localStorage.setItem(CN_LAST,JSON.stringify(k)); }catch(e){}
+  const l=cnNotesOf(k), n=l.find(x=>String(x.id)===String(o.id))||cnRecent(l);
+  if(n) cnOpen(n.id); else { cnBlank(true); if(!o.calme&&!isMobileView()){ const ed=document.getElementById('cnText'); ed.focus(); cnSetCaret(ed.firstElementChild,0); } }
+  cnRenderSide();
 }
+function cnGoNote(id){ const n=cnGet(id); if(!n) return; selectCnoteClient(n.clientId||'free',{id}); if(isMobileView()) document.getElementById('cnMob').classList.add('open'); }
+function cnBlank(auto){
+  const now=new Date().toISOString(); cnSaveNow();
+  cnDraft={id:Date.now()*100+Math.floor(Math.random()*100),clientId:typeof cnSelectedClient==='number'?cnSelectedClient:null,title:'',content:'',tags:[],color:'yellow',pinned:false,author:currentUser.id,createdAt:now,updatedAt:now};
+  cnOpen(cnDraft.id); cnAuto=!!auto;
+}
+function cnNew(){ if(cnSelectedClient===null||cnSelectedClient==='trash') cnSelectedClient=cnDefault(); cnBlank(false); cnRenderSide(); document.getElementById('cnTitle').focus(); }
+function openClientNoteModal(){ cnNew(); }
+function editClientNote(id){ cnGoNote(id); }
+function cnRefresh(){ cnRenderHead(); if(isMobileView()) mScheduleRender(); else cnRenderSide(); }
 
-// ── Ouvrir, créer, fermer ──
+// ── Ouvrir, fermer ──
 function cnPlace(){ const ed=document.getElementById('cnEd'), to=document.getElementById(isMobileView()?'cnMob':'cnPane'); if(ed.parentNode!==to) to.appendChild(ed); }
-function cnOpen(id,calme){
+function cnOpen(id){
   if(String(id)!==String(cnOpenId)) cnSaveNow();
   const n=cnGet(id); if(!n) return;
   if(cnDraft&&n!==cnDraft) cnDraft=null;
-  if(String(cnFresh)!==String(n.id)) cnFresh=null;
-  cnPlace(); cnMenu(false);
+  cnAuto=false; cnPlace(); cnMenu(false);
   cnOpenId=n.id; cnDirty=false; cnShown={title:n.title||'',content:n.content||''};
-  document.getElementById('cnPaneVoid').hidden=true; document.getElementById('cnEd').hidden=false;
   document.getElementById('cnTitle').value=cnShown.title;
   const ed=document.getElementById('cnText'); ed.innerHTML=''; cnWrite(ed,cnShown.content);
   document.getElementById('cnDoc').scrollTop=0;
   cnSetState(Object.keys(cnWait).length?cnState:'ok'); cnRenderHead();
-  document.querySelectorAll('.cn-item').forEach(e=>e.classList.toggle('on',e.dataset.nid===String(n.id)));
-  if(isMobileView()&&!calme) document.getElementById('cnMob').classList.add('open');
 }
-function cnCloseNote(){
-  cnOpenId=null; cnDraft=null; cnDirty=false;
-  document.getElementById('cnEd').hidden=true; document.getElementById('cnMob').classList.remove('open');
-  const v=document.getElementById('cnPaneVoid'); v.hidden=false;
-  v.innerHTML=cnSelectedClient==='trash'?'<b>Rien ici</b>Les notes supprimées peuvent être remises.':`<b>${escapeHtml(cnSelLabel(cnSelectedClient))}</b>Pas encore de note. <br><br><button class="btn-primary" onclick="openClientNoteModal()">＋ Écrire la première</button>`;
-}
-function cnMobClose(){ document.activeElement&&document.activeElement.blur(); cnSaveNow(); document.getElementById('cnMob').classList.remove('open'); if(isMobileView()) renderMobile(); }
-function openClientNoteModal(){
-  cnSaveNow();
-  if(cnSelectedClient==='trash') cnSelectedClient=null;
-  const now=new Date().toISOString();
-  cnDraft={id:Date.now()*100+Math.floor(Math.random()*100),clientId:typeof cnSelectedClient==='number'?cnSelectedClient:null,title:'',content:'',tags:[],color:'yellow',pinned:false,author:currentUser.id,createdAt:now,updatedAt:now};
-  if(!isMobileView()){ if(activeTabName()!=='cnotes') showTab('cnotes'); document.getElementById('cnSearchAll').value=''; cnRenderSide(); cnRenderList(); }
-  cnFresh=typeof cnSelectedClient==='number'?null:cnDraft.id;
-  cnOpen(cnDraft.id);
-  document.getElementById('cnTitle').focus();
-}
-function editClientNote(id){ cnOpen(id); }
+function cnMobGo(k){ selectCnoteClient(k); document.getElementById('cnMob').classList.add('open'); }
+function cnMobClose(){ if(document.activeElement) document.activeElement.blur(); cnSaveNow(); document.getElementById('cnMob').classList.remove('open'); if(isMobileView()) renderMobile(); }
 
 // ── Options ──
 function cnMenu(v){
   const b=document.getElementById('cnMenuBox'), n=cnGet(cnOpenId); if(v===undefined) v=b.hidden;
   if(!v||!n){ b.hidden=true; return; }
-  b.innerHTML=`<button onclick="cnOpt('pinned')">${n.pinned?'Retirer l\'épingle':'Épingler en haut'}</button>
-    <button onclick="cnOpt('done')">${n.done?'Remettre à faire':'Marquer comme réalisée'}</button>
-    <button onclick="cnCopyText()">Copier le texte</button>
-    <div class="cols" role="group" aria-label="Couleur">${CNOTE_COLORS.map(c=>`<button class="${(n.color||'yellow')===c?'on':''}" onclick="cnOpt('color','${c}')" aria-label="Couleur ${({yellow:'jaune',pink:'rose',blue:'bleue',green:'verte',orange:'orange',purple:'violette',grey:'grise'})[c]}"><span class="cn-dot ${c}"></span></button>`).join('')}</div>
-    <input value="${escapeHtml((n.tags||[]).join(', '))}" placeholder="Étiquettes, séparées par des virgules" aria-label="Étiquettes" onchange="cnOpt('tags',this.value)">
-    ${n===cnDraft?'':`<label class="mv">Déplacer cette note vers<select id="cnMove" onchange="cnMoveTo(this.value)">${cnClientOptions(n)}</select></label>`}
-    ${n.trashedAt||n===cnDraft?'':'<button class="del" onclick="cnTrash()">Supprimer</button>'}`;
+  const vie=n!==cnDraft&&!n.trashedAt;
+  b.innerHTML=`<button onclick="cnCopyText()">Copier le texte</button>`+(vie?`<label class="mv">Déplacer chez un autre client<select id="cnMove" onchange="cnMoveTo(this.value)"><option value="">Influmedia</option>${cnClientsList().map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</select></label><button class="del" onclick="cnTrash()">Supprimer la note</button>`:'');
   b.hidden=false;
   const mv=document.getElementById('cnMove'); if(mv) mv.value=n.clientId?String(n.clientId):'';
 }
 function cnMoveTo(v){
   const n=cnGet(cnOpenId); cnMenu(false); if(!n) return;
-  const nom=x=>x?cnoteClientName(x):'Influmedia (hors client)', to=v?parseInt(v,10):null;
-  if(!confirm('Déplacer cette note ?\n\nDe : '+nom(n.clientId)+'\nVers : '+nom(to))) return;
-  cnChangeClient(v); toast('Note déplacée vers '+nom(to));
+  const to=v?parseInt(v,10):null;
+  if(!confirm('Déplacer cette note ?\n\nDe : '+cnName(n.clientId||'free')+'\nVers : '+cnName(to||'free'))) return;
+  cnSaveNow(); cnCommit(n.id,{clientId:to}); selectCnoteClient(to||'free',{id:n.id}); toast('Note déplacée chez '+cnName(to||'free'));
 }
-function cnPatch(p){
-  cnSaveNow(); const n=cnGet(cnOpenId); if(!n) return;
-  if(n===cnDraft){ Object.assign(cnDraft,p); cnRenderHead(); return; }
-  cnCommit(n.id,p); cnRenderHead(); cnRenderSide(); cnRenderList(); if(isMobileView()) mScheduleRender();
-}
-function cnOpt(k,v){
-  const n=cnGet(cnOpenId); if(!n) return;
-  cnPatch(k==='tags'?{tags:String(v).split(',').map(t=>t.trim()).filter(Boolean)}:k==='color'?{color:v}:{[k]:!n[k]});
-  cnMenu(false);
-}
-function cnChangeClient(v){ document.getElementById('cnClient').blur(); const c=v?parseInt(v,10):null; cnPatch({clientId:c}); if(typeof cnSelectedClient==='number'&&c!==cnSelectedClient){ cnSelectedClient=c===null?'free':c; cnRenderSide(); cnRenderList(); } }
 function cnCopyText(){ const n=cnGet(cnOpenId); cnMenu(false); if(!n) return; const t=[document.getElementById('cnTitle').value,cnRead(document.getElementById('cnText'))].filter(Boolean).join('\n\n').replace(/\*\*/g,''); if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast('Texte copié ✓'),()=>toast('Copie impossible ici')); }
 function cnTrash(){
   cnMenu(false); cnSaveNow(); const n=cnGet(cnOpenId); if(!n) return;
-  if(!confirm('Supprimer cette note pour toute l\'équipe ?\nElle reste récupérable dans « Supprimées ».')) return;
-  cnCommit(n.id,{trashedAt:new Date().toISOString()}); toast('Note supprimée. Tu peux la remettre depuis « Supprimées ».');
-  document.getElementById('cnMob').classList.remove('open'); cnOpenId=null;
-  if(isMobileView()) renderMobile(); else renderClientNotes();
+  if(!confirm('Supprimer cette note pour toute l\'équipe ?\nTu pourras la remettre depuis « Notes supprimées ».')) return;
+  cnCommit(n.id,{trashedAt:new Date().toISOString()}); toast('Note supprimée');
+  selectCnoteClient(cnSelectedClient,{calme:true});
 }
-function cnRestore(){ const id=cnOpenId; cnCommit(id,{trashedAt:null}); cnSelectedClient=null; if(!isMobileView()){ renderClientNotes(); cnOpen(id); } else { cnRenderHead(); mScheduleRender(); } toast('Note remise ✓'); }
+function cnRestore(){ const n=cnGet(cnOpenId); if(!n) return; cnCommit(n.id,{trashedAt:null}); selectCnoteClient(n.clientId||'free',{id:n.id}); toast('Note remise ✓'); }
 
 // ╔══════════════════════════════════════════════════════════════
 // ║ COMMERCE — Leads prospects (pipeline perso par profil)
@@ -11347,7 +11295,7 @@ const M_GROUPS=[
   {k:'commerce',pages:['prospection','leads','pipeline','leadstats']}
 ];
 const M_SHORT={clients:'Clients',fins:'Fins de contrat',contacts:'Contacts',services:'Services',avis:'Avis',todo:'To-Do',agenda:'Agenda',trips:'Déplacements',cnotes:'Notes',prospection:'Prospection',leads:'Leads',pipeline:'Pipeline',leadstats:'Stats'};
-const M_FAB={clients:'openClientModal()',prospection:'openProspModal()',leads:'openLeadEdit(null)',todo:'mNewTodo()',trips:'openTripModal()',cnotes:'openClientNoteModal()'};
+const M_FAB={clients:'openClientModal()',prospection:'openProspModal()',leads:'openLeadEdit(null)',todo:'mNewTodo()',trips:'openTripModal()'};
 let mCurrentTab='home', mTodoBucket='mine', mHist=[], mInShow=false, mForceDesk=null;
 const mQ={cnotes:'',clients:'',contacts:'',prospection:'',leads:'',fins:''};
 let mClientFilter='all', mLeadFilter='all', mProspFilter='all';
@@ -11759,20 +11707,15 @@ function mScreenTrips(){
   return html;
 }
 
-// ── NOTES CLIENTS ──
-function mScreenNotes(){
-  const v=cnSelectedClient===null?'':String(cnSelectedClient), tr=clientNotes.some(n=>n.trashedAt);
-  const o=(k,l)=>`<option value="${k}"${k===v?' selected':''}>${mEsc(l)}</option>`;
-  return mSearchBox('cnotes','Rechercher dans les notes…')
-    +`<select class="m-cnsel" aria-label="Choisir un client" onchange="cnMobSel(this.value)">${o('','Toutes les notes')}${o('free','Influmedia (hors client)')}${o('mine','Créées par moi')}${tr?o('trash','Supprimées'):''}<optgroup label="Clients">${cnClientsList().map(c=>o(String(c.id),c.name)).join('')}</optgroup></select>`
-    +`<div id="mList">${mListNotes()}</div>`;
-}
-function cnMobSel(v){ cnSelectedClient=v===''?null:(/^\d+$/.test(v)?+v:v); mRenderList(); }
+// ── NOTES CLIENTS : la liste des clients, on touche, on écrit ──
+function mScreenNotes(){ return mSearchBox('cnotes','Client ou mot dans les notes…')+`<div id="mList">${mListNotes()}</div>`; }
 function mListNotes(){
-  const l=cnListFor(cnSelectedClient,mQ.cnotes);
-  if(!l.length) return `<div class="m-empty">${mQ.cnotes?'Rien trouvé':'Aucune note. Touche + pour écrire la première.'}</div>`;
-  return `<div class="m-list">${cnGroups(l,cnSelectedClient,(n,sel)=>{ const x=cnTitres(n), pr=checklistProgress(n.content), who=cnFirst(n.updatedBy||n.author);
-    return `<button class="m-note-card tap c-${mAttr(n.color||'yellow')}" onclick="cnOpen(${n.id})"><div class="t">${n.pinned?'📌 ':''}${mEsc(x.t)}</div>${typeof sel!=='number'&&n.clientId?`<div class="c">${mEsc(cnoteClientName(n.clientId))}</div>`:''}<div class="p">${mEsc(x.p)}</div><div class="cm">👥 Partagée · ${mEsc((who?who+' · ':'')+cnWhen(n.updatedAt||n.createdAt,true))}${pr.total?' · '+pr.faites+'/'+pr.total:''}</div></button>`; })}</div>`;
+  const q=mQ.cnotes, row=(k,nm)=>{ const l=cnNotesOf(k), r=cnRecent(l), who=r?cnFirst(r.updatedBy||r.author):'';
+    return `<button class="m-note-card m-cnrow tap" data-k="${k}" onclick="cnMobGo(${mArg(k)})"><span class="x"><div class="t">${mEsc(nm)}</div><div class="p">${r?mEsc((who?who+' · ':'')+cnWhen(r.updatedAt||r.createdAt,true)):'Pas encore de note'}</div></span><span class="n">${l.length||''}</span></button>`; };
+  let h=(!q||'influmedia'.includes(q)?row('free','Influmedia'):'')+cnClientsList().filter(c=>!q||c.name.toLowerCase().includes(q)).map(c=>row(c.id,c.name)).join('');
+  if(q) h+=cnFind(q).map(n=>`<button class="m-note-card tap" onclick="cnGoNote(${n.id})"><div class="t">${mEsc(cnTitres(n).t)}</div><div class="c">${mEsc(cnName(n.clientId||'free'))}</div></button>`).join('');
+  else if(clientNotes.some(n=>!cnAlive(n))) h+=row('trash','Notes supprimées');
+  return h?`<div class="m-list">${h}</div>`:'<div class="m-empty">Rien trouvé</div>';
 }
 
 window.addEventListener('resize',()=>{ if(isMobileView()) renderMobile(); else { document.body.classList.remove('m-desk'); if(activeTabName()==='cnotes') renderClientNotes(); } });
