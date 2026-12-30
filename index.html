@@ -2619,6 +2619,84 @@ select.cn-midh option{font-size:14px;font-weight:500;color:#0D1F24;background:#f
 #majBar b{background:#FF5F5F;color:#0D1F24;border-radius:99px;padding:10px 16px;font-weight:700}
 #majBar:disabled{padding-right:20px;cursor:default}
 @media(max-width:760px){#majBar{top:calc(10px + env(safe-area-inset-top))}}
+
+/* ===== CLOSING COMMERCIAL (30/12/2026) ===== */
+.clo-bar{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;margin-bottom:16px}
+.clo-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-bottom:18px}
+.clo-kpis .lead-kpi .val small{font-size:12px;font-weight:700;color:var(--muted)}
+.clo-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+.clo-box{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:16px;min-width:0}
+.clo-h{font-weight:800;font-size:15px;color:var(--cream);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.clo-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--border);padding:11px 2px;cursor:pointer;color:var(--cream);font:inherit;min-height:44px}
+.clo-row:first-of-type{border-top:0}
+.clo-row:hover .clo-n{color:var(--teal-light)}
+.clo-main{flex:1;min-width:0}
+.clo-n{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clo-s{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.clo-eur{font-weight:800;font-size:14px;white-space:nowrap;text-align:right}
+.clo-eur small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.clo-st{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:8px;white-space:nowrap;background:rgba(127,140,141,.16);color:var(--muted)}
+.clo-st.b{background:rgba(52,152,219,.16);color:var(--blue)}
+.clo-st.o{background:rgba(243,156,18,.17);color:var(--orange)}
+.clo-st.g{background:rgba(46,204,113,.17);color:var(--green)}
+.clo-st.r{background:rgba(231,76,60,.15);color:var(--red)}
+.clo-dots{display:flex;gap:4px;margin-top:6px}
+.clo-dots i{flex:1;height:4px;border-radius:4px;background:var(--border)}
+.clo-dots i.ok{background:var(--green)}
+.clo-dots i.mid{background:var(--orange)}
+#tab-closing .pipeline-board{min-height:420px;padding-top:0}
+#tab-closing .pipeline-col{flex:0 0 214px}
+#tab-closing .pipeline-col.over{outline:2px dashed var(--teal-light);outline-offset:-3px}
+#tab-closing .pipeline-card[draggable=true]{cursor:grab}
+.clo-modal{max-width:760px!important}
+.clo-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:14px}
+.clo-top h2{margin:0 0 4px!important}
+.clo-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--dark3);color:var(--cream);font-size:16px;cursor:pointer}
+.clo-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.clo-step{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-top:1px solid var(--border)}
+.clo-step:first-of-type{border-top:0}
+.clo-step .clo-main{flex:1 1 190px}
+.clo-seg{display:inline-flex;background:var(--dark3);border-radius:10px;padding:3px;gap:2px}
+.clo-seg button{border:0;background:none;color:var(--muted);font-family:inherit;font-weight:700;font-size:13px;line-height:1;padding:0 11px;min-height:36px;border-radius:8px;cursor:pointer}
+.clo-seg button.on{background:var(--teal);color:#fff}
+.clo-off{opacity:.75}
+.clo-tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(243,156,18,.17);color:var(--orange);margin-left:4px}
+.clo-warn{background:rgba(243,156,18,.1);border:1px solid rgba(243,156,18,.35);border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;color:var(--cream);margin:10px 0}
+.clo-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;font-size:13px;color:var(--cream)}
+.clo-info b{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.clo-info a{color:inherit;text-decoration:underline}
+.clo-info div{overflow-wrap:anywhere}
+.clo-sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.clo-hist{list-style:none;margin:0;padding:0;font-size:13px;color:var(--cream)}
+.clo-hist li{padding:7px 0;border-top:1px solid var(--border);line-height:1.45;overflow-wrap:anywhere}
+.clo-hist li:first-child{border-top:0}
+.clo-hist span{color:var(--muted);font-size:12px}
+.clo-offer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0;border-top:1px solid var(--border);font-size:14px;color:var(--cream)}
+.clo-offer label{flex:1 1 200px;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:600!important;color:var(--cream)!important;margin:0!important}
+.clo-offer input[type=checkbox],.clo-check input{width:20px!important;height:20px;min-height:0!important;flex:none;accent-color:var(--teal)}
+.clo-offer .clo-p{width:104px!important;text-align:right}
+.clo-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--cream);padding:10px 0;cursor:pointer}
+.clo-tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;background:var(--dark3);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:12px;color:var(--muted)}
+.clo-tot b{display:block;font-size:17px;color:var(--cream);margin-top:2px}
+.clo-modal textarea{width:100%;background:var(--dark);border:1px solid var(--border);border-radius:8px;color:var(--cream);font:inherit;font-size:14px;padding:10px 12px;min-height:80px;box-sizing:border-box;resize:vertical}
+.clo-set{display:grid;grid-template-columns:minmax(0,2fr) 110px minmax(0,2fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.clo-in{background:var(--dark);border:1px solid var(--border);border-radius:8px;color:var(--cream);font:inherit;font-size:14px;padding:0 11px;min-height:44px;width:100%;box-sizing:border-box;min-width:0}
+.clo-pmodal{max-width:430px!important}
+.clo-ph{display:block;width:100%;max-width:360px;height:620px;max-height:66vh;margin:0 auto;border:9px solid #14262B;border-radius:38px;background:#F4F2ED;box-sizing:border-box}
+.clo-send{background:rgba(17,103,118,.1);border:1.5px solid var(--teal);border-radius:16px;padding:14px 16px;margin:12px 0}
+.clo-send .clo-check{padding:6px 0;align-items:flex-start;font-weight:600}
+.clo-send .ux-btn{min-height:44px}
+@media(max-width:900px){.clo-cols{grid-template-columns:1fr}}
+@media(max-width:760px){.clo-set{grid-template-columns:minmax(0,1fr) 96px}.clo-set .clo-acc{grid-column:1/-1}.clo-kpis{grid-template-columns:1fr 1fr}.clo-row{flex-wrap:wrap}.clo-seg button{min-height:44px}.clo-bar .filter-pills{flex-wrap:wrap}}
+[data-theme="day"] .clo-st{color:#4A5A60}
+[data-theme="day"] .clo-st.o,[data-theme="day"] .clo-tag{background:#FCE9CC;color:#875000}
+[data-theme="day"] .clo-st.g{background:#D3F3DF;color:#0F6636}
+[data-theme="day"] .clo-st.b{background:#DCEBF8;color:#18558A}
+[data-theme="day"] .clo-st.r{background:#FADFDB;color:#A3241A}
+.clo-make,.clo-copy{width:100%;justify-content:center;text-align:center;min-height:50px!important;font-size:15px;margin-top:6px}.clo-send .clo-copy{margin:0}
+.clo-offer{flex-wrap:wrap}.clo-ds,.clo-dc{flex:1 0 100%;width:100%;margin-top:4px;font-size:16px;line-height:1.4;resize:vertical}.clo-ds[hidden]{display:none}
+.clo-more{margin:4px 0 12px}.clo-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;color:var(--teal-light)}
+#cloFound .clo-row{width:100%;text-align:left}
 </style>
 </head>
 <body>
@@ -3113,6 +3191,25 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="filter-pills" id="pipeOwnerFilters" style="margin-top:4px"></div>
 <div class="pipeline-board" id="pipelineBoard"></div>
 </div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     COMMERCE — Closing commercial (30/12/2026) : espace interne Direction + Commercial
+     Aucun envoi, contrat ni prélèvement réel : les étapes sont déclarées à la main
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="tab-closing" class="tab-content">
+  <div class="page-header">
+    <div class="page-title">🤝 <span>Closing commercial</span></div>
+    <button class="btn-primary" onclick="cloEdit(null)">＋ Nouvelle souscription</button>
+  </div>
+  <div class="clo-bar">
+    <div class="filter-pills" id="cloViews"></div>
+    <div class="filter-pills" id="cloOwners"></div>
+  </div>
+  <div id="cloBody"></div>
+</div>
+<div class="overlay" id="cloDealOverlay" onclick="closeBg(event,'cloDealOverlay')"><div class="modal clo-modal" id="cloDeal"></div></div>
+<div class="overlay" id="cloEditOverlay"><div class="modal clo-modal" id="cloForm"></div></div>
+<div class="overlay" id="cloPhoneOverlay" onclick="closeBg(event,'cloPhoneOverlay')"><div class="modal clo-pmodal" id="cloPhone"></div></div>
 
 <div id="tab-leadstats" class="tab-content">
   <div class="page-header">
@@ -4382,6 +4479,7 @@ function exportData(){
     trips,
     agenda,
     clientNotes,
+    closingDeals:cloDeals,closingCfg:cloCfg,
     chatChannels,chatMessages,chatRead,
     homeWidgets,homeNote,
     user:currentUser
@@ -4425,6 +4523,8 @@ function importData(event){
       if(Array.isArray(data.trips)){trips=data.trips;Storage.set('influ_trips',trips);}
       if(data.agenda&&typeof data.agenda==='object'){agenda=data.agenda;Storage.set('influ_agenda',agenda);}
       if(Array.isArray(data.clientNotes)){clientNotes=data.clientNotes;Storage.set('influ_client_notes',clientNotes);nextCnoteId=clientNotes.length?Math.max(...clientNotes.map(n=>n.id))+1:1;}
+      if(Array.isArray(data.closingDeals)){cloDeals=data.closingDeals;Storage.set(CLO_KEY,cloDeals);}
+      if(data.closingCfg){cloCfg=data.closingCfg;Storage.set(CLO_CFG,cloCfg);}
       if(Array.isArray(data.chatChannels)){chatChannels=data.chatChannels;Storage.set('influ_chat_channels',chatChannels);}
       if(data.chatMessages&&typeof data.chatMessages==='object'){chatMessages=data.chatMessages;Storage.set('influ_chat_messages',chatMessages);nextChatMsgId=(function(){let mx=0;Object.values(chatMessages).forEach(arr=>arr.forEach(m=>{if(m.id>mx)mx=m.id;}));return mx+1;})();}
       if(data.chatRead&&typeof data.chatRead==='object'){chatRead=data.chatRead;Storage.set('influ_chat_read',chatRead);}
@@ -13077,5 +13177,481 @@ function updateNavGbotBadge(){
 </script>
 
 
+<script>
+// ╔══════════════════════════════════════════════════════════════
+// ║ CLOSING COMMERCIAL (30/12/2026) — phase 1, espace interne
+// ║ Direction : tout. Commercial : ses dossiers seulement.
+// ║ Le commercial copie le lien du parcours et l'envoie lui-même : rien ne
+// ║ part d'ici. La signature passe par GoHighLevel, l'IBAN par GoCardless,
+// ║ jamais ici. Chaque étape reçue est confirmée à la main.
+// ║ Synchro DOSSIER PAR DOSSIER (transaction), comme les Notes clients.
+// ╚══════════════════════════════════════════════════════════════
+const CLO_KEY='influ_closing', CLO_CFG='influ_closing_cfg', CLO_WAIT='influ_closing_attente';
+const CLO_STAGES=[
+  {id:'contacter',label:'À contacter',color:'#4a9eda',c:''},
+  {id:'contacte',label:'Contacté',color:'#5b8def',c:'b'},
+  {id:'interesse',label:'Intéressé',color:'#8e44ad',c:'b'},
+  {id:'envoye',label:'Contrat envoyé',color:'#f39c12',c:'o'},
+  {id:'signe',label:'Contrat signé',color:'#116776',c:'g'},
+  {id:'mandat',label:'Mandat SEPA validé',color:'#16a085',c:'g'},
+  {id:'acces',label:'Accès récupérés',color:'#27ae60',c:'g'},
+  {id:'actif',label:'Client actif',color:'#2ecc71',c:'g'},
+  {id:'perdue',label:'Vente perdue',color:'#c0392b',c:'r'}
+];
+const CLO_DEF={
+  catalog:[
+    {id:'gmb',name:'Fiche Google & e-réputation',price:100,acc:'Fiche Google',map:'Autre',on:true,desc:'optimisation de la fiche, réponses aux nouveaux avis, 2 posts Google par mois, ajout de photos, mise à jour des informations, collecte d’avis et rapport mensuel'},
+    {id:'social',name:'Réseaux sociaux',price:750,acc:'Facebook, Instagram, TikTok',map:'Social média',on:true,desc:''},
+    {id:'gads',name:'Google Ads',price:490,acc:'Google Ads',map:'Google Ads',on:true,desc:'création, suivi et optimisation des campagnes, hors budget publicitaire'},
+    {id:'meta',name:'Meta Ads',price:390,acc:'Meta Business',map:'Meta Ads',on:true,desc:'création, suivi et optimisation des campagnes, hors budget publicitaire'}
+  ], maxRemise:0, comMode:'pct', comVal:null, tels:{}, api:''
+};
+const cloCopy=o=>JSON.parse(JSON.stringify(o)), cloEq=(a,b)=>JSON.stringify(a===undefined?null:a)===JSON.stringify(b===undefined?null:b);
+let cloDeals=Storage.get(CLO_KEY,[])||[], cloCfg=Storage.get(CLO_CFG,null)||cloCopy(CLO_DEF), cloWait=Storage.get(CLO_WAIT,{})||{};
+let cloBusy=false, cloRetry=null, cloView='dash', cloOwner='all', cloPeriod='mois', cloQ='', cloF='cours', cloOpenId=null, cloEditId=null, cloDrag=null, cloSrc=null;
+
+// Page reçue par le client (même code que influmedia.digital/souscription)
+const CLO_PAGE="<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<meta name=\"theme-color\" content=\"#F4F2ED\">\n<title>Votre souscription Influmedia<\/title>\n<style>\n*{box-sizing:border-box}\nbody{margin:0;background:#F4F2ED;color:#0D1F24;font:400 17px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}\nmain{max-width:520px;margin:0 auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom))}\n.lg{display:block;height:58px;width:auto;margin-bottom:20px}\nh1{font-size:27px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}\np{margin:0 0 14px;color:#3A4E54}\n.card{background:#fff;border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 8px 24px -18px rgba(13,31,36,.4)}\n.rec div{display:flex;justify-content:space-between;gap:14px;padding:5px 0}\n.rec span:last-child{white-space:nowrap}.rec .w span:last-child{white-space:normal;text-align:right}\n.rec .t{border-top:1px solid #E6E2D9;margin-top:6px;padding-top:11px;font-weight:700}\n.st{display:flex;gap:12px;align-items:center;margin-bottom:8px}\n.n{flex:none;width:34px;height:34px;border-radius:50%;background:#E3EFF0;color:#116776;font-weight:800;display:flex;align-items:center;justify-content:center}\n.done .n{background:#157A46;color:#fff}\nh2{font-size:19px;margin:0;line-height:1.25}\n.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:15px;background:#116776;color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;text-align:center;padding:10px 16px;cursor:pointer}\n.bt:active{transform:scale(.98)}\n.bt.s{background:#E3EFF0;color:#0E5662}\n.ok{display:flex;gap:11px;align-items:center;min-height:48px;margin-top:8px;font-size:16px;cursor:pointer}\n.ok input{width:24px;height:24px;accent-color:#157A46;flex:none}\nol{margin:0 0 14px;padding-left:22px;color:#3A4E54}\nli{margin-bottom:8px}\n.mail{display:flex;gap:8px;align-items:center;background:#F4F2ED;border-radius:13px;padding:10px;margin:6px 0 4px;font-weight:700;color:#0D1F24;font-size:15px;flex-wrap:wrap}\n.mail span{flex:1 1 225px;overflow-wrap:anywhere}\n.mail button{border:0;border-radius:10px;background:#116776;color:#fff;font-family:inherit;font-weight:700;font-size:16px;min-height:46px;padding:0 16px;flex:1 1 110px;cursor:pointer}\n.sm{font-size:14px;color:#55676C;margin:10px 0 0}\n.fin{background:#116776;color:#fff}.fin p{color:#E2F0F1}.fin .bt{background:#fff;color:#0E5662}\n<\/style>\n<\/head>\n<body><main id=\"m\"><\/main>\n<script>\n// Page statique. Seul envoi : « Prévenir Nicolas », vers la liaison Influmedia, sans IBAN ni mot de passe. L'adresse reçue ne donne que le\n// numéro du contrat : le site qui l'ouvre et le lien du mandat sont fixés ici.\nvar LIENS=/*LIENS*/{\"api\":\"\",\"mandat\":\"\",\"google\":\"contact@influmedia.digital\",\"tel\":\"0617547523\"}/*FIN*/;\nvar NOMS={gmb:\"Fiche Google & e-réputation\",social:\"Réseaux sociaux\",gads:\"Google Ads\",meta:\"Meta Ads\"};\nvar APERCU=!!window.__apercu, brut=(window.__apercu||location.hash||\"\").replace(/^#/,\"\"), Q={};\nbrut.split(\"&\").forEach(function(x){var i=x.indexOf(\"=\");if(i>0){try{Q[x.slice(0,i)]=decodeURIComponent(x.slice(i+1).replace(/_/g,\" \"))}catch(e){}}});\nfunction E(s){return String(s||\"\").slice(0,80).replace(/[&<>\"']/g,function(c){return{\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]})}\nfunction eur(n){return Number(n||0).toLocaleString(\"fr-FR\",{maximumFractionDigits:2})+\" €\"}\nvar OFF=(Q.o||\"\").split(\"-\").map(function(x){var a=x.split(\".\");return{id:a[0],prix:+a.slice(1).join(\".\")||0}}).filter(function(o){return NOMS[o.id]});\nvar K=(Q.k||\"\").replace(/[^cmg]/g,\"\"), CO=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(Q.c||\"\")?\"https://sendlink.co/documents/v1/\"+Q.c+\"?locale=fr-FR\":\"\";\nvar TEL=/^0\\d{9}$/.test(Q.t||\"\")?Q.t:LIENS.tel, CLE=\"souscription:\"+brut.length+\":\"+(Q.e||\"\").slice(0,40), F={};\ntry{F=JSON.parse(localStorage.getItem(CLE)||\"{}\")}catch(e){}\nfunction garde(k,v){F[k]=v;try{localStorage.setItem(CLE,JSON.stringify(F))}catch(e){}dessine()}\nfunction ouvre(u,quoi){if(APERCU){alerte(\"Aperçu : ici s'ouvre \"+quoi+\".\");return}if(/^https:\\/\\//.test(u))window.open(u,\"_blank\",\"noopener\")}\nfunction alerte(t){var a=document.getElementById(\"al\")||document.body.appendChild(document.createElement(\"div\"));a.id=\"al\";a.setAttribute(\"role\",\"status\");a.textContent=t;a.style.cssText=\"position:fixed;left:16px;right:16px;bottom:22px;background:#0D1F24;color:#fff;border-radius:14px;padding:14px 16px;text-align:center;font-size:15px;z-index:9\";clearTimeout(a._t);a._t=setTimeout(function(){a.remove()},3200)}\nfunction copie(){var m=LIENS.google;function ok(){alerte(\"Adresse copiée\")}function ko(){alerte(m)}if(navigator.clipboard)navigator.clipboard.writeText(m).then(ok,ko);else ko()}\nvar ENV=false, RATE=false;\nfunction previens(){\n  if(ENV)return;\n  if(APERCU){alerte(\"Aperçu : ici, un mail part à \"+(Q.n||\"Influmedia\")+\" et à contact@influmedia.digital.\");F.z=true;dessine();return}\n  function rate(){ENV=false;RATE=true;dessine();alerte(\"L’envoi n’a pas marché. Réessayez ou appelez-nous.\")}\n  if(!LIENS.api||!CO){rate();return}\n  var al=document.getElementById(\"al\");if(al)al.remove();\n  ENV=true;dessine();\n  fetch(LIENS.api+\"/termine\",{method:\"POST\",body:JSON.stringify({ref:Q.c,etapes:K,societe:Q.e,commercial:Q.n})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;return j})}).then(function(j){ENV=false;if(j.contrat===false){garde(\"c\",false);alerte(\"Votre contrat n’est pas encore signé. Touchez « Lire et signer ».\");return}garde(\"z\",true)}).catch(rate);\n}\nfunction carte(k,n,t,corps,fait){return '<section class=\"card'+(F[k]?\" done\":\"\")+'\"><div class=\"st\"><span class=\"n\">'+(F[k]?\"✓\":n)+'<\/span><h2>'+t+'<\/h2><\/div>'+(F[k]?\"\":corps)+'<label class=\"ok\"><input type=\"checkbox\" '+(F[k]?\"checked\":\"\")+' onchange=\"garde(\\''+k+'\\',this.checked)\"> '+fait+'<\/label><\/section>'}\nfunction dessine(){\n  var m=document.getElementById(\"m\"), logo='<img class=\"lg\" alt=\"Influmedia\" src=\"https://influmedia.digital/images/logo_influmedia.webp\" width=\"88\" height=\"58\">';\n  if(!OFF.length||!K){m.innerHTML=logo+'<h1>Ce lien est incomplet<\/h1><p>Demandez à votre interlocuteur Influmedia de vous le renvoyer.<\/p><a class=\"bt\" href=\"tel:'+LIENS.tel+'\">Appeler Influmedia<\/a>';return}\n  var tot=OFF.reduce(function(s,o){return s+o.prix},0), d=/^\\d{6}$/.test(Q.s||\"\")?Q.s.slice(4)+\"/\"+Q.s.slice(2,4)+\"/20\"+Q.s.slice(0,2):\"\", n=0, h=logo;\n  h+='<h1>'+(Q.p?\"Bonjour \"+E(Q.p)+\",\":\"Bonjour,\")+'<br>on démarre ensemble<\/h1><p>'+(K.length>1?K.length+\" étapes, environ 5 minutes.\":\"Une seule étape, environ 2 minutes.\")+(Q.n?\" \"+E(Q.n)+\" reste joignable si vous avez une question.\":\"\")+'<\/p>';\n  h+='<section class=\"card rec\">'+(Q.e?'<div><b>'+E(Q.e)+'<\/b><\/div>':\"\")+OFF.map(function(o){return'<div><span>'+E(NOMS[o.id])+'<\/span><span>'+eur(o.prix)+'<\/span><\/div>'}).join(\"\")+'<div class=\"t\"><span>Par mois HT<\/span><span>'+eur(tot)+'<\/span><\/div><div><span>Par mois TTC<\/span><span>'+eur(tot*1.2)+'<\/span><\/div>'+(+Q.d>0?'<div class=\"w\"><span>Engagement<\/span><span>'+(+Q.d)+' mois, puis mois par mois<\/span><\/div>':\"\")+(d?'<div><span>Démarrage<\/span><span>'+d+'<\/span><\/div>':\"\")+'<p class=\"sm\">Ce résumé vous aide à vérifier. C’est le contrat signé qui fait foi.<\/p><\/section>';\n  if(K.indexOf(\"c\")>=0)h+=carte(\"c\",++n,\"Signez votre contrat\",'<p>Il est déjà rempli à votre nom. Relisez-le, puis signez avec le doigt. Vous recevez votre exemplaire par mail.<\/p><button class=\"bt\" onclick=\"ouvre(CO,\\'le contrat à signer\\')\">Lire et signer<\/button>',\"J’ai signé le contrat\");\n  if(K.indexOf(\"m\")>=0)h+=carte(\"m\",++n,\"Remplissez le mandat de prélèvement\",'<p>Vous donnez votre IBAN sur la page sécurisée de GoCardless, notre prestataire de paiement. Il n’est jamais enregistré ici.<\/p><button class=\"bt\" onclick=\"ouvre(LIENS.mandat,\\'le mandat GoCardless\\')\">Remplir mon mandat<\/button>',\"J’ai rempli le mandat\");\n  if(K.indexOf(\"g\")>=0)h+=carte(\"g\",++n,\"Donnez-nous accès à votre fiche Google\",'<p>Vous restez propriétaire de votre fiche. Aucun mot de passe à transmettre.<\/p><ol><li>Ouvrez votre fiche avec le compte Google qui la gère.<\/li><li>Touchez <b>Plus<\/b> (les trois points), puis <b>Paramètres de la fiche d’établissement<\/b>, puis <b>Utilisateurs et accès<\/b>.<\/li><li>Touchez <b>Ajouter<\/b> et collez cette adresse :<div class=\"mail\"><span>'+E(LIENS.google)+'<\/span><button onclick=\"copie()\">Copier<\/button><\/div><\/li><li>Choisissez <b>Administrateur<\/b>, puis <b>Inviter<\/b>.<\/li><\/ol><button class=\"bt s\" onclick=\"ouvre(\\'https://www.google.com/search?q=my+business\\',\\'votre fiche Google\\')\">Ouvrir ma fiche Google<\/button><p class=\"sm\">Vous ne trouvez pas le menu ? Essayez depuis l’application Google Maps, ou appelez-nous.<\/p>',\"J’ai envoyé l’invitation\");\n  var fini=K.split(\"\").every(function(k){return F[k]});\n  var N=E(Q.n||\"Influmedia\"), app='<a class=\"bt'+(F.z?\"\":\" s\")+'\" style=\"margin-top:10px'+(F.z?\";display:none\":\"\")+'\" href=\"tel:'+TEL+'\"'+(APERCU?' onclick=\"return false\"':\"\")+'>Appeler<\/a>';\n  h+=fini?'<section class=\"card fin\" aria-live=\"polite\">'+(F.z?'<h2>'+N+' est prévenu ✓<\/h2><p style=\"margin:8px 0 0\">Il vérifie que tout est bien rempli, puis vous confirme le démarrage.<\/p>':'<h2>Dernière étape<\/h2><p style=\"margin-top:8px\">Prévenez '+N+' : il vérifie que tout est bien rempli avant de démarrer.<\/p><button class=\"bt\" '+(ENV?\"disabled\":\"\")+' onclick=\"previens()\">'+(ENV?\"Envoi…\":\"Prévenir \"+N)+'<\/button>'+(RATE?app:\"\"))+'<\/section>':'<a class=\"bt s\" href=\"tel:'+TEL+'\"'+(APERCU?' onclick=\"return false\"':\"\")+'>Besoin d’aide ? Appeler<\/a>';\n  m.innerHTML=h;\n}\ndessine();\n<\/script>\n<\/body>\n<\/html>\n";
+const CLO_URL='https://influmedia.digital/souscription';
+let CLO_LIENS={contrats:{},mandat:'',google:'',tel:''}; try{ CLO_LIENS=JSON.parse(CLO_PAGE.split('/*LIENS*/')[1].split('/*FIN*/')[0]); }catch(e){}
+let cloAsk=null;
+
+// ── Données ──
+const cloE=s=>escapeHtml(s==null?'':String(s)), cloEur=n=>Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €';
+const cloFr=iso=>iso?new Date(iso.length<=10?iso+'T12:00:00':iso).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+const cloWho=id=>{const m=teamMembers.find(x=>x.id===id);return m?(m.name||'').split(' ')[0]:(id===currentUser.id?(currentUser.name||'').split(' ')[0]:'?');};
+function cloGet(id){ return cloDeals.find(d=>d.id===id)||null; }
+function cloCan(d){ return !!d&&(isAdmin()||(isSales()&&d.owner===currentUser.id)); }
+function cloSeen(){ return hasCommerce()?cloDeals.filter(d=>!d.trashedAt&&cloCan(d)):[]; }
+function cloMine(){ return cloSeen().filter(d=>!isAdmin()||cloOwner==='all'||d.owner===cloOwner); }
+const cloMonth=d=>(d.offers||[]).reduce((s,o)=>s+(+o.price||0),0);
+const cloTotal=d=>(+d.duration>0)?cloMonth(d)*(+d.duration):null;
+const cloCat=id=>(cloCfg.catalog||[]).find(c=>c.id===id);
+function cloAccList(d){ return (d.offers||[]).map(o=>({id:o.id,l:(o.acc!=null?o.acc:(cloCat(o.id)||{}).acc)||''})).filter(a=>a.l); }
+const cloAccOk=d=>cloAccList(d).every(a=>(d.access||{})[a.id]==='ok');
+function cloStage(d){
+  if(d.lost) return 'perdue';
+  if(d.activeAt) return 'actif';
+  if(d.contract==='signe'){ if(d.sepa!=='valide') return 'signe'; return cloAccOk(d)?'acces':'mandat'; }
+  if(d.contract==='envoye') return 'envoye';
+  return d.early||'contacter';
+}
+const cloSt=k=>CLO_STAGES.find(s=>s.id===k)||CLO_STAGES[0];
+// Ce qui bloque la remise sous le tarif : seule la direction peut dépasser la limite
+const cloSig=d=>(d.offers||[]).map(o=>o.id+':'+o.price).sort().join('|');
+function cloLow(d){ return (d.offers||[]).filter(o=>+o.price<(+o.ref||0)*(1-(+cloCfg.maxRemise||0)/100)-0.001); }
+const cloNeedOk=d=>cloLow(d).length>0&&d.okSig!==cloSig(d);
+function cloSiretOk(v){ const s=String(v||'').replace(/\s/g,''); if(!/^\d{14}$/.test(s)) return false; if(s.startsWith('356000000')) return true; let t=0; for(let i=0;i<14;i++){let n=+s[i]; if(i%2===0){n*=2;if(n>9)n-=9;} t+=n;} return t%10===0; }
+function cloMissing(d){
+  const m=[]; if(!d.email&&!d.phone) m.push('mail ou téléphone');
+  if(d.siret&&!cloSiretOk(d.siret)) m.push('SIRET valide'); if(!(d.offers||[]).length) m.push('prestation');
+  if(!d.start) m.push('date de démarrage'); if(!d.duration&&d.duration!==0) m.push('durée d’engagement'); if(!d.exclu) m.push('exclusivité vérifiée');
+  if(cloNeedOk(d)) m.push('accord de la direction sur le tarif'); return m;
+}
+
+// ── Enregistrement et fusion ──
+function cloMerge(base,mine,theirs){
+  if(!theirs||!base) return cloCopy(mine);
+  const out={};
+  new Set([...Object.keys(theirs),...Object.keys(mine)]).forEach(k=>{
+    if(k==='hist'){ const s=new Map(); [...(theirs.hist||[]),...(mine.hist||[])].forEach(h=>s.set(h.id,h)); out.hist=[...s.values()].sort((a,b)=>a.at<b.at?-1:1); }
+    else if(k==='notes') out.notes=cnMerge3(base.notes,mine.notes,theirs.notes);
+    else if(k==='access'){ out.access={...(theirs.access||{})}; Object.keys(mine.access||{}).forEach(a=>{ if(!cloEq(mine.access[a],(base.access||{})[a])) out.access[a]=mine.access[a]; }); }
+    else { const v=cloEq(mine[k],base[k])?theirs[k]:mine[k]; if(v!==undefined) out[k]=v; }
+  });
+  return cloCopy(out);
+}
+function cloApply(list,ops){
+  const out=(list||[]).slice();
+  Object.keys(ops).forEach(id=>{ const op=ops[id], i=out.findIndex(d=>d.id===id); if(i<0) out.push(cloCopy(op.d)); else out[i]=cloMerge(op.base,op.d,out[i]); });
+  return out;
+}
+function cloLocal(){ try{ localStorage.setItem(CLO_KEY,JSON.stringify(cloDeals)); localStorage.setItem(CLO_WAIT,JSON.stringify(cloWait)); }catch(e){ console.error('closing',e); } }
+const cloH=(t,k)=>({id:uxId('h'),at:new Date().toISOString(),by:currentUser.id,t,k:k||''});
+function cloCommit(id,patch,...logs){
+  const old=cloGet(id); if(old&&!cloCan(old)) return null;
+  const now=new Date().toISOString();
+  const d={...(old?cloCopy(old):{id,createdAt:now,hist:[],access:{}}),...cloCopy(patch),updatedAt:now,updatedBy:currentUser.id};
+  d.hist=[...(d.hist||[]),...logs.filter(Boolean)];
+  cloWait[id]={base:cloWait[id]?cloWait[id].base:(old?cloCopy(old):null),d:cloCopy(d)};
+  if(old) cloDeals[cloDeals.indexOf(old)]=d; else cloDeals.push(d);
+  cloLocal(); cloFlush(); cloRefresh(); return d;
+}
+function cloFlush(){
+  clearTimeout(cloRetry);
+  if(cloBusy||!Object.keys(cloWait).length||!hasCommerce()) return;
+  if(typeof Cloud==='undefined'||!Cloud.enabled||!Cloud.db||!Cloud._pullConfirmed){ if(typeof Cloud!=='undefined'&&Cloud.enabled) cloRetry=setTimeout(cloFlush,3000); return; }
+  cloBusy=true; const sent=cloCopy(cloWait), ref=Cloud.col().doc(CLO_KEY);
+  Cloud.db.runTransaction(tx=>tx.get(ref).then(s=>{ const x=s.exists?s.data():null, next=cloApply(x&&Array.isArray(x.value)?x.value:[],sent); tx.set(ref,{value:next,updatedAt:Date.now(),updatedBy:currentUser.id}); return next; }))
+  .then(next=>{
+    cloBusy=false;
+    Object.keys(sent).forEach(id=>{ const w=cloWait[id]; if(!w) return; if(cloEq(w.d,sent[id].d)){ delete cloWait[id]; return; } const srv=next.find(d=>d.id===id); cloWait[id]={base:cloCopy(srv),d:cloMerge(sent[id].d,w.d,srv)}; });
+    cloDeals=cloApply(next,cloWait); cloLocal(); cloRefresh(); if(Object.keys(cloWait).length) cloFlush();
+  }).catch(e=>{ cloBusy=false; console.error('Closing : envoi',e); cloRetry=setTimeout(cloFlush,5000); });
+}
+window.addEventListener('online',()=>cloFlush());
+function cloReceive(list){ cloDeals=cloApply(Array.isArray(list)?list:[],cloWait); cloRefresh(); if(Object.keys(cloWait).length) cloFlush(); }
+function cloRefresh(){
+  if(activeTabName()==='closing'){ const a=document.activeElement; if(!(a&&a.closest&&a.closest('#cloBody')&&/INPUT|SELECT/.test(a.tagName))) renderClosing(); }
+  if(cloOpenId&&document.getElementById('cloDealOverlay').classList.contains('open')){ const a=document.activeElement; if(!(a&&a.id==='cloNote'&&a.value)) cloDrawDeal(); }
+}
+
+// ── Page ──
+function cloSetView(v){ cloView=v; renderClosing(); }
+function cloSetOwner(v){ cloOwner=v; renderClosing(); }
+function renderClosing(){
+  cloCheck();
+  const el=document.getElementById('cloBody'); if(!el||!hasCommerce()) return;
+  if(cloView==='set'&&!isAdmin()) cloView='dash';
+  const V=[['dash','📊 Tableau de bord'],['pipe','🗂 Pipeline'],['list','📁 Dossiers']]; if(isAdmin()) V.push(['set','⚙️ Réglages']);
+  document.getElementById('cloViews').innerHTML=V.map(v=>`<button class="pill ${cloView===v[0]?'active':''}" onclick="cloSetView('${v[0]}')">${v[1]}</button>`).join('');
+  const all=cloSeen(), ow=document.getElementById('cloOwners');
+  ow.innerHTML=isAdmin()&&commerceMembers().length>1&&cloView!=='set'?[{id:'all',n:'👥 Tous'}].concat(commerceMembers().map(m=>({id:m.id,n:memberFirstName(m.id)}))).map(m=>`<button class="pill ${cloOwner===m.id?'active':''}" onclick="cloSetOwner('${cloE(m.id)}')">${cloE(m.n)} (${m.id==='all'?all.length:all.filter(d=>d.owner===m.id).length})</button>`).join(''):'';
+  el.innerHTML={dash:cloDash,pipe:cloPipe,list:cloList,set:cloSet}[cloView]();
+}
+function cloInPeriod(iso){ if(!iso) return false; if(cloPeriod==='tout') return true; const t=todayISO(), x=new Date(iso), l=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'); return cloPeriod==='mois'?l===t.slice(0,7):l.slice(0,4)===t.slice(0,4); }
+function cloNext(d){
+  const s=cloStage(d), t=todayISO();
+  if(s==='perdue'||s==='actif') return null;
+  if(cloNeedOk(d)) return {l:'Tarif à valider par la direction',c:'o',u:isAdmin()?0:2};
+  if(d.next&&d.next<=t) return {l:(d.next<t?'Relance en retard ('+cloFr(d.next).slice(0,5)+')':'À relancer aujourd’hui'),c:d.next<t?'r':'o',u:0};
+  if(s==='envoye') return {l:'Signature attendue',c:'o',u:1};
+  if(s==='signe') return {l:'Mandat SEPA attendu',c:'o',u:1};
+  if(s==='mandat') return {l:'Accès attendus',c:'o',u:1};
+  if(s==='acces') return {l:'Dossier complet, à démarrer',c:'g',u:1};
+  return d.next?{l:'Relance le '+cloFr(d.next).slice(0,5),c:'b',u:3}:null;
+}
+function cloRow(d){
+  const n=cloNext(d), s=cloSt(cloStage(d));
+  return `<button class="clo-row" onclick="cloOpen('${d.id}')"><span class="clo-main"><span class="clo-n" style="display:block">${cloE(d.company)}</span><span class="clo-s" style="display:block">${cloE((d.offers||[]).map(o=>o.name).join(', ')||'Prestation à choisir')}${isAdmin()?' · '+cloE(cloWho(d.owner)):''}</span></span><span class="clo-st ${n?n.c:s.c}">${cloE(n?n.l:s.label)}</span><span class="clo-eur">${cloEur(cloMonth(d))}<small>HT / mois</small></span></button>`;
+}
+function cloDash(){
+  const L=cloMine(), st=d=>cloStage(d);
+  const ev=k=>L.reduce((n,d)=>n+(d.hist||[]).filter(h=>h.k===k&&cloInPeriod(h.at)).length,0);
+  const sent=L.filter(d=>cloInPeriod(d.sentAt)), sig=L.filter(d=>d.contract==='signe'&&cloInPeriod(d.signedAt)), conv=sent.filter(d=>d.contract==='signe').length;
+  const mrr=sig.reduce((s,d)=>s+cloMonth(d),0), tv=sig.filter(d=>cloTotal(d)!=null), tot=tv.reduce((s,d)=>s+cloTotal(d),0), noDur=sig.length-tv.length;
+  const v=cloCfg.comVal, com=v==null||v===''?null:(cloCfg.comMode==='fixe'?sig.length*v:mrr*v/100);
+  const k=(l,x,c)=>`<div class="lead-kpi"><span class="lbl">${l}</span><span class="val"${c?` style="color:var(--${c})"`:''}>${x}</span></div>`;
+  const todo=L.map(d=>({d,n:cloNext(d)})).filter(x=>x.n&&x.n.u<3).sort((a,b)=>a.n.u-b.n.u||String(a.d.next||'9').localeCompare(String(b.d.next||'9')));
+  const recent=L.filter(d=>st(d)!=='perdue').sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  return `<div class="filter-pills" style="margin-bottom:12px">${[['mois','Ce mois-ci'],['annee','Cette année'],['tout','Depuis le début']].map(p=>`<button class="pill ${cloPeriod===p[0]?'active':''}" onclick="cloPeriod='${p[0]}';renderClosing()">${p[1]}</button>`).join('')}</div>
+  <div class="clo-kpis">
+    ${k('Prospects en cours',L.filter(d=>['contacter','contacte','interesse'].includes(st(d))).length)}
+    ${k('Appels',ev('appel'))}${k('Rendez-vous',ev('rdv'))}
+    ${k('Contrats envoyés',sent.length,'orange')}${k('Contrats signés',sig.length,'green')}
+    ${k('Taux de signature',sent.length?Math.round(conv/sent.length*100)+' %':'—')}
+    ${k('Nouveau CA mensuel HT',cloEur(mrr),'teal-light')}
+    ${k('Valeur des contrats HT',cloEur(tot)+(noDur?` <small>+ ${noDur} sans durée</small>`:''))}
+    ${k('Commissions',com==null?'<small>Barème à définir</small>':cloEur(com))}
+  </div>
+  <div class="clo-cols">
+    <div class="clo-box"><div class="clo-h">Suivi des ventes</div>${recent.length?recent.slice(0,12).map(cloRow).join(''):'<div class="ux-empty">Aucun dossier pour l’instant.<br>Commence par « Nouvelle souscription » : tu peux partir d’un lead ou d’un prospect déjà dans le CRM.</div>'}</div>
+    <div class="clo-box"><div class="clo-h">À faire maintenant</div>${todo.length?todo.slice(0,10).map(x=>`<button class="clo-row" onclick="cloOpen('${x.d.id}')"><span class="clo-main"><span class="clo-n" style="display:block">${cloE(x.d.company)}</span><span class="clo-s" style="display:block">${cloE(x.d.contact||'')}${x.d.phone?' · '+cloE(x.d.phone):''}</span></span><span class="clo-st ${x.n.c}">${cloE(x.n.l)}</span></button>`).join(''):'<div class="clo-s">Rien en attente ✓</div>'}</div>
+  </div>`;
+}
+function cloPipe(){
+  const L=cloMine();
+  return `<div class="pipeline-board">${CLO_STAGES.map(s=>{ const c=L.filter(d=>cloStage(d)===s.id);
+    return `<div class="pipeline-col" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="this.classList.remove('over');cloMove(cloDrag,'${s.id}')"><div class="pipeline-col-header" style="--stage-color:${s.color}">${s.label}<span class="pipeline-count">${c.length}</span></div><div class="pipeline-col-body">${c.map(d=>{const n=cloNext(d);return `<div class="pipeline-card" draggable="true" tabindex="0" role="button" ondragstart="cloDrag='${d.id}'" onclick="cloOpen('${d.id}')" onkeydown="if(event.key==='Enter')cloOpen('${d.id}')"><div class="pipeline-card-name">${cloE(d.company)}</div><div class="clo-s">${cloE((d.offers||[]).map(o=>o.name).join(', ')||'Prestation à choisir')}</div><div class="clo-s"><b style="color:var(--cream)">${cloEur(cloMonth(d))}</b> HT / mois${isAdmin()?' · '+cloE(cloWho(d.owner)):''}</div>${n?`<div style="margin-top:6px"><span class="clo-st ${n.c}" style="white-space:normal">${cloE(n.l)}</span></div>`:''}${cloDots(d)}</div>`;}).join('')}</div></div>`; }).join('')}</div>`;
+}
+function cloDots(d){ if(d.lost) return ''; const c=d.contract==='signe'?'ok':(d.contract==='envoye'?'mid':''), s=d.sepa==='valide'?'ok':(d.sepa==='demande'?'mid':''), a=cloAccList(d), v=d.access||{}, x=a.length&&cloAccOk(d)?'ok':(a.some(i=>v[i.id])?'mid':''); return `<div class="clo-dots" title="Contrat · Mandat · Accès"><i class="${c}"></i><i class="${s}"></i><i class="${x}"></i></div>`; }
+function cloList(){
+  const bin=isAdmin()?cloDeals.filter(d=>d.trashedAt):[], F={cours:d=>!['actif','perdue'].includes(cloStage(d)),actif:d=>cloStage(d)==='actif',perdue:d=>cloStage(d)==='perdue'}, L=cloMine();
+  if(cloF==='bin'&&!bin.length) cloF='cours';
+  const q=cloQ.toLowerCase(), base=cloF==='bin'?bin:L.filter(F[cloF]), S=base.filter(d=>!q||[d.company,d.contact,d.phone,d.email,d.city,d.sector,d.siret].join(' ').toLowerCase().includes(q));
+  return `<div class="toolbar"><div class="search-box"><span style="color:var(--muted)">🔍</span><input id="cloSearch" type="text" placeholder="Rechercher un dossier" value="${cloE(cloQ)}" oninput="cloQ=this.value;cloListOnly()"></div><div class="filter-pills">${[['cours','En cours'],['actif','Clients actifs'],['perdue','Perdues']].map(f=>`<button class="pill ${cloF===f[0]?'active':''}" onclick="cloF='${f[0]}';renderClosing()">${f[1]} (${L.filter(F[f[0]]).length})</button>`).join('')}${bin.length?`<button class="pill ${cloF==='bin'?'active':''}" onclick="cloF='bin';renderClosing()">🗑 Corbeille (${bin.length})</button>`:''}</div></div>
+  <div class="clo-box" id="cloListBox">${S.length?S.map(d=>cloF==='bin'?`<div class="clo-row" style="cursor:default"><span class="clo-main"><span class="clo-n">${cloE(d.company)}</span></span><button class="ux-btn" onclick="cloRestore('${d.id}')">Remettre</button></div>`:cloRow(d)).join(''):'<div class="ux-empty">Rien ici.</div>'}</div>`;
+}
+function cloListOnly(){ const t=document.createElement('div'); t.innerHTML=cloList(); document.getElementById('cloListBox').innerHTML=t.querySelector('#cloListBox').innerHTML; }
+
+// ── Étapes ──
+function cloMove(id,to){
+  const d=cloGet(id); if(!cloCan(d)) return; const from=cloStage(d); if(from===to) return;
+  if(['contacter','contacte','interesse'].includes(to)){
+    if(d.contract&&d.contract!=='prep'&&!confirm('Le contrat est déjà marqué « '+(d.contract==='signe'?'signé':'envoyé')+' ». Revenir en arrière ?')) return;
+    cloCommit(id,{early:to,contract:'prep',sentAt:'',signedAt:'',lost:false,activeAt:''},cloH('Étape : '+cloSt(to).label)); return;
+  }
+  if(to==='perdue'){ const r=prompt('Pourquoi la vente est perdue ? (facultatif)'); if(r===null) return; cloCommit(id,{lost:true,lostWhy:r.trim(),lostAt:new Date().toISOString()},cloH('Vente perdue'+(r.trim()?' : '+r.trim():''))); return; }
+  if(d.lost){ cloCommit(id,{lost:false},cloH('Vente reprise')); return cloStage(cloGet(id))===to?null:cloMove(id,to); }
+  if(to==='envoye') return cloContract(id,'envoye');
+  if(to==='signe'){ if(d.contract==='signe'){ toast('Le contrat est déjà signé : modifie le mandat ou les accès dans le dossier'); return; } return cloContract(id,'signe'); }
+  if(d.contract!=='signe'){ toast('Le contrat doit d’abord être signé'); return; }
+  if(to==='mandat'){ if(d.sepa==='valide'){ toast('Le mandat est déjà validé : modifie les accès dans le dossier'); return; } return cloSepa(id,'valide'); }
+  if(d.sepa!=='valide'){ toast('Le mandat SEPA doit d’abord être validé'); return; }
+  if(to==='acces'){ if(!confirm('Tu confirmes que tous les accès sont bien reçus ?')) return; const a={}; cloAccList(d).forEach(x=>a[x.id]='ok'); cloCommit(id,{access:{...(d.access||{}),...a},activeAt:''},cloH('Tous les accès reçus')); return; }
+  if(to==='actif') return cloActive(id);
+}
+function cloContract(id,v){
+  const d=cloGet(id); if(!cloCan(d)||(d.contract||'prep')===v) return; const now=new Date().toISOString();
+  if(v==='prep'){ if(!confirm('Remettre le contrat « à préparer » ?')) return; cloCommit(id,{contract:'prep',sentAt:'',signedAt:'',activeAt:''},cloH('Contrat remis à préparer')); return; }
+  const m=cloMissing(d); if(m.length){ toast('Il manque : '+m.join(', ')); cloOpen(id); return; }
+  if(v==='signe'){ if(!confirm('Tu confirmes avoir reçu le contrat signé de « '+d.company+' » ?')) return; cloCommit(id,{contract:'signe',sentAt:d.sentAt||now,signedAt:now,lost:false},cloH('Contrat signé (déclaré à la main)','signe')); toast('🎉 Contrat signé'); return; }
+  if(d.contract==='signe'&&!confirm('Le contrat est marqué signé. Le repasser en « envoyé » ?')) return;
+  cloCommit(id,{contract:'envoye',sentAt:d.contract==='signe'?d.sentAt:now,signedAt:'',activeAt:'',lost:false},cloH('Contrat envoyé (déclaré à la main)','envoi'));
+}
+function cloSepa(id,v){
+  const d=cloGet(id); if(!cloCan(d)||(d.sepa||'')===v) return;
+  if(v==='valide'){ if(d.contract!=='signe'){ toast('Le contrat doit d’abord être signé'); return; } if(!confirm('Tu confirmes que le mandat SEPA est validé chez la banque ou le prestataire ?')) return; }
+  cloCommit(id,{sepa:v,activeAt:v==='valide'?d.activeAt||'':''},cloH({'':'Mandat SEPA : à demander',demande:'Mandat SEPA demandé',valide:'Mandat SEPA validé (déclaré à la main)'}[v]));
+}
+function cloAccess(id,a,v){ const d=cloGet(id); if(!cloCan(d)) return; const l=(cloAccList(d).find(x=>x.id===a)||{}).l; cloCommit(id,{access:{...(d.access||{}),[a]:v},activeAt:v==='ok'?d.activeAt||'':''},cloH('Accès '+l+' : '+({'':'à demander',demande:'demandé',ok:'reçu'}[v]))); }
+function cloActive(id){ const d=cloGet(id); if(!cloCan(d)) return; if(cloStage(d)!=='acces'){ toast('Il faut le contrat signé, le mandat validé et tous les accès'); return; } if(!confirm('Passer « '+d.company+' » en client actif ?')) return; cloCommit(id,{activeAt:new Date().toISOString()},cloH('Client actif')); }
+function cloToClient(id){
+  const d=cloGet(id); if(!isAdmin()||!d||d.clientId) return;
+  if(clients.some(c=>(c.name||'').trim().toLowerCase()===d.company.trim().toLowerCase())){ toast('Une fiche client porte déjà ce nom'); return; }
+  if(!confirm('Créer la fiche « '+d.company+' » dans Clients actifs ?')) return;
+  const months={}; MONTHS.forEach(m=>months[m]=0); const cid=nextClientId();
+  clients.push({id:cid,name:d.company,status:d.start&&d.start>todayISO()?'A venir':'Prestations en cours',ca:cloMonth(d),prel:'',accomp:[...new Set((d.offers||[]).map(o=>(cloCat(o.id)||{}).map||'Autre'))],months,monthsYear:CUR_Y,notes:cloSheet(d)});
+  saveData(); cloCommit(id,{clientId:cid},cloH('Fiche client créée')); toast('✅ Fiche client créée');
+}
+function cloOkPrice(id){ const d=cloGet(id); if(!isAdmin()||!d) return; cloCommit(id,{okSig:cloSig(d)},cloH('Tarif accepté par la direction : '+cloEur(cloMonth(d))+' HT / mois')); }
+function cloLog(id,k){ const d=cloGet(id); if(!cloCan(d)) return; const t=prompt(k==='appel'?'Appel : ce qui s’est dit (facultatif)':'Rendez-vous : date, lieu ou compte rendu (facultatif)'); if(t===null) return; const up=(k==='appel'&&cloStage(d)==='contacter')?{early:'contacte'}:{}; cloCommit(id,up,cloH((k==='appel'?'📞 Appel':'📅 Rendez-vous')+(t.trim()?' : '+t.trim():''),k)); }
+function cloNote(id){ const e=document.getElementById('cloNote'), t=(e.value||'').trim(); if(!t) return; e.value=''; cloCommit(id,{},cloH(t,'note')); }
+function cloNextSet(id,v){ cloCommit(id,{next:v},cloH(v?'Prochaine relance : '+cloFr(v):'Relance retirée')); }
+function cloTrash(id){ const d=cloGet(id); if(!cloCan(d)||!confirm('Mettre « '+d.company+' » à la corbeille ?')) return; closeModal('cloDealOverlay'); cloOpenId=null; cloCommit(id,{trashedAt:new Date().toISOString()},cloH('Mis à la corbeille')); toast('Dossier à la corbeille'); }
+function cloRestore(id){ if(isAdmin()) cloCommit(id,{trashedAt:''},cloH('Sorti de la corbeille')); }
+
+// ── Dossier ──
+function cloOpen(id){ if(!cloCan(cloGet(id))) return; cloOpenId=id; cloDrawDeal(); document.getElementById('cloDealOverlay').classList.add('open'); }
+function cloSeg(cur,opts,fn){ return `<span class="clo-seg">${opts.map(o=>`<button class="${(cur||'')===o[0]?'on':''}" aria-pressed="${(cur||'')===o[0]}" onclick="${fn(o[0])}">${o[1]}</button>`).join('')}</span>`; }
+function cloDrawDeal(){
+  const d=cloGet(cloOpenId), el=document.getElementById('cloDeal'); if(!cloCan(d)||d.trashedAt){ closeModal('cloDealOverlay'); return; }
+  const s=cloSt(cloStage(d)), miss=cloMissing(d), M=cloMonth(d), T=cloTotal(d), y=el.scrollTop, id=d.id;
+  const url=uxSafeUrl(d.gmb), step=(t,sub,seg)=>`<div class="clo-step"><div class="clo-main"><div class="clo-n">${t}</div><div class="clo-s">${sub}</div></div>${seg}</div>`;
+  el.innerHTML=`<div class="clo-top"><div style="min-width:0"><h2 style="overflow-wrap:anywhere">${cloE(d.company)}</h2><span class="clo-st ${s.c}">${s.label}</span> <span class="clo-s">Suivi par ${cloE(cloWho(d.owner))}</span></div><button class="clo-x" aria-label="Fermer" onclick="closeModal('cloDealOverlay')">✕</button></div>
+  ${d.lost?`<div class="clo-warn">Vente perdue${d.lostWhy?' : '+cloE(d.lostWhy):''}. <button class="ux-btn" onclick="cloCommit('${id}',{lost:false},cloH('Vente reprise'))">Reprendre</button></div>`:''}
+  ${cloNeedOk(d)?`<div class="clo-warn"><b>Tarif sous la limite autorisée.</b> ${cloLow(d).map(o=>cloE(o.name)+' à '+cloEur(o.price)+' au lieu de '+cloEur(o.ref)).join(', ')}. ${isAdmin()?`<br><button class="ux-btn ux-main" style="margin-top:8px" onclick="cloOkPrice('${id}')">Accepter ce tarif</button>`:'La direction doit donner son accord.'}</div>`:''}
+  ${d.contract!=='envoye'&&d.contract!=='signe'&&!d.lost&&miss.length?`<div class="clo-warn">Avant le contrat, il manque : ${cloE(miss.join(', '))}. <button class="ux-btn" onclick="cloEdit('${id}')">Compléter</button></div>`:''}
+  <div class="clo-tot"><div>Par mois HT<b>${cloEur(M)}</b></div><div>Par mois TTC<b>${cloEur(M*1.2)}</b></div><div>Engagement<b>${d.duration>0?d.duration+' mois, puis mois par mois':(d.duration===0?'Sans':'À définir')}</b></div></div>
+  ${cloSendBox(d)}
+  <div class="clo-acts"><button class="ux-btn" onclick="cloLog('${id}','appel')">📞 Appel</button><button class="ux-btn" onclick="cloLog('${id}','rdv')">📅 Rendez-vous</button><button class="ux-btn" onclick="cloRelance('${id}')">✉️ Copier une relance</button><button class="ux-btn" onclick="cloSheetCopy('${id}')">📄 Copier la fiche contrat</button></div>
+  <div class="clo-sec" style="margin-top:4px"><div class="clo-h">Avancement</div>
+    ${step('Contrat',d.signedAt?'Signé le '+cloFr(d.signedAt):(d.sentAt?'Envoyé le '+cloFr(d.sentAt):'Pas encore envoyé'),cloSeg(d.contract||'prep',[['prep','À préparer'],['envoye','Envoyé'],['signe','Signé']],v=>`cloContract('${id}','${v}')`))}
+    ${step('Mandat SEPA','Le client donne son IBAN à GoCardless, jamais ici',cloSeg(d.sepa,[['','À demander'],['demande','Demandé'],['valide','Validé']],v=>`cloSepa('${id}','${v}')`))}
+    ${cloAccList(d).map(a=>step('Accès '+cloE(a.l),'Invitation officielle, sans mot de passe',cloSeg((d.access||{})[a.id],[['','À demander'],['demande','Demandé'],['ok','Reçu']],v=>`cloAccess('${id}','${cloE(a.id)}','${v}')`))).join('')}
+    <div class="clo-acts">${cloStage(d)==='acces'?`<button class="ux-btn ux-main" onclick="cloActive('${id}')">Passer en client actif</button>`:''}${isAdmin()&&d.activeAt&&!d.clientId?`<button class="ux-btn ux-main" onclick="cloToClient('${id}')">Créer la fiche client</button>`:''}</div></div>
+  <div class="clo-sec"><div class="clo-h">Informations <button class="ux-btn" onclick="cloEdit('${id}')">Modifier</button></div><div class="clo-info">
+    <div><b>Signataire</b>${cloE(d.contact)||'—'}${d.role?', '+cloE(d.role):''}</div><div><b>Téléphone</b>${d.phone?`<a href="tel:${cloE(d.phone.replace(/[^\d+]/g,''))}">${cloE(d.phone)}</a>`:'—'}</div><div><b>Mail</b>${d.email?`<a href="mailto:${cloE(d.email)}">${cloE(d.email)}</a>`:'—'}</div>
+    <div><b>SIRET</b>${cloE(d.siret)||'—'}</div><div><b>TVA</b>${cloE(d.tva||cloTva(d.siret))||'—'}</div><div><b>Adresse</b>${cloE([d.address,d.city].filter(Boolean).join(', '))||'—'}</div><div><b>Secteur</b>${cloE(d.sector)||'—'}</div>
+    <div><b>Fiche Google</b>${url?`<a href="${cloE(url)}" target="_blank" rel="noopener">Ouvrir</a>`:'—'}</div><div><b>Démarrage</b>${cloFr(d.start)||'—'}</div><div><b>Prestations</b>${(d.offers||[]).map(o=>cloE(o.name)+' · '+cloEur(o.price)).join('<br>')||'—'}</div></div>
+    ${d.notes?`<div class="clo-s" style="white-space:pre-wrap;margin-top:12px;font-size:13px">${cloE(d.notes)}</div>`:''}</div>
+  <div class="clo-sec"><div class="clo-h">Prochaine relance</div><input class="clo-in" style="max-width:220px" type="date" aria-label="Prochaine relance" value="${cloE(d.next)}" onchange="this.blur();cloNextSet('${id}',this.value)"></div>
+  <div class="clo-sec"><div class="clo-h">Historique</div><div style="display:flex;gap:8px;margin-bottom:8px"><input class="clo-in" id="cloNote" placeholder="Ajouter une note" onkeydown="if(event.key==='Enter')cloNote('${id}')"><button class="ux-btn ux-main" style="min-height:44px" onclick="cloNote('${id}')">Ajouter</button></div>
+    <ul class="clo-hist">${(d.hist||[]).slice().reverse().map(h=>`<li>${cloE(h.t)}<br><span>${cloE(cloWho(h.by))} · ${uxDateFr(h.at)}</span></li>`).join('')}</ul></div>
+  <div class="modal-actions" style="justify-content:space-between"><button class="btn-cancel" onclick="cloTrash('${id}')">🗑 Corbeille</button>${d.lost||d.activeAt?'':`<button class="btn-cancel" onclick="cloMove('${id}','perdue')">Vente perdue</button>`}</div>`;
+  el.scrollTop=y;
+}
+function cloSheet(d){ const T=cloTotal(d); return ['Client : '+d.company,'SIRET : '+(d.siret||'à compléter'),'Adresse : '+([d.address,d.city].filter(Boolean).join(', ')||'à compléter'),'Signataire : '+(d.contact||'à compléter'),'Mail : '+(d.email||'')+'   Tél. : '+(d.phone||''),'','Prestations :',...(d.offers||[]).map(o=>'- '+o.name+' : '+cloEur(o.price)+' HT par mois'+(+o.price<+o.ref?' (tarif habituel '+cloEur(o.ref)+')':'')),'','Total : '+cloEur(cloMonth(d))+' HT, soit '+cloEur(cloMonth(d)*1.2)+' TTC par mois (TVA 20 %)','Engagement : '+(d.duration>0?d.duration+' mois, puis mois par mois':(d.duration===0?'sans':'à définir')),'Démarrage : '+(cloFr(d.start)||'à définir'),'Commercial : '+cloWho(d.owner)].join('\n'); }
+function cloClip(t,ok){ const f=()=>prompt('Copie ce texte :',t); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(()=>toast(ok),f); else f(); }
+function cloSheetCopy(id){ const d=cloGet(id); if(cloCan(d)) cloClip(cloSheet(d),'Fiche contrat copiée ✓'); }
+function cloRelText(d){
+  const s=cloStage(d), p=(d.contact||'').trim().split(/\s+/)[0], hi='Bonjour'+(p&&!/^(m|mr|mme|mlle)\.?$/i.test(p)?' '+p:(d.contact?' '+d.contact:''))+',\n\n', off=(d.offers||[]).map(o=>o.name).join(' + ');
+  const acc=cloAccList(d).filter(a=>(d.access||{})[a.id]!=='ok').map(a=>a.l).join(', ');
+  const b=s==='envoye'?`Avez-vous pu lire le contrat pour ${off} (${cloEur(cloMonth(d))} HT par mois) ?\nS'il y a un point à éclaircir, dites-moi quand je peux vous appeler.`
+    :s==='signe'?`Merci pour votre signature. Il reste le mandat de prélèvement à remplir${d.start?' pour démarrer le '+cloFr(d.start):''}.\nBesoin d'aide pour le faire ? On peut le remplir ensemble par téléphone.`
+    :s==='mandat'?`Pour lancer votre accompagnement, il me manque vos accès : ${acc}.\nVous restez propriétaire de vos comptes et je n'ai besoin d'aucun mot de passe. On peut le faire ensemble en quelques minutes par téléphone.`
+    :s==='acces'?`Votre dossier est complet.${d.start?' On démarre le '+cloFr(d.start)+'.':''}\nJe reste joignable si vous avez une question d'ici là.`
+    :`Je reviens vers vous après notre échange${off?' sur '+off:''}.\nQuand puis-je vous appeler pour en parler ?`;
+  return hi+b+'\n\n'+cloWho(currentUser.id)+'\nInflumedia';
+}
+function cloRelance(id){ const d=cloGet(id); if(cloCan(d)) cloClip(cloRelText(d),'Relance copiée ✓ À relire puis à envoyer toi-même'); }
+
+// ── Contrat pré-rempli : créé par GoHighLevel, à partir du dossier ──
+const cloEng=n=>n+' mois', cloTva=siret=>{ const n=String(siret||'').replace(/\s/g,'').slice(0,9); return /^\d{9}$/.test(n)?'FR'+String((12+3*(+n%97))%97).padStart(2,'0')+n:''; };
+const cloDesc=o=>(o.desc!=null?o.desc:(cloCat(o.id)||{}).desc)||'';
+const cloDocSig=d=>JSON.stringify([d.company,d.siret,d.tva,d.address,d.city,d.contact,d.role,d.email,cloTel(d.phone),(d.offers||[]).map(o=>[o.id,o.price,cloDesc(o)]),d.duration,d.start]);
+const cloDocOk=d=>!!(d.doc&&d.doc.ref&&(d.doc.sig===cloDocSig(d)||d.contract==='signe'));
+function cloDocMiss(d){
+  const m=[]; if(!d.siret) m.push('SIRET'); if(!d.address||!d.city) m.push('adresse'); if(!/\S\s+\S/.test(d.contact||'')) m.push('prénom et nom du signataire'); if(!d.email) m.push('mail'); if(!cloTel(d.phone)) m.push('téléphone'); if(!(d.duration>0)) m.push('durée d’engagement');
+  (d.offers||[]).forEach(o=>{ if(!cloDesc(o).trim()) m.push('contenu de « '+o.name+' »'); }); return m;
+}
+function cloDocData(d){
+  const c=(d.contact||'').trim().split(/\s+/), M=cloMonth(d);
+  return {societe:d.company,prenom:c[0],nom:c.slice(1).join(' '),email:d.email,tel:'+33'+cloTel(d.phone).slice(1),siret:d.siret,tva:d.tva||cloTva(d.siret)||'non communiquée',adresse:[d.address,d.city].filter(Boolean).join(', '),signataire:d.contact+(d.role?', '+d.role:''),
+    prestations:(d.offers||[]).map(o=>o.name+', '+cloEur(o.price)+' HT : '+cloDesc(o).trim().replace(/\.$/,'')+'.').join('\n'),ht:cloEur(M),ttc:cloEur(M*1.2),engagement:cloEng(d.duration),demarrage:cloFr(d.start)};
+}
+async function cloApi(path,body){
+  const u=firebase.auth().currentUser; if(!u) throw new Error('Reconnecte-toi au CRM');
+  const r=await fetch(cloCfg.api.replace(/\/+$/,'')+path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+await u.getIdToken()},body:JSON.stringify(body)}), j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.erreur||'Le service des contrats ne répond pas'); return j;
+}
+let cloMaking=null;
+async function cloMake(id){
+  const d=cloGet(id); if(!cloCan(d)||cloMaking) return; const m=cloMissing(d).concat(cloDocMiss(d)); if(m.length){ toast('Il manque : '+m.join(', ')); return; }
+  const sig=cloDocSig(d); cloMaking=id; cloDrawDeal();
+  try{ const r=await cloApi('/contrat',cloDocData(d)); cloMaking=null; cloCommit(id,{doc:{ref:r.ref,id:r.doc,sig,at:new Date().toISOString()}},cloH('📝 Contrat créé : '+cloEur(cloMonth(d))+' HT par mois, '+cloEng(d.duration))); toast('Contrat prêt ✓ Envoie-le maintenant'); }
+  catch(e){ cloMaking=null; toast('Contrat non créé : '+e.message); }
+  if(cloOpenId===id) cloDrawDeal();
+}
+// Les contrats signés chez GoHighLevel passent en « signé » tout seuls
+let cloLast=0;
+async function cloCheck(){
+  if(!cloCfg.api||!hasCommerce()||Date.now()-cloLast<60000) return; const L=cloSeen().filter(d=>d.contract==='envoye'&&d.doc&&d.doc.id&&!d.lost); if(!L.length) return; cloLast=Date.now();
+  try{ const r=await cloApi('/statut',{docs:L.map(d=>d.doc.id)}); (r.signes||[]).forEach(s=>{ const d=cloSeen().find(x=>x.doc&&x.doc.id===s.doc); if(d&&d.contract==='envoye'){ cloCommit(d.id,{contract:'signe',signedAt:s.le||new Date().toISOString()},cloH('🎉 Contrat signé (confirmé par GoHighLevel)','signe')); toast('🎉 '+d.company+' a signé'); } }); }catch(e){ console.warn('Contrats',e.message); }
+}
+
+// ── Recherche de l'entreprise (annuaire officiel des entreprises, public) ──
+const CLO_FJ={'1':'Entrepreneur individuel','5498':'EURL','5499':'SARL','5710':'SAS','5720':'SASU','55':'SA','56':'SA','65':'Société civile','92':'Association'};
+let cloFound=[], cloFT=null, cloFN=0;
+function cloFind(v){
+  clearTimeout(cloFT); const q=v.trim(), box=document.getElementById('cloFound'); if(q.length<3){ cloFN++; box.innerHTML=''; return; }
+  cloFT=setTimeout(async()=>{ const n=++cloFN; box.innerHTML='<div class="clo-s" style="padding:8px 2px">Recherche…</div>';
+    try{ const r=await fetch('https://recherche-entreprises.api.gouv.fr/search?per_page=6&q='+encodeURIComponent(/^[\d\s]+$/.test(q)?q.replace(/\s/g,''):q)), j=await r.json(); if(n!==cloFN||!document.getElementById('cloFound')) return; if(!r.ok) throw 0; cloFound=(j.results||[]).filter(x=>x.siege&&x.siege.etat_administratif!=='F');
+      box.innerHTML=cloFound.length?cloFound.map((x,i)=>`<button type="button" class="clo-row" onclick="cloPick(${i})"><span class="clo-main"><span class="clo-n" style="display:block">${cloE(x.nom_complet)}</span><span class="clo-s" style="display:block">${cloE(x.siege.adresse||'')}</span></span></button>`).join(''):'<div class="clo-s" style="padding:8px 2px">Rien trouvé. Essaie avec la ville, le nom de la société ou le SIRET.</div>';
+    }catch(e){ if(n===cloFN) box.innerHTML='<div class="clo-s" style="padding:8px 2px">Annuaire indisponible : remplis les champs à la main.</div>'; } },350);
+}
+const cloCap=s=>String(s||'').toLowerCase().replace(/(^|[\s'-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/ (De|La|Le|Les|Du|Des|Et|Sur|Aux?)(?= )/g,m=>m.toLowerCase()).replace(/ (D|L)'/g,m=>m.toLowerCase());
+function cloPick(i){
+  const x=cloFound[i]; if(!x) return; const s=x.siege, F=(k,v)=>{ document.getElementById('clo_'+k).value=v||''; };
+  const nj=String(x.nature_juridique||''), fj=CLO_FJ[nj]||CLO_FJ[nj.slice(0,2)]||CLO_FJ[nj.slice(0,1)]||'', nom=x.nom_raison_sociale||x.nom_complet, cp=s.code_postal||'', ville=s.libelle_commune||'';
+  F('company',nom+(fj&&nj[0]!=='1'?' ('+fj+')':'')); F('siret',s.siret); F('tva',cloTva(s.siret)); F('address',cloCap([s.numero_voie,s.indice_repetition,s.type_voie,s.libelle_voie].filter(Boolean).join(' ')||String(s.adresse||'').replace(cp+' '+ville,'').trim())); F('city',(cp+' '+cloCap(ville)).trim());
+  const P=(x.dirigeants||[]).filter(p=>!p.date_demission&&!/commissaire/i.test(p.qualite||'')), p=P.find(y=>y.type_dirigeant==='personne physique'), h=document.getElementById('cloFound');
+  if(p){ F('contact',cloCap(String(p.prenoms||'').split(/[\s,]+/)[0]+' '+String(p.nom||'').replace(/\s*\(.*\)/,''))); F('role',nj[0]==='1'?'entrepreneur individuel':String(p.qualite||'').replace(/ de SAS$/i,'').toLowerCase()); }
+  else { F('contact',''); F('role',''); }
+  h.innerHTML='<div class="clo-s" style="padding:8px 2px"><b style="color:var(--green)">✓ Société remplie.</b> '+(p?'Vérifie que '+cloE(document.getElementById('clo_contact').value)+' est bien la personne qui signe.':(P.length?'Le dirigeant est une société ('+cloE(P[0].denomination||'')+') : demande qui signe.':'Demande qui signe.'))+' Il reste le téléphone et le mail.</div>'; cloFN++;
+  document.getElementById('clo_phone').focus();
+}
+
+// ── Formulaire ──
+function cloSources(){
+  const used=new Set(cloDeals.filter(d=>!d.trashedAt&&d.src).map(d=>d.src)), me=currentUser.id, ad=isAdmin();
+  const L=(ad?sharedLeads():myLeads()).filter(l=>l.status!=='perdu').map(l=>({k:'lead:'+l.id,n:l.company||l.contact||'Lead',o:l.owner}));
+  const P=(prospects||[]).filter(p=>ad||prospOwner(p)===me).filter(p=>p.status!=='Client converti').map(p=>({k:'prosp:'+p.id,n:p.name,o:prospOwner(p)}));
+  const s=a=>a.filter(x=>!used.has(x.k)).sort((x,y)=>x.n.localeCompare(y.n,'fr')); return {L:s(L),P:s(P)};
+}
+function cloFill(k){
+  cloSrc=k||null; if(!k) return; const [t,id]=[k.slice(0,k.indexOf(':')),k.slice(k.indexOf(':')+1)], F=(i,v)=>{ if(v) document.getElementById('clo_'+i).value=v; };
+  if(t==='lead'){ const l=leads.find(x=>String(x.id)===id); if(!l) return; F('company',l.company);F('contact',l.contact);F('phone',l.phone);F('email',l.email);F('city',l.postalCode);F('notes',l.notes);F('next',l.nextAction);if(l.company){ const f=document.getElementById('clo_find'); f.value=l.company; cloFind(l.company); }if(isAdmin()) F('owner',l.owner); }
+  else { const p=prospects.find(x=>String(x.id)===id); if(!p) return; F('company',p.name);F('sector',p.secteur);F('notes',p.notes); if(isAdmin()) F('owner',prospOwner(p)); }
+}
+function cloEdit(id){
+  const d=id?cloGet(id):null; if(id&&!cloCan(d)) return; if(!hasCommerce()) return; cloEditId=id; cloSrc=d?d.src||null:null;
+  const S=d?null:cloSources(), v=k=>cloE(d?d[k]:''), I=(k,l,ph,a)=>`<div class="fg"><label for="clo_${k}">${l}</label><input id="clo_${k}" value="${v(k)}" placeholder="${ph||''}" ${a||''}></div>`;
+  const own=(d&&d.offers)||[], cat=(cloCfg.catalog||[]).filter(c=>c.on!==false||own.some(o=>o.id===c.id)).concat(own.filter(o=>!cloCat(o.id)).map(o=>({id:o.id,name:o.name,price:o.ref,acc:o.acc})));
+  const og=(l,a)=>a.length?`<optgroup label="${l}">${a.map(x=>`<option value="${cloE(x.k)}">${cloE(x.n)}${isAdmin()?' · '+cloE(cloWho(x.o)):''}</option>`).join('')}</optgroup>`:'';
+  document.getElementById('cloForm').innerHTML=`<div class="clo-top"><h2>${d?'Modifier le dossier':'Nouvelle souscription'}</h2><button class="clo-x" aria-label="Fermer" onclick="closeModal('cloEditOverlay')">✕</button></div>
+  <div class="fg"><label for="clo_find">🔎 Trouver l’entreprise</label><input id="clo_find" type="search" autocomplete="off" placeholder="Nom et ville, ou SIRET" oninput="cloFind(this.value)"><div id="cloFound"></div></div>
+  ${d?'':`<div class="fg"><label for="clo_src">Partir d’un contact déjà dans le CRM</label><select id="clo_src" onchange="cloFill(this.value)"><option value="">Non, nouveau contact</option>${og('Leads',S.L)}${og('Prospection',S.P)}</select></div>`}
+  ${isAdmin()?`<div class="fg"><label for="clo_owner">Commercial responsable</label><select id="clo_owner"></select></div>`:''}
+  <div class="fg-row">${I('contact','Signataire','Prénom Nom')}${I('role','Qualité','Gérant, président…')}</div>
+  <div class="fg-row">${I('phone','Téléphone','06 …','type="tel"')}${I('email','Mail','contact@…','type="email"')}</div>
+  <div class="fg-row">${I('company','Raison sociale *','Nom de l’entreprise')}${I('siret','SIRET','14 chiffres','inputmode="numeric"')}</div>
+  <div class="fg-row">${I('address','Adresse','N° et rue')}${I('city','Code postal et ville','45000 Orléans')}</div>
+  <div class="fg"><label>Prestations, prix HT par mois</label>${cat.map(c=>{const o=own.find(x=>x.id===c.id);return `<div class="clo-offer" data-id="${cloE(c.id)}"><label><input type="checkbox" ${o?'checked':''} onchange="cloCalc()">${cloE(c.name)}</label><input class="clo-in clo-p" type="number" min="0" step="1" aria-label="Prix ${cloE(c.name)}" value="${o?o.price:c.price}" data-ref="${o?o.ref:c.price}" oninput="cloCalc()"> €<textarea class="clo-in clo-ds" rows="2" aria-label="Contenu de ${cloE(c.name)}" placeholder="Ce que comprend l’offre, écrit dans le contrat. Ex. 8 posts et 4 réels par mois" ${o?'':'hidden'}>${cloE(o?cloDesc(o):c.desc||'')}</textarea></div>`;}).join('')}<div id="cloHint"></div></div>
+  <div class="fg-row"><div class="fg"><label for="clo_duration">Engagement</label><select id="clo_duration" onchange="cloCalc()">${[['','À définir'],['0','Sans engagement'],['3','3 mois, puis mois par mois'],['6','6 mois, puis mois par mois'],['12','12 mois, puis mois par mois']].map(o=>`<option value="${o[0]}" ${(d?(d.duration==null?'':String(d.duration)):'3')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>${I('start','Démarrage','','type="date"')}</div>
+  <div class="clo-tot" id="cloTot"></div>
+  <label class="clo-check"><input type="checkbox" id="clo_exclu" ${d&&d.exclu?'checked':''}><span>J’ai vérifié l’exclusivité : aucun client Influmedia du même secteur dans cette ville.</span></label>
+  <details class="clo-more"${d&&(d.sector||d.gmb||d.next||d.notes)?' open':''}><summary>Plus d’infos (facultatif)</summary>
+  <div class="fg-row">${I('sector','Secteur d’activité','Ex. garage, restaurant')}${I('gmb','Lien de la fiche Google','https://…')}</div>
+  <div class="fg-row">${I('next','Prochaine relance','','type="date"')}${I('tva','N° de TVA','Calculé tout seul depuis le SIRET')}</div>
+  <div class="fg"><label for="clo_notes">Notes commerciales</label><textarea id="clo_notes" placeholder="Besoin, objections, promesses faites… Jamais d’IBAN ni de mot de passe.">${v('notes')}</textarea></div></details>
+  <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('cloEditOverlay')">Annuler</button><button class="btn-save" onclick="cloSave()">Enregistrer</button></div>`;
+  if(isAdmin()) fillOwnerSelect('clo_owner',d?d.owner:currentUser.id);
+  if(!d){ const t=new Date(todayISO()+'T12:00:00'), x=new Date(t.getFullYear(),t.getMonth()+(t.getDate()>21?2:1),1,12); document.getElementById('clo_start').value=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-01'; /* 1er du mois, au moins 8 jours après */ }
+  cloCalc(); document.getElementById('cloForm').scrollTop=0; document.getElementById('cloEditOverlay').classList.add('open');
+}
+function cloReadOffers(){ return [...document.querySelectorAll('#cloForm .clo-offer')].filter(r=>r.querySelector('[type=checkbox]').checked).map(r=>{ const id=r.dataset.id, p=r.querySelector('.clo-p'), c=cloCat(id), old=((cloEditId&&cloGet(cloEditId)||{}).offers||[]).find(o=>o.id===id)||{}; return {id,name:(c||old).name,price:Math.max(0,+p.value||0),ref:+p.dataset.ref||0,acc:(c?c.acc:old.acc)||'',desc:r.querySelector('.clo-ds').value.trim()}; }); }
+function cloCalc(){
+  document.querySelectorAll('#cloForm .clo-offer').forEach(r=>{ r.querySelector('.clo-ds').hidden=!r.querySelector('[type=checkbox]').checked; });
+  const o=cloReadOffers(), m=o.reduce((s,x)=>s+x.price,0), low=cloLow({offers:o});
+  document.getElementById('cloTot').innerHTML=`<div>Par mois HT<b>${cloEur(m)}</b></div><div>TVA 20 %<b>${cloEur(m*.2)}</b></div><div>Par mois TTC<b>${cloEur(m*1.2)}</b></div>`;
+  document.getElementById('cloHint').innerHTML=(low.length&&!isAdmin()?`<div class="clo-warn">Sous le tarif autorisé (${low.map(x=>cloE(x.name)).join(', ')}) : la direction devra donner son accord avant le contrat.</div>`:'')+(o.some(x=>x.id==='gads')?'<div class="clo-warn">Google Ads : le client doit avoir un site avec un formulaire de contact.</div>':'');
+}
+function cloSave(){
+  const g=k=>(document.getElementById('clo_'+k).value||'').trim(), company=g('company'); if(!company){ toast('La raison sociale est obligatoire'); document.getElementById('clo_company').focus(); return; }
+  const notes=g('notes'); if(/\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){4,7}(?:\s?[A-Z0-9]{1,3})?\b/i.test(notes)){ toast('Retire l’IBAN des notes : il ne doit jamais être stocké ici'); return; }
+  const old=cloEditId?cloGet(cloEditId):null, dur=g('duration'), p={company,contact:g('contact'),role:g('role'),tva:g('tva'),phone:g('phone'),email:g('email'),siret:g('siret').replace(/\s/g,''),sector:g('sector'),address:g('address'),city:g('city'),gmb:g('gmb'),next:g('next'),start:g('start'),duration:dur===''?null:+dur,offers:cloReadOffers(),exclu:document.getElementById('clo_exclu').checked,notes};
+  if(old&&old.contract&&old.contract!=='prep'&&(cloSig(old)!==cloSig(p)||old.duration!==p.duration)&&!confirm('Le contrat est déjà '+(old.contract==='signe'?'signé':'envoyé')+'. Changer le prix ou la durée quand même ?')) return;
+  if(!old){ p.owner=isAdmin()?g('owner'):currentUser.id; p.early='contacter'; p.contract='prep'; p.sepa=''; if(cloSrc) p.src=cloSrc; } else if(isAdmin()) p.owner=g('owner');
+  if(isAdmin()&&cloLow(p).length) p.okSig=cloSig(p);
+  const id=old?old.id:uxId('clo'), logs=[]; if(!old) logs.push(cloH('Dossier créé'+(cloSrc?' depuis '+(cloSrc.startsWith('lead')?'un lead':'la prospection'):''))); else { if(old.owner!==p.owner&&p.owner) logs.push(cloH('Dossier confié à '+cloWho(p.owner))); if(cloSig(old)!==cloSig(p)) logs.push(cloH('Prestations : '+(p.offers.map(o=>o.name+' '+cloEur(o.price)).join(', ')||'aucune'))); if(!logs.length) logs.push(cloH('Informations modifiées')); }
+  cloCommit(id,p,...logs); closeModal('cloEditOverlay'); toast('Dossier enregistré ✓'); cloAsk=null; cloOpen(id);
+}
+
+// ── Envoi au client : un seul lien à copier ──
+const cloTel=v=>{ let n=String(v||'').replace(/[^\d+]/g,''); if(n.startsWith('+33')) n='0'+n.slice(3); else if(n.startsWith('0033')) n='0'+n.slice(4); return /^0\d{9}$/.test(n)?n:''; };
+// Étapes possibles, et pourquoi une étape ne peut pas partir
+function cloSteps(d){
+  const o=d.offers||[], g=o.some(x=>x.id==='gmb'), L=[], A=d.access||{}, mi=cloDocMiss(d);
+  let w=''; if(d.contract!=='signe'&&!cloDocOk(d)) w=mi.length?'il manque : '+mi.join(', '):(cloCfg.api?(d.doc?'le dossier a changé : recrée le contrat':'prêt à créer, juste en dessous'):'GoHighLevel à brancher');
+  L.push({k:'c',l:'Contrat à signer',w,ok:d.contract==='signe'});
+  L.push({k:'m',l:'Mandat de prélèvement',w:CLO_LIENS.mandat?'':'lien GoCardless à brancher',ok:d.sepa==='valide'});
+  if(g) L.push({k:'g',l:'Accès à la fiche Google',w:'',ok:A.gmb==='ok'});
+  return L;
+}
+function cloLink(d,ks){
+  const e=v=>encodeURIComponent(String(v||'').trim().slice(0,60).replace(/_/g,' ')).replace(/%20/g,'_').replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29'), p=(d.contact||'').trim().split(/\s+/)[0], t=cloTel((cloCfg.tels||{})[d.owner]);
+  return 'k='+ks+'&o='+(d.offers||[]).filter(o=>/^[a-z]+$/.test(o.id)).map(o=>o.id+'.'+o.price).join('-')+(d.duration>0?'&d='+d.duration:'')+(d.start?'&s='+d.start.slice(2).replace(/-/g,''):'')+'&e='+e(d.company)+(p&&!/^(m|mr|mme|mlle)\.?$/i.test(p)?'&p='+e(p):'')+(cloDocOk(d)?'&c='+d.doc.ref:'')+'&n='+e(cloWho(d.owner))+(t?'&t='+t:'');
+}
+function cloKs(id){ return [...document.querySelectorAll('#cloSend input:checked')].map(x=>x.value).join(''); }
+// Tant que GoHighLevel et GoCardless ne sont pas branchés, aucun lien ne peut partir au client
+const cloPret=()=>!!(CLO_LIENS.mandat&&cloCfg.api);
+function cloSendBox(d){
+  if(d.lost||d.activeAt) return ''; const S=cloSteps(d), m=cloMissing(d), id=d.id;
+  if(S.every(s=>s.ok)) return ''; cloCheck();
+  if(!cloPret()) return `<div class="clo-send" id="cloSend"><div class="clo-h">🚀 Envoyer au client</div><div class="clo-s" style="margin-bottom:8px">Bientôt : le lien à copier s’ouvrira quand GoHighLevel et GoCardless seront branchés. En attendant, envoie le contrat et le mandat comme d’habitude et note l’avancement dans le dossier.</div><button class="ux-btn" onclick="cloPhoneOpen('${id}')">📱 Voir ce que verra le client</button></div>`;
+  return `<div class="clo-send" id="cloSend"><div class="clo-h">🚀 Envoyer au client</div>
+  ${m.length?`<div class="clo-s">Avant d’envoyer, il manque : ${cloE(m.join(', '))}. <button class="ux-btn" onclick="cloEdit('${id}')">Compléter</button></div>`:`
+  ${S.map(s=>`<label class="clo-check" ${s.w?'style="opacity:.75;cursor:default"':''}><input type="checkbox" value="${s.k}" ${s.w?'disabled':(s.ok?'':'checked')}><span>${s.l}${s.ok?' <span class="clo-st g">déjà fait</span>':''}${s.w?`<br><span class="clo-s">${cloE(s.w)}</span>`:''}</span></label>`).join('')}
+  ${d.contract!=='signe'&&cloCfg.api&&!cloDocOk(d)&&!cloDocMiss(d).length?`<button class="ux-btn ux-main clo-make" ${cloMaking?'disabled':''} onclick="cloMake('${id}')">${cloMaking===id?'Création du contrat…':(d.doc?'📝 Recréer le contrat':'📝 Créer le contrat')}</button><div class="clo-s" style="margin:4px 0 8px">Rempli tout seul avec ce dossier. Le client le reçoit aussi par mail.</div>`:''}${cloDocMiss(d).length&&d.contract!=='signe'?`<div style="margin:4px 0 8px"><button class="ux-btn" onclick="cloEdit('${id}')">Compléter le dossier</button></div>`:''}
+  ${cloAsk===id?`<div class="clo-warn" style="margin:6px 0">Lien copié. Colle-le au client. C’est envoyé ? <div class="clo-acts" style="margin:8px 0 0"><button class="ux-btn ux-main" onclick="cloSent('${id}',true)">Oui, envoyé</button><button class="ux-btn" onclick="cloSent('${id}',false)">Non</button></div></div>`:d.contract!=='signe'&&cloCfg.api&&!cloDocOk(d)&&!cloDocMiss(d).length?`<div class="clo-acts" style="margin-bottom:0"><button class="ux-btn" onclick="cloPhoneOpen('${id}')">📱 Voir ce que voit le client</button></div>`:`<div class="clo-acts" style="margin-bottom:0"><button class="ux-btn ux-main clo-copy" onclick="cloSend('${id}')">🔗 Copier le lien</button><button class="ux-btn" onclick="cloPhoneOpen('${id}')">📱 Voir ce que voit le client</button></div>`}`}</div>`;
+}
+let cloAskKs='';
+function cloSend(id){
+  const d=cloGet(id), ks=cloKs(); if(!cloCan(d)||!cloPret()) return; if(!ks){ toast('Coche au moins une étape à envoyer'); return; }
+  cloAskKs=ks; cloClip(CLO_URL+'#'+cloLink(d,ks),'Lien copié ✓'); cloAsk=id; cloDrawDeal();
+}
+function cloSent(id,yes){
+  cloAsk=null; const d=cloGet(id); if(!yes||!cloCan(d)){ cloDrawDeal(); return; }
+  const now=new Date().toISOString(), p={}, n=[]; if(cloAskKs.includes('c')){ n.push('contrat'); if(d.contract!=='signe'){ p.contract='envoye'; p.sentAt=d.contract==='envoye'&&d.sentAt?d.sentAt:now; } } if(cloAskKs.includes('m')){ n.push('mandat'); if(d.sepa!=='valide') p.sepa='demande'; } if(cloAskKs.includes('g')){ n.push('accès Google'); if((d.access||{}).gmb!=='ok') p.access={...(d.access||{}),gmb:'demande'}; }
+  cloCommit(id,p,cloH('🚀 Lien envoyé : '+n.join(', '),p.contract?'envoi':'lien')); toast('Envoi noté ✓');
+}
+// Aperçu : la vraie page du client, dans un téléphone
+function cloPhoneOpen(id){
+  const d=cloGet(id); if(!cloCan(d)) return; const ks=cloSteps(d).map(s=>s.k).join('');
+  document.getElementById('cloPhone').innerHTML=`<div class="clo-top"><div><h2>Ce que voit le client</h2><div class="clo-s">Aperçu : rien n’est envoyé. Fais défiler et touche les boutons.</div></div><button class="clo-x" aria-label="Fermer" onclick="closeModal('cloPhoneOverlay')">✕</button></div><iframe class="clo-ph" title="Aperçu de la page client" sandbox="allow-scripts"></iframe>`;
+  document.querySelector('#cloPhone iframe').srcdoc=CLO_PAGE.replace('<body>','<body><script>window.__apercu='+JSON.stringify(cloLink(d,ks)).replace(/</g,'\\u003c')+'<\/script>');
+  document.getElementById('cloPhoneOverlay').classList.add('open');
+}
+
+// ── Réglages (direction) ──
+function cloSet(){
+  return `<div class="clo-cols"><div class="clo-box"><div class="clo-h">Prestations et tarifs de référence</div><div class="clo-s" style="margin-bottom:10px">Prix HT par mois. Un changement ne touche pas les dossiers déjà créés.</div>
+  ${(cloCfg.catalog||[]).map(c=>`<div class="clo-set" data-id="${cloE(c.id)}"><input class="clo-in clo-nm" aria-label="Nom" value="${cloE(c.name)}"><input class="clo-in clo-pr" type="number" min="0" aria-label="Prix" value="${c.price}"><input class="clo-in clo-acc" aria-label="Accès à récupérer" placeholder="Accès à récupérer" value="${cloE(c.acc)}"><label class="clo-check" style="padding:0;align-items:center"><input type="checkbox" class="clo-on" ${c.on!==false?'checked':''}>Proposée</label><textarea class="clo-in clo-dc" rows="2" aria-label="Contenu écrit dans le contrat" placeholder="Contenu écrit dans le contrat">${cloE(c.desc||'')}</textarea></div>`).join('')}
+  <button class="ux-btn" onclick="cloSetRead();cloCfg.catalog.push({id:uxId('p'),name:'Nouvelle prestation',price:0,acc:'',map:'Autre',on:true,desc:''});renderClosing()">＋ Ajouter une prestation</button></div>
+  <div class="clo-box"><div class="clo-h">Règles commerciales</div>
+  <div class="fg"><label for="cloMax">Remise maximum sans ton accord (%)</label><input id="cloMax" class="clo-in" type="number" min="0" max="100" value="${+cloCfg.maxRemise||0}"></div>
+  <div class="fg"><label for="cloCm">Commission par contrat signé</label><select id="cloCm"><option value="pct" ${cloCfg.comMode!=='fixe'?'selected':''}>% du premier mois HT</option><option value="fixe" ${cloCfg.comMode==='fixe'?'selected':''}>Montant fixe en €</option></select></div>
+  <div class="fg"><label for="cloCv">Valeur (vide = barème à définir)</label><input id="cloCv" class="clo-in" type="number" min="0" value="${cloCfg.comVal==null?'':cloCfg.comVal}"></div>
+  ${commerceMembers().map(m=>`<div class="fg"><label for="cloT_${cloE(m.id)}">Téléphone de ${cloE(memberFirstName(m.id))} montré au client</label><input id="cloT_${cloE(m.id)}" data-t="${cloE(m.id)}" class="clo-in clo-tl" type="tel" placeholder="06 … (vide = numéro Influmedia)" value="${cloE((cloCfg.tels||{})[m.id])}"></div>`).join('')}
+  <div class="fg"><label for="cloApi">Adresse du service des contrats</label><input id="cloApi" class="clo-in" type="url" placeholder="https://… (vide = pas encore branché)" value="${cloE(cloCfg.api)}"></div>
+  <button class="btn-save" style="min-height:44px" onclick="cloSetSave()">Enregistrer les réglages</button></div></div>`;
+}
+function cloSetRead(){
+  const c=cloCopy(cloCfg); document.querySelectorAll('#cloBody .clo-set').forEach(r=>{ const x=c.catalog.find(k=>k.id===r.dataset.id); if(x) Object.assign(x,{name:r.querySelector('.clo-nm').value.trim()||x.name,price:Math.max(0,+r.querySelector('.clo-pr').value||0),acc:r.querySelector('.clo-acc').value.trim(),on:r.querySelector('.clo-on').checked,desc:r.querySelector('.clo-dc').value.trim()}); });
+  const v=document.getElementById('cloCv').value; c.maxRemise=Math.min(100,Math.max(0,+document.getElementById('cloMax').value||0)); c.comMode=document.getElementById('cloCm').value; { const a=document.getElementById('cloApi').value.trim(); c.api=/^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(a)?a:''; if(a&&!c.api) toast('Adresse du service refusée : elle doit finir par workers.dev'); } c.comVal=v===''?null:Math.max(0,+v||0); c.tels={}; document.querySelectorAll('#cloBody .clo-tl').forEach(x=>{ const t=cloTel(x.value); if(t) c.tels[x.dataset.t]=t; }); cloCfg=c;
+}
+function cloSetSave(){ if(!isAdmin()) return; cloSetRead(); Storage.set(CLO_CFG,cloCfg); if(document.activeElement) document.activeElement.blur(); renderClosing(); toast('Réglages enregistrés ✓'); }
+
+// ── Branchements : menu, droits, synchro ──
+(function(){
+  [CLO_KEY,CLO_CFG].forEach(k=>{ if(SYNC_KEYS.indexOf(k)===-1) SYNC_KEYS.push(k); });
+  NAV_PAGES.closing={icon:'🤝',label:'Closing commercial'};
+  ADMIN_TABS.push('closing'); COMMERCE_TABS.push('closing');
+  const com=NAV_MENU.find(g=>g.id==='commerce'); if(com) com.entries.splice(1,0,{id:'closing',label:'Closing commercial',icon:'🤝',pages:['closing']});
+  try{ M_GROUPS.find(g=>g.k==='commerce').pages.push('closing'); M_SHORT.closing='Closing'; }catch(e){}
+  const _show=showTab; showTab=function(n,b){ _show(n,b); if(activeTabName()==='closing') renderClosing(); };
+  const _ext=applyExternalUpdate;
+  applyExternalUpdate=function(key){
+    if(key!==CLO_KEY&&key!==CLO_CFG) return _ext(key);
+    // Un compte équipe n'a pas ces dossiers : on ne les garde pas dans son navigateur
+    if(!hasCommerce()){ try{ localStorage.removeItem(key); }catch(e){} cloDeals=[]; return; }
+    let v; try{ v=JSON.parse(localStorage.getItem(key)); }catch(e){ return; }
+    if(v==null) return;
+    if(key===CLO_KEY) cloReceive(v); else { cloCfg=v; cloRefresh(); }
+  };
+  try{ if(document.getElementById('sidebarNav').children.length) buildSidebar(); }catch(e){}
+})();
+</script>
 </body>
 </html>
