@@ -2466,6 +2466,112 @@ select.lead-inline-st option{color:#0F172A;background:#fff;text-transform:none;f
   [data-theme="day"] .m-note-card{background:#fff}
   [data-theme="day"] body.m-desk .main,[data-theme="day"].m-desk .main{background:#F8FAFC}
 }
+
+/* ── NOTES CLIENTS v2 (30/12/2026) : trois colonnes façon Notes d'Apple ── */
+#tab-cnotes{--cn-bg:var(--dark2);--cn-ink:#F4F2ED;--cn-ink2:rgba(244,242,237,.8);--cn-mut:#9DB9C2;--cn-line:rgba(255,255,255,.08);--cn-sel:rgba(26,143,163,.24);--cn-field:rgba(255,255,255,.06);--cn-acc:#5CC3D4}
+#cnMob{--cn-bg:#11252A;--cn-ink:#F4F2ED;--cn-ink2:rgba(244,242,237,.8);--cn-mut:#9DB9C2;--cn-line:rgba(255,255,255,.08);--cn-sel:rgba(26,143,163,.24);--cn-field:rgba(255,255,255,.06);--cn-acc:#5CC3D4}
+[data-theme="day"] #tab-cnotes,[data-theme="day"] #cnMob{--cn-bg:#fff;--cn-ink:#0D1F24;--cn-ink2:#33474C;--cn-mut:#586C71;--cn-line:rgba(13,31,36,.09);--cn-sel:#E3EFF0;--cn-field:#F4F3EF;--cn-acc:#116776}
+.cn3{display:grid;grid-template-columns:236px 300px minmax(0,1fr);height:calc(100vh - 178px);min-height:480px;background:var(--cn-bg);border:1px solid var(--cn-line);border-radius:22px;overflow:hidden;color:var(--cn-ink)}
+[data-theme="day"] .cn3{box-shadow:0 1px 2px rgba(13,31,36,.04),0 12px 32px -14px rgba(13,31,36,.16)}
+.cn3>*{min-width:0;min-height:0}
+.cn-side,.cn-mid{display:flex;flex-direction:column;border-right:1px solid var(--cn-line)}
+.cn-scroll{overflow-y:auto;flex:1;min-height:0;padding:6px 10px 14px}
+.cn-field{display:flex;align-items:center;gap:8px;background:var(--cn-field)!important;border-radius:12px;margin:12px 12px 6px;padding:0 12px}
+.cn-field svg{flex:none;opacity:.6}
+.cn-field input,html[data-skin="studio"][data-theme] .cn-field input{flex:1;min-width:0;background:transparent!important;border:none!important;box-shadow:none!important;color:var(--cn-ink)!important;font:500 13.5px/1.2 inherit;font-family:inherit;padding:10px 0!important;outline:none;border-radius:0!important}
+.cn-field:focus-within{box-shadow:0 0 0 2px var(--cn-acc)}
+.cn-field input::placeholder{color:var(--cn-mut);opacity:1}
+.cn-nav{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;color:var(--cn-ink2);font:500 13.5px/1.2 inherit;font-family:inherit;text-align:left;padding:8px 10px;min-height:36px;border-radius:10px;cursor:pointer}
+.cn-nav:hover{background:var(--cn-field)}
+.cn-nav.on{background:var(--cn-sel);color:var(--cn-ink);font-weight:700}
+.cn-nav .n{margin-left:auto;font-size:12px;color:var(--cn-mut);font-variant-numeric:tabular-nums;font-weight:600}
+.cn-nav .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-nav svg{flex:none;color:var(--cn-acc)}
+.cn-nav .pt{width:9px;height:9px;border-radius:50%;flex:none;margin:0 4px}
+.cn-nav.zero:not(.on){color:var(--cn-mut)}
+.cn-nav:focus-visible,.cn-item:focus-visible,.cn-ib:focus-visible,.cn-menu button:focus-visible{outline:2px solid var(--cn-acc);outline-offset:-2px}
+.cn-h{font-size:11.5px;font-weight:700;color:var(--cn-mut);padding:14px 10px 6px;letter-spacing:.01em}
+.cn-midh{padding:14px 18px 8px;font-size:17px;font-weight:800;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-item{display:block;width:100%;text-align:left;border:none;background:none;color:inherit;font-family:inherit;padding:11px 12px;border-radius:12px;cursor:pointer;position:relative}
+.cn-item+.cn-item::before{content:'';position:absolute;left:12px;right:12px;top:0;border-top:1px solid var(--cn-line)}
+.cn-item:hover{background:var(--cn-field)}
+.cn-item.on{background:var(--cn-sel)}
+.cn-item.on::before,.cn-item.on+.cn-item::before{opacity:0}
+.cn-item .t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.3}
+.cn-item .t span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-item .p{font-size:12.5px;color:var(--cn-ink2);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-item .k{font-size:12px;font-weight:600;color:var(--cn-acc);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-item .m{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--cn-mut);margin-top:5px;overflow:hidden;white-space:nowrap}
+.cn-item .m svg{flex:none}.cn-item .m .g{overflow:hidden;text-overflow:ellipsis}
+.cn-item .m .pr{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.cn-item.done .t span:last-child{text-decoration:line-through;opacity:.65}
+.cn-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#E8B91C}
+.cn-dot.pink{background:#FF7F92}.cn-dot.blue{background:#5BAFDB}.cn-dot.green{background:#5CBF7E}.cn-dot.orange{background:#F79A3E}.cn-dot.purple{background:#A98BD6}.cn-dot.grey{background:#94A3A8}
+.cn-void{text-align:center;color:var(--cn-mut);font-size:13.5px;line-height:1.5;padding:44px 22px}
+.cn-void b{display:block;color:var(--cn-ink);font-size:15px;margin-bottom:4px}
+.cn-pane{display:flex;flex-direction:column;position:relative}
+#cnEd{display:flex;flex-direction:column;flex:1;min-height:0;color:var(--cn-ink);position:relative}
+#cnEd[hidden]{display:none}
+.cn-top{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--cn-line)}
+.cn-avs{display:flex;flex:none}
+.cn-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;overflow:hidden;box-shadow:0 0 0 2px var(--cn-bg)}
+.cn-av+.cn-av{margin-left:-4px}.cn-av img{width:100%;height:100%;object-fit:cover}
+.cn-who{min-width:0;flex:1;font-size:12.5px;line-height:1.35;color:var(--cn-ink2)}
+.cn-who div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-who .c{color:var(--cn-mut);font-size:11.5px}
+.cn-stat{font-size:11.5px;color:var(--cn-mut);white-space:nowrap;flex:none}
+.cn-stat.ko{color:#FF8B8B;font-weight:700}[data-theme="day"] .cn-stat.ko{color:#C23434}
+.cn-ib{border:none;background:var(--cn-field);color:var(--cn-ink);min-width:36px;height:36px;padding:0 10px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:600 12.5px/1 inherit;font-family:inherit;flex:none}
+.cn-ib:hover{background:var(--cn-sel)}
+.cn-tools{display:flex;align-items:center;gap:8px;padding:10px 18px 0}
+.cn-share{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--cn-acc);background:var(--cn-sel);height:32px;padding:0 11px;border-radius:99px;white-space:nowrap}
+.cn-tools select,html[data-skin="studio"][data-theme] .cn-tools select{background:var(--cn-field)!important;color:var(--cn-ink)!important;border:none!important;height:32px;border-radius:99px!important;padding:0 12px!important;font:600 12.5px/1 inherit;font-family:inherit;max-width:230px;cursor:pointer;width:auto;box-shadow:none}
+.cn-tools .cn-ib{height:32px;min-width:34px;border-radius:99px}
+.cn-tools .sp{flex:1}.cn-tools select{min-width:0;flex:0 1 auto}
+.cn-doc{flex:1;min-height:0;overflow-y:auto;padding:14px 26px 60px;cursor:text}
+#cnTitle,html[data-skin="studio"][data-theme] #cnTitle{display:block;width:100%;background:transparent!important;border:none!important;box-shadow:none!important;outline:none;color:var(--cn-ink)!important;font-family:inherit;font-size:25px!important;font-weight:800!important;letter-spacing:-.02em;line-height:1.2;padding:4px 0 8px!important;border-radius:0!important}
+#cnTitle::placeholder{color:var(--cn-mut);opacity:.75}
+#cnText{outline:none;font-size:15.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-height:180px;-webkit-user-select:text;user-select:text;caret-color:var(--st-coral,#FF5F5F)}
+#cnText .ln{min-height:1.6em;position:relative}
+#cnText.vide .ln:first-child::after{content:'Écris ici. Tout le monde la voit, tout s\'enregistre seul.';color:var(--cn-mut);position:absolute;left:0;top:0;pointer-events:none}
+#cnText .ln.chk{padding-left:32px;margin:3px 0}
+#cnText .ln.chk::before{content:'';position:absolute;left:0;top:.12em;width:21px;height:21px;border-radius:50%;border:2px solid var(--cn-mut);cursor:pointer;box-sizing:border-box}
+#cnText .ln.chk.on::before{background:#1A8A9E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.4 3.4L15 7'/%3E%3C/svg%3E") center/17px no-repeat;border-color:#1A8A9E}
+#cnText .ln.chk.on{color:var(--cn-mut);text-decoration:line-through}
+#cnText a{color:var(--cn-acc);text-decoration:underline;cursor:pointer;font-weight:600}
+.cn-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.cn-tags:empty{display:none}
+.cn-tags span{font-size:11.5px;font-weight:700;color:var(--cn-ink2);background:var(--cn-field);padding:4px 10px;border-radius:99px}
+.cn-menu{position:absolute;right:16px;top:56px;z-index:30;width:250px;background:var(--cn-bg);border:1px solid var(--cn-line);border-radius:16px;padding:6px;box-shadow:0 24px 50px -18px rgba(0,0,0,.5);transform-origin:top right;animation:cnpop .16s cubic-bezier(.2,.9,.3,1)}
+.cn-menu[hidden]{display:none}
+@keyframes cnpop{from{opacity:0;transform:scale(.96)}}
+.cn-menu button{display:flex;align-items:center;width:100%;min-height:40px;border:none;background:none;color:var(--cn-ink);font:600 13.5px/1.2 inherit;font-family:inherit;text-align:left;padding:8px 12px;border-radius:10px;cursor:pointer}
+.cn-menu button:hover{background:var(--cn-field)}.cn-menu .del{color:#FF8B8B}[data-theme="day"] .cn-menu .del{color:#C23434}
+.cn-menu .cols{display:flex;gap:2px;padding:4px 8px 6px}.cn-menu .cols button{width:32px;min-height:32px;height:32px;padding:0;justify-content:center}
+.cn-menu .cols .cn-dot{width:18px;height:18px}.cn-menu .cols .on .cn-dot{box-shadow:0 0 0 2px var(--cn-bg),0 0 0 4px var(--cn-acc)}
+.cn-menu input,html[data-skin="studio"][data-theme] .cn-menu input{width:calc(100% - 16px);margin:4px 8px 8px;background:var(--cn-field)!important;border:none!important;border-radius:10px!important;color:var(--cn-ink)!important;padding:10px 12px!important;font:500 13px/1.2 inherit;font-family:inherit;outline:none}
+.cn-trashbar{display:flex;align-items:center;gap:10px;margin:12px 18px 0;padding:10px 14px;border-radius:12px;background:var(--cn-field);font-size:13px;color:var(--cn-ink2)}
+.cn-trashbar[hidden]{display:none}.cn-trashbar span{flex:1}
+#cnBack{display:none}
+@media(max-width:1240px) and (min-width:761px){.cn-lg{display:none}.cn3{grid-template-columns:186px 236px minmax(0,1fr)}.cn-stat{display:none}.cn-stat.ko{display:block}.cn-doc{padding:14px 20px 60px}}
+@media(max-width:980px) and (min-width:761px){.cn3{grid-template-columns:0 220px minmax(0,1fr)}.cn-side{display:none}.cn3{grid-template-columns:220px minmax(0,1fr)}}
+/* Téléphone : la note s'ouvre en plein écran */
+#cnMob{display:none;padding:0!important;background:var(--cn-bg)!important;align-items:stretch!important;justify-content:stretch!important;backdrop-filter:none!important}
+#cnMob.open{display:flex;flex-direction:column}
+@media(max-width:760px){
+  #cnMob .cn-lg{display:none}
+  #cnMob .cn-top{padding:calc(8px + env(safe-area-inset-top)) 12px 8px;gap:8px}
+  #cnMob #cnBack{display:inline-flex}
+  #cnMob .cn-ib{min-width:44px;height:44px}#cnMob .cn-avs{display:none}
+  #cnMob .cn-tools{padding:10px 14px 0}#cnMob .cn-tools select{height:44px;max-width:150px;font-size:16px}#cnMob .cn-tools .cn-ib{min-width:44px;height:44px}#cnMob .cn-share{height:44px}
+  #cnMob .cn-doc{padding:12px 18px calc(80px + env(safe-area-inset-bottom))}
+  #cnMob #cnText{font-size:17px}#cnMob .cn-stat:not(.ko){display:none}
+  #cnMob .cn-menu{top:calc(60px + env(safe-area-inset-top));right:10px}#cnMob .cn-menu button{min-height:44px}#cnMob .cn-menu .cols button{min-height:36px}#cnMob .cn-menu input{font-size:16px}
+  .m-note-card{width:100%;text-align:left;font-family:inherit;color:inherit;display:block}
+  .m-note-card .cm{font-size:12px;color:var(--muted);margin-top:7px}
+  .m-cnsel{width:100%;height:46px;border-radius:14px;padding:0 14px;font-size:16px;font-family:inherit;margin:0 0 12px;background:var(--dark2);color:var(--cream);border:1px solid var(--border)}
+  [data-theme="day"] .m-cnsel{background:#fff;color:#0D1F24}
+}
+@media(prefers-reduced-motion:reduce){.cn-menu{animation:none}}
 </style>
 </head>
 <body>
@@ -2797,7 +2903,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     MES BOTS — Influ One & Milo, fiches Google (admin, 22/12/2026)
+     MES BOTS — Influ One & Groot, fiches Google (admin, 22/12/2026)
      ═══════════════════════════════════════════════════════════════ -->
 <div id="tab-gbots" class="tab-content">
 <style>
@@ -3120,18 +3226,48 @@ document.addEventListener('DOMContentLoaded',function(){
   <div id="contactsBody"></div>
 </div>
 
-<!-- NOTES IDÉES CLIENTS -->
+<!-- NOTES CLIENTS -->
 <div id="tab-cnotes" class="tab-content">
   <div class="page-header">
-    <div class="page-title">📝 <span>Notes idées clients</span></div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <input type="text" id="cnSearchAll" placeholder="🔍 Rechercher dans toutes les notes..." oninput="renderClientNotes()" style="background:var(--dark2);border:1px solid var(--border);border-radius:8px;color:var(--cream);padding:8px 14px;font-size:13px;outline:none;font-family:'Barlow',sans-serif;width:280px">
-      <button class="btn-primary" onclick="openClientNoteModal()" id="cnAddBtn">＋ Nouvelle idée</button>
-    </div>
+    <div class="page-title">📝 <span>Notes clients</span></div>
+    <button class="btn-primary" onclick="openClientNoteModal()" id="cnAddBtn">＋ Nouvelle note</button>
   </div>
-  <div class="cnotes-layout">
-    <aside class="cnotes-sidebar" id="cnotesSidebar"></aside>
-    <div class="cnotes-body" id="cnotesBody"></div>
+  <div class="cn3">
+    <aside class="cn-side" aria-label="Clients">
+      <label class="cn-field"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input type="text" id="cnSidebarSearch" placeholder="Rechercher un client" aria-label="Rechercher un client" oninput="cnRenderSide()"></label>
+      <div class="cn-scroll" id="cnotesSidebar"></div>
+    </aside>
+    <section class="cn-mid" aria-label="Liste des notes">
+      <label class="cn-field"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input type="text" id="cnSearchAll" placeholder="Rechercher dans les notes" aria-label="Rechercher dans les notes" oninput="cnRenderList()"></label>
+      <div class="cn-midh" id="cnMidTitle"></div>
+      <div class="cn-scroll" id="cnotesBody"></div>
+    </section>
+    <section class="cn-pane" id="cnPane" aria-label="Note ouverte">
+      <div class="cn-void" id="cnPaneVoid"></div>
+      <div id="cnEd" hidden>
+        <div class="cn-top">
+          <button class="cn-ib" id="cnBack" onclick="cnMobClose()" aria-label="Retour aux notes"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4L6.500 10l6 6"/></svg></button>
+          <div class="cn-avs" id="cnAvs"></div>
+          <div class="cn-who" id="cnWho"></div>
+          <div class="cn-stat" id="cnStat" role="status"></div>
+          <button class="cn-ib" onclick="cnMenu()" id="cnMenuBtn" aria-label="Options de la note" aria-haspopup="true">•••</button>
+        </div>
+        <div class="cn-menu" id="cnMenuBox" hidden></div>
+        <div class="cn-trashbar" id="cnTrashBar" hidden><span>Cette note est dans « Supprimées ».</span><button class="cn-ib" onclick="cnRestore()">Remettre</button></div>
+        <div class="cn-tools">
+          <span class="cn-share"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3.6"/><path d="M1.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="9" r="2.9"/><path d="M15.4 13.2c3.9-.8 7.1 1.4 7.1 5.1h-6c0-2-.4-3.700-1.100-5.100z"/></svg><span>Partagée<span class="cn-lg"> avec l'équipe</span></span></span>
+          <select id="cnClient" aria-label="Client de la note" onchange="cnChangeClient(this.value)"></select>
+          <span class="sp"></span>
+          <button class="cn-ib" onmousedown="event.preventDefault()" onclick="cnToggleCheck()" title="Case à cocher" aria-label="Case à cocher"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M6.800 10.300l2.200 2.200 4.200-4.600"/></svg></button>
+          <button class="cn-ib" onmousedown="event.preventDefault()" onclick="cnBold()" title="Gras" aria-label="Gras"><b>B</b></button>
+        </div>
+        <div class="cn-doc" id="cnDoc">
+          <input id="cnTitle" placeholder="Titre" aria-label="Titre de la note" autocomplete="off" maxlength="160">
+          <div class="cn-tags" id="cnTags"></div>
+          <div id="cnText" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte de la note" spellcheck="true"></div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -3609,47 +3745,6 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 <!-- CLIENT NOTE MODAL -->
-<div class="overlay" id="cnoteOverlay" onclick="closeBg(event,'cnoteOverlay')">
-  <div class="modal" style="max-width:560px">
-    <h2 id="cnoteModalTitle">📝 Nouvelle idée</h2>
-    <div class="fg"><label>Rattacher à</label><select id="cn_client" style="width:100%" onchange="onCnClientChange()"></select></div>
-    <div class="fg" id="cn_titleRow" style="display:none"><label>Titre de la note libre *</label><input id="cn_title" placeholder="Ex: Idées process interne, Veille concurrence, Recrutement..."></div>
-    <div class="fg">
-      <label style="display:flex;justify-content:space-between;align-items:center">
-        <span>Idée / Note *</span>
-        <button type="button" class="btn-mini" onclick="insertCnoteCheckline()">☑️ Ajouter une ligne à cocher</button>
-      </label>
-      <textarea id="cn_content" placeholder="Ex: Refonte de la com Ouiglass&#10;&#10;[ ] Faire le moodboard&#10;[ ] Valider avec le client&#10;[x] Brief rédigé&#10;&#10;Colle un lien : https://exemple.com (devient cliquable)" style="width:100%;background:var(--dark);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--cream);padding:12px 14px;font-size:14px;font-family:'Barlow',sans-serif;line-height:1.5;min-height:160px;outline:none;resize:vertical"></textarea>
-      <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6">
-        ☑️ Une ligne qui commence par <code style="background:var(--dark);padding:1px 4px;border-radius:3px">[ ]</code> devient un rond à cocher (façon Notes Apple).<br>
-        🔗 Les liens <code style="background:var(--dark);padding:1px 4px;border-radius:3px">https://…</code> deviennent cliquables · lien nommé : <code style="background:var(--dark);padding:1px 4px;border-radius:3px">[texte](url)</code>
-      </div>
-    </div>
-    <div class="fg-row">
-      <div class="fg"><label>Couleur</label>
-        <div class="cn-color-picker" id="cn_colorPicker">
-          <div class="cn-color-swatch cn-sw-yellow" data-color="yellow" onclick="setCnoteColor('yellow')"></div>
-          <div class="cn-color-swatch cn-sw-pink" data-color="pink" onclick="setCnoteColor('pink')"></div>
-          <div class="cn-color-swatch cn-sw-blue" data-color="blue" onclick="setCnoteColor('blue')"></div>
-          <div class="cn-color-swatch cn-sw-green" data-color="green" onclick="setCnoteColor('green')"></div>
-          <div class="cn-color-swatch cn-sw-orange" data-color="orange" onclick="setCnoteColor('orange')"></div>
-          <div class="cn-color-swatch cn-sw-purple" data-color="purple" onclick="setCnoteColor('purple')"></div>
-          <div class="cn-color-swatch cn-sw-grey" data-color="grey" onclick="setCnoteColor('grey')"></div>
-        </div>
-      </div>
-      <div class="fg"><label>Tags (séparés par virgule)</label><input id="cn_tags" placeholder="Ex: idée, campagne, urgent"></div>
-    </div>
-    <div class="fg" style="display:flex;align-items:center;gap:10px">
-      <input type="checkbox" id="cn_pinned" style="width:auto;margin:0">
-      <label for="cn_pinned" style="margin:0;cursor:pointer">📌 Épingler en haut du tableau</label>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal('cnoteOverlay')">Annuler</button>
-      <button class="btn-save" onclick="saveClientNote()"><span id="cnoteSaveLabel">Enregistrer</span></button>
-    </div>
-  </div>
-</div>
-
 <!-- WIDGET PICKER MODAL -->
 <div class="overlay" id="widgetPickerOverlay" onclick="closeBg(event,'widgetPickerOverlay')">
   <div class="modal" style="max-width:480px">
@@ -4525,7 +4620,7 @@ const NAV_PAGES={
   todo:{icon:'✅',label:'To-Do'},
   agenda:{icon:'📆',label:'Agenda équipe'},
   trips:{icon:'🚗',label:'Déplacements',badge:'navTripBadge'},
-  cnotes:{icon:'📝',label:'Notes idées clients'},
+  cnotes:{icon:'📝',label:'Notes clients'},
   prospection:{icon:'🎯',label:'Prospection'},
   pipeline:{icon:'📊',label:'Pipeline Cial'},
   leads:{icon:'🚀',label:'Leads prospects'},
@@ -8717,8 +8812,7 @@ function applyExternalUpdate(key){
       if(inDash) renderDashboard();
       break;
     case 'influ_client_notes':
-      clientNotes = parsed;
-      if(tab==='cnotes') renderClientNotes();
+      cnReceive(parsed);
       break;
     case 'influ_home_widgets':
       homeWidgets = parsed;
@@ -8859,32 +8953,6 @@ function checklistProgress(content){
   return {faites:faites,total:total};
 }
 
-function toggleNoteChecklistItem(noteId,lineIdx){
-  const n=clientNotes.find(x=>String(x.id)===String(noteId));if(!n) return;
-  const lines=(n.content||'').split('\n');
-  if(lineIdx<0||lineIdx>=lines.length) return;
-  const m=lines[lineIdx].match(/^(\s*)((?:[-*]\s*)?)\[([ xX])\](\s?.*)$/);
-  if(!m) return;
-  const checked=m[3].toLowerCase()==='x';
-  lines[lineIdx]=m[1]+m[2]+'['+(checked?' ':'x')+']'+m[4];
-  n.content=lines.join('\n');
-  n.updatedAt=new Date().toISOString();
-  Storage.set('influ_client_notes',clientNotes);
-  renderClientNotes();
-}
-
-function insertCnoteCheckline(){
-  const ta=document.getElementById('cn_content');
-  const start=ta.selectionStart;
-  const before=ta.value.slice(0,start);
-  const after=ta.value.slice(start);
-  const prefix=(before&&!before.endsWith('\n'))?'\n':'';
-  const insert=prefix+'[ ] ';
-  ta.value=before+insert+after;
-  ta.focus();
-  ta.selectionStart=ta.selectionEnd=start+insert.length;
-}
-
 // Transforme URLs et [texte](url) en liens cliquables (après échappement HTML)
 // Échappement HTML — utilitaire général (vivait auparavant dans le module
 // Articles de blog, retiré ; déplacé ici pour être au bon endroit).
@@ -8909,274 +8977,460 @@ function clientColorFor(clientId){
   return palette[(clientId||0)%palette.length];
 }
 
-function renderClientNotes(){
-  const searchAll=(document.getElementById('cnSearchAll')?.value||'').toLowerCase();
+// ╔══════════════════════════════════════════════════════════════
+// ║ NOTES CLIENTS v2 (30/12/2026) — espace partagé façon Notes d'Apple
+// ║ Écriture directe, sauvegarde automatique, auteur et dernière modif.
+// ║ Synchro NOTE PAR NOTE (transaction Firestore) : deux personnes peuvent
+// ║ écrire en même temps sans s'effacer. Le format des données ne change pas
+// ║ (texte simple, « [ ] » pour les cases) ; champs ajoutés : updatedBy,
+// ║ editors[], trashedAt.
+// ╚══════════════════════════════════════════════════════════════
+const CN_KEY='influ_client_notes', CN_WAIT_KEY='influ_cnotes_attente';
+let cnOpenId=null, cnDraft=null, cnShown={title:'',content:''}, cnDirty=false, cnTimer=null, cnSince=0;
+let cnWait=Storage.get(CN_WAIT_KEY,{})||{}, cnBusy=false, cnRetry=null, cnState='ok';
+const cnCopy=o=>JSON.parse(JSON.stringify(o));
+const cnSame=(a,b)=>JSON.stringify(a===undefined?null:a)===JSON.stringify(b===undefined?null:b);
 
-  // Clients qui ont des notes + tous les clients actifs (pour pouvoir en créer)
-  const activeClients=clients.filter(c=>c.status!=='Fin de contrat').sort((a,b)=>a.name.localeCompare(b.name,'fr'));
-
-  // Sidebar
-  const sb=document.getElementById('cnotesSidebar');
-  const noteCount=cid=>clientNotes.filter(n=>n.clientId===cid).length;
-  const totalNotes=clientNotes.length;
-  const freeCount=clientNotes.filter(n=>!n.clientId).length;
-  let sbHtml=`<div class="cnotes-sidebar-search"><input type="text" id="cnSidebarSearch" placeholder="Filtrer les clients..." oninput="renderClientNotes()" value="${(document.getElementById('cnSidebarSearch')?.value||'').replace(/"/g,'&quot;')}"></div>`;
-  sbHtml+=`<div class="cnotes-client ${cnSelectedClient===null?'active':''}" onclick="selectCnoteClient(null)">
-    <div class="cnotes-client-av" style="background:var(--teal)">★</div>
-    <div class="cnotes-cname">Toutes les notes</div>
-    <div class="cnotes-ccount">${totalNotes}</div>
-  </div>`;
-  sbHtml+=`<div class="cnotes-client ${cnSelectedClient==='free'?'active':''}" onclick="selectCnoteClient('free')">
-    <div class="cnotes-client-av" style="background:var(--coral)">📌</div>
-    <div class="cnotes-cname">Notes libres</div>
-    <div class="cnotes-ccount">${freeCount}</div>
-  </div>`;
-  const sbSearch=(document.getElementById('cnSidebarSearch')?.value||'').toLowerCase();
-  let sbClients=activeClients;
-  if(sbSearch) sbClients=sbClients.filter(c=>c.name.toLowerCase().includes(sbSearch));
-  sbHtml+=`<div class="cnotes-sidebar-h">Clients (${sbClients.length})</div>`;
-  sbHtml+=sbClients.map(c=>{
-    const n=noteCount(c.id);
-    return `<div class="cnotes-client ${cnSelectedClient===c.id?'active':''}" onclick="selectCnoteClient(${c.id})">
-      <div class="cnotes-client-av" style="background:${clientColorFor(c.id)}">${escapeHtml(makeInitials(c.name))}</div>
-      <div class="cnotes-cname">${escapeHtml(c.name)}</div>
-      <div class="cnotes-ccount">${n}</div>
-    </div>`;
-  }).join('');
-  sb.innerHTML=sbHtml;
-
-  // Body — notes filtrées
-  let list=[...clientNotes];
-  if(cnSelectedClient==='free') list=list.filter(n=>!n.clientId);
-  else if(cnSelectedClient!==null) list=list.filter(n=>n.clientId===cnSelectedClient);
-  if(searchAll) list=list.filter(n=>(n.content||'').toLowerCase().includes(searchAll)||(n.tags||[]).join(' ').toLowerCase().includes(searchAll)||cnoteLabel(n).toLowerCase().includes(searchAll));
-
-  const body=document.getElementById('cnotesBody');
-  if(!list.length){
-    const ctx=cnSelectedClient==='free'?'libre':(cnSelectedClient!==null?`pour <strong style="color:var(--teal-light)">${cnoteClientName(cnSelectedClient)}</strong>`:'');
-    body.innerHTML=`<div class="cnotes-empty-board">
-      <div style="font-size:34px;margin-bottom:8px">💡</div>
-      <div style="font-size:14px;color:var(--cream);font-weight:600">Aucune idée ${ctx} pour l'instant</div>
-      <div style="font-size:12px;margin-top:6px">Clique sur "＋ Nouvelle idée" pour démarrer le brainstorm.</div>
-    </div>`;
-    return;
+// ── Fusion : on ne perd jamais le texte de quelqu'un ──
+function cnLcs(a,b){
+  const n=a.length,m=b.length,t=[];
+  for(let i=0;i<=n;i++) t.push(new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+  const map=new Map(); let i=0,j=0;
+  while(i<n&&j<m){ if(a[i]===b[j]) map.set(i++,j++); else if(t[i+1][j]>=t[i][j+1]) i++; else j++; }
+  return map;
+}
+function cnMerge3(base,mine,theirs){
+  base=base||''; mine=mine||''; theirs=theirs||'';
+  if(mine===theirs||theirs===base) return mine;
+  if(mine===base) return theirs;
+  const B=base.split('\n'),M=mine.split('\n'),T=theirs.split('\n');
+  if(B.length*Math.max(M.length,T.length)>4e6) return theirs+'\n\n'+mine;
+  const mm=cnLcs(B,M),mt=cnLcs(B,T),out=[];
+  let i=0,a=0,b=0;
+  const eq=(x,y)=>x.length===y.length&&x.every((v,k)=>v===y[k]);
+  for(;;){
+    let k=i; while(k<B.length&&!(mm.has(k)&&mt.has(k))) k++;
+    const fin=k>=B.length, cb=B.slice(i,k), cm=M.slice(a,fin?M.length:mm.get(k)), ct=T.slice(b,fin?T.length:mt.get(k));
+    if(eq(cm,cb)) out.push(...ct);
+    else if(eq(ct,cb)||eq(cm,ct)) out.push(...cm);
+    else { out.push(...ct); cm.forEach(l=>{ if(l.trim()&&!cb.includes(l)&&!ct.includes(l)) out.push(l); }); }
+    if(fin) break;
+    out.push(B[k]); i=k+1; a=mm.get(k)+1; b=mt.get(k)+1;
   }
-
-  // Tri : réalisées à part, puis épinglées, puis par date desc
-  const sortFn=(a,b)=>(b.updatedAt||b.createdAt||'').localeCompare(a.updatedAt||a.createdAt||'');
-  const doneNotes=list.filter(n=>n.done).sort(sortFn);
-  const activeNotes=list.filter(n=>!n.done);
-  const pinned=activeNotes.filter(n=>n.pinned).sort(sortFn);
-  const normal=activeNotes.filter(n=>!n.pinned).sort(sortFn);
-
-  let html='';
-  // En vue "toutes", on groupe par client. En vue client/libre, on affiche direct.
-  if(cnSelectedClient===null){
-    if(pinned.length){
-      html+=`<div class="cnotes-section-h pinned">📌 Épinglées (${pinned.length})</div><div class="cnotes-list">${pinned.map(cnoteCardHtml).join('')}</div>`;
-    }
-    // Group normal by client ; les notes libres dans leur propre groupe
-    const byClient={}; const freeNotes=[];
-    normal.forEach(n=>{
-      if(!n.clientId){freeNotes.push(n);return;}
-      if(!byClient[n.clientId])byClient[n.clientId]=[];byClient[n.clientId].push(n);
-    });
-    Object.keys(byClient).sort((a,b)=>cnoteClientName(+a).localeCompare(cnoteClientName(+b),'fr')).forEach(cid=>{
-      html+=`<div class="cnotes-section-h">${cnoteClientName(+cid)} (${byClient[cid].length})</div><div class="cnotes-list">${byClient[cid].map(cnoteCardHtml).join('')}</div>`;
-    });
-    if(freeNotes.length){
-      html+=`<div class="cnotes-section-h" style="color:var(--coral)">📌 Notes libres (${freeNotes.length})</div><div class="cnotes-list">${freeNotes.map(cnoteCardHtml).join('')}</div>`;
-    }
-  } else {
-    if(pinned.length){
-      html+=`<div class="cnotes-section-h pinned">📌 Épinglées</div><div class="cnotes-list">${pinned.map(cnoteCardHtml).join('')}</div>`;
-    }
-    if(normal.length){
-      html+=`<div class="cnotes-section-h">Idées (${normal.length})</div><div class="cnotes-list">${normal.map(cnoteCardHtml).join('')}</div>`;
-    }
-  }
-  // Section Réalisées (commune aux deux vues)
-  if(doneNotes.length){
-    html+=`<div class="cnotes-section-h done">✅ Réalisées (${doneNotes.length})</div><div class="cnotes-list">${doneNotes.map(cnoteCardHtml).join('')}</div>`;
-  }
-  if(!html) html=`<div class="cnotes-empty-board"><div style="font-size:34px;margin-bottom:8px">💡</div><div style="font-size:14px;color:var(--cream);font-weight:600">Aucune idée à afficher</div></div>`;
-  body.innerHTML=html;
+  return out.join('\n');
 }
-
-function toggleCnoteDone(id){
-  const n=clientNotes.find(x=>x.id===id);if(!n) return;
-  n.done=!n.done;
-  n.updatedAt=new Date().toISOString();
-  Storage.set('influ_client_notes',clientNotes);
-  renderClientNotes();
-  toast(n.done?'✅ Idée réalisée — bravo !':'↩️ Idée réactivée');
-}
-
-// État déplié des notes (préservé entre deux rendus)
-let cnOuvertes = {};
-function cnRowToggled(id, ouvert){
-  if(ouvert) cnOuvertes[String(id)] = 1; else delete cnOuvertes[String(id)];
-}
-
-// Première ligne de contenu utile, pour l'aperçu de la liste
-function cnoteApercu(contenu){
-  const lignes=(contenu||'').split('\n');
-  for(let i=0;i<lignes.length;i++){
-    const l=lignes[i].replace(/^\s*(?:[-*]\s*)?\[[ xX]\]\s?/,'').trim();
-    if(l) return l.length>90 ? l.slice(0,90)+'…' : l;
-  }
-  return 'Note vide';
-}
-
-// Une note = une ligne de liste (style Notes d'Apple), dépliable
-function cnoteCardHtml(n){
-  const author=teamMembers.find(m=>m.id===n.author);
-  const authorAv=author?(author.avatar?`<img src="${author.avatar}" style="width:100%;height:100%;object-fit:cover">`:escapeHtml(author.initials||'?')):'?';
-  const authorColor=author?author.color:'var(--teal)';
-  const date=n.updatedAt||n.createdAt;
-  const dateStr=date?new Date(date).toLocaleDateString('fr-FR',{day:'2-digit',month:'short'}):'';
-  const tagsHtml=(n.tags||[]).map(t=>`<span class="cnote-tag">${escapeHtml(t)}</span>`).join('');
-  const titre = n.title ? escapeHtml(n.title) : (n.clientId ? escapeHtml(cnoteClientName(n.clientId)) : 'Note libre');
-  const prog=checklistProgress(n.content);
-  const progHtml=prog.total?`<span class="cnrow-prog ${prog.faites===prog.total?'full':''}">☑ ${prog.faites}/${prog.total}</span>`:'';
-  const ouvert = cnOuvertes[String(n.id)] ? ' open' : '';
-  return `<details class="cnrow col-${n.color||'yellow'} ${n.pinned?'pinned':''} ${n.done?'done':''}" data-nid="${n.id}"${ouvert} ontoggle="cnRowToggled(${n.id}, this.open)">
-    <summary class="cnrow-head">
-      <span class="cnrow-dot" title="Couleur de la note"></span>
-      <span class="cnrow-main">
-        <span class="cnrow-title">${n.pinned?'<span class="cnrow-pin" title="Épinglée">📌</span> ':''}${titre}</span>
-        <span class="cnrow-preview">${escapeHtml(cnoteApercu(n.content))}</span>
-      </span>
-      ${progHtml}
-      <span class="cnrow-date">${dateStr}</span>
-    </summary>
-    <div class="cnrow-body">
-      <div class="cnrow-content">
-        <div class="cnote-content">${renderNoteContent(n.content||'',n.id)}</div>
-      </div>
-      ${tagsHtml?`<div class="cnote-tags">${tagsHtml}</div>`:''}
-      <div class="cnrow-foot">
-        <span class="cnote-author"><span class="cnote-author-av" style="background:${authorColor}">${authorAv}</span>${escapeHtml(author?(author.name||'').split(' ')[0]:'?')}</span>
-        <span class="cnrow-acts">
-          <button class="cnrow-done-btn ${n.done?'is-done':''}" onclick="event.stopPropagation();toggleCnoteDone(${n.id})" title="${n.done?'Réactiver cette idée':'Marquer toute l\'idée comme réalisée'}">${n.done?'↩️ Réactiver':'✓ Idée réalisée'}</button>
-          <button class="cnote-act ${n.pinned?'pin-active':''}" onclick="event.stopPropagation();toggleCnotePin(${n.id})" title="${n.pinned?'Désépingler':'Épingler'}">📌</button>
-          <button class="cnote-act" onclick="event.stopPropagation();editClientNote(${n.id})" title="Modifier">✏️</button>
-          <button class="cnote-act" onclick="event.stopPropagation();deleteClientNote(${n.id})" title="Supprimer">✕</button>
-        </span>
-      </div>
-    </div>
-  </details>`;
-}
-
-function selectCnoteClient(clientId){
-  cnSelectedClient=clientId;
-  renderClientNotes();
-}
-
-function fillCnoteClientSelect(selected){
-  const sel=document.getElementById('cn_client');
-  const actives=clients.filter(c=>c.status!=='Fin de contrat').sort((a,b)=>a.name.localeCompare(b.name,'fr'));
-  sel.innerHTML='<option value="free">📌 Note libre (titre perso, sans client)</option>'
-    +'<optgroup label="Clients">'+actives.map(c=>`<option value="${c.id}"${selected==c.id?' selected':''}>${escapeHtml(c.name)}</option>`).join('')+'</optgroup>';
-  if(!selected||selected==='free') sel.value='free';
-}
-
-function onCnClientChange(){
-  const isFree=document.getElementById('cn_client').value==='free';
-  document.getElementById('cn_titleRow').style.display=isFree?'':'none';
-}
-
-function setCnoteColor(color){
-  cnEditorColor=color;
-  document.querySelectorAll('#cn_colorPicker .cn-color-swatch').forEach(s=>{
-    s.classList.toggle('active', s.dataset.color===color);
+function cnMergeNote(base,mine,theirs){
+  if(!theirs||!base) return cnCopy(mine);
+  const out={};
+  new Set([...Object.keys(theirs),...Object.keys(mine)]).forEach(k=>{
+    if(k==='content') out[k]=cnMerge3(base[k],mine[k],theirs[k]);
+    else if(k==='editors') out[k]=[...new Set([...(theirs[k]||[]),...(mine[k]||[])])];
+    else if(k==='updatedAt'||k==='updatedBy') return;
+    else out[k]=cnSame(mine[k],base[k])?theirs[k]:mine[k];
   });
+  const last=String(theirs.updatedAt||'')>String(mine.updatedAt||'')?theirs:mine;
+  if(last.updatedAt) out.updatedAt=last.updatedAt;
+  if(last.updatedBy) out.updatedBy=last.updatedBy;
+  return cnCopy(out);
 }
-
-function openClientNoteModal(){
-  editCnoteId=null;
-  cnEditorColor='yellow';
-  document.getElementById('cnoteModalTitle').textContent='📝 Nouvelle idée';
-  document.getElementById('cnoteSaveLabel').textContent='Enregistrer';
-  document.getElementById('cn_content').value='';
-  document.getElementById('cn_tags').value='';
-  document.getElementById('cn_title').value='';
-  document.getElementById('cn_pinned').checked=false;
-  // Pré-sélectionner le client courant si on est sur une fiche client (number)
-  const preselect=(typeof cnSelectedClient==='number')?cnSelectedClient:'free';
-  fillCnoteClientSelect(preselect);
-  document.getElementById('cn_client').value=(typeof cnSelectedClient==='number')?String(cnSelectedClient):'free';
-  onCnClientChange();
-  setCnoteColor('yellow');
-  document.getElementById('cnoteOverlay').classList.add('open');
-  setTimeout(()=>document.getElementById('cn_content').focus(),50);
+// Applique mes modifications en attente sur la liste reçue du cloud
+function cnApply(list,ops){
+  const out=(list||[]).slice();
+  Object.keys(ops).forEach(id=>{
+    const op=ops[id], i=out.findIndex(n=>String(n.id)===id);
+    if(i<0) out.push(cnCopy(op.note)); else out[i]=cnMergeNote(op.base,op.note,out[i]);
+  });
+  return out;
 }
+function cnLocal(){ try{ localStorage.setItem(CN_KEY,JSON.stringify(clientNotes)); localStorage.setItem(CN_WAIT_KEY,JSON.stringify(cnWait)); }catch(e){ console.error('notes',e); } }
 
-function editClientNote(id){
-  const n=clientNotes.find(x=>x.id===id);if(!n) return;
-  editCnoteId=id;
-  cnEditorColor=n.color||'yellow';
-  document.getElementById('cnoteModalTitle').textContent='✏️ Modifier l\'idée';
-  document.getElementById('cnoteSaveLabel').textContent='Mettre à jour';
-  document.getElementById('cn_content').value=n.content||'';
-  document.getElementById('cn_tags').value=(n.tags||[]).join(', ');
-  document.getElementById('cn_title').value=n.title||'';
-  document.getElementById('cn_pinned').checked=!!n.pinned;
-  fillCnoteClientSelect(n.clientId||'free');
-  document.getElementById('cn_client').value=n.clientId?String(n.clientId):'free';
-  onCnClientChange();
-  setCnoteColor(n.color||'yellow');
-  document.getElementById('cnoteOverlay').classList.add('open');
+// ── Enregistrement ──
+function cnGet(id){ if(cnDraft&&String(cnDraft.id)===String(id)) return cnDraft; return clientNotes.find(n=>String(n.id)===String(id))||null; }
+function cnCommit(id,patch,quiet){
+  const old=cnGet(id); if(!old) return;
+  const isNew=old===cnDraft, me=currentUser.id;
+  const note={...cnCopy(old),...patch};
+  if(!quiet){ note.updatedAt=new Date().toISOString(); note.updatedBy=me; note.editors=[...new Set([...(old.editors||[old.author].filter(Boolean)),me])]; }
+  const k=String(id);
+  cnWait[k]={base:cnWait[k]?cnWait[k].base:(isNew?null:cnCopy(old)),note:cnCopy(note)};
+  if(isNew){ clientNotes.push(note); cnDraft=null; } else clientNotes[clientNotes.indexOf(old)]=note;
+  cnLocal(); cnSetState('envoi'); cnFlush();
 }
-
-function saveClientNote(){
-  const rawClient=document.getElementById('cn_client').value;
-  const isFree=rawClient==='free';
-  const clientId=isFree?null:(parseInt(rawClient)||null);
-  const freeTitle=document.getElementById('cn_title').value.trim();
-  if(!isFree&&!clientId){alert('Choisis un client (ou passe en "Note libre")');return;}
-  if(isFree&&!freeTitle){alert('Donne un titre à ta note libre');return;}
-  const content=document.getElementById('cn_content').value.trim();
-  if(!content){alert('Écris ton idée');return;}
-  const tags=document.getElementById('cn_tags').value.split(',').map(t=>t.trim()).filter(t=>t);
-  const data={
-    clientId,
-    title:isFree?freeTitle:'',
-    content,
-    tags,
-    color:cnEditorColor,
-    pinned:document.getElementById('cn_pinned').checked,
-    updatedAt:new Date().toISOString()
-  };
-  if(editCnoteId!==null){
-    const i=clientNotes.findIndex(n=>n.id===editCnoteId);
-    clientNotes[i]={...clientNotes[i],...data};
-    toast('Idée mise à jour ✓');
-  } else {
-    clientNotes.push({id:nextCnoteId++,...data,author:currentUser.id,createdAt:new Date().toISOString()});
-    toast('💡 Idée ajoutée ✓');
+function cnFlush(){
+  clearTimeout(cnRetry);
+  if(cnBusy||!Object.keys(cnWait).length) return;
+  if(typeof Cloud==='undefined'||!Cloud.enabled||!Cloud.db||!Cloud._pullConfirmed){ cnSetState('local'); if(typeof Cloud!=='undefined'&&Cloud.enabled) cnRetry=setTimeout(cnFlush,3000); return; }
+  cnBusy=true;
+  const sent=cnCopy(cnWait), ref=Cloud.col().doc(CN_KEY);
+  Cloud.db.runTransaction(tx=>tx.get(ref).then(s=>{
+    const d=s.exists?s.data():null, next=cnApply(d&&Array.isArray(d.value)?d.value:[],sent);
+    tx.set(ref,{value:next,updatedAt:Date.now(),updatedBy:currentUser.id});
+    return next;
+  })).then(next=>{
+    cnBusy=false;
+    Object.keys(sent).forEach(id=>{
+      const w=cnWait[id]; if(!w) return;
+      if(cnSame(w.note,sent[id].note)){ delete cnWait[id]; return; }
+      const srv=next.find(n=>String(n.id)===id);   // j'ai continué d'écrire pendant l'envoi
+      cnWait[id]={base:cnCopy(srv),note:cnMergeNote(sent[id].note,w.note,srv)};
+    });
+    clientNotes=cnApply(next,cnWait); cnLocal(); cnAfterSync();
+    if(Object.keys(cnWait).length) cnFlush(); else cnSetState('ok');
+  }).catch(e=>{ cnBusy=false; console.error('Notes : envoi',e); cnSetState('local'); cnRetry=setTimeout(cnFlush,5000); });
+}
+window.addEventListener('online',()=>cnFlush());
+// Arrivée d'une modification d'un collègue (écoute temps réel du cloud)
+function cnReceive(list){
+  clientNotes=cnApply(Array.isArray(list)?list:[],cnWait);
+  cnAfterSync();
+  if(Object.keys(cnWait).length) cnFlush();
+}
+function cnAfterSync(){
+  if(cnOpenId!==null){
+    const n=cnGet(cnOpenId);
+    if(!n) cnCloseNote();
+    else{
+      const ed=document.getElementById('cnText'), ti=document.getElementById('cnTitle');
+      const txt=cnRead(ed), t=ti.value;
+      const nt=t===cnShown.title?(n.title||''):t, nc=cnMerge3(cnShown.content,txt,n.content||'');
+      if(nt!==t) ti.value=nt;
+      if(nc!==txt) cnWrite(ed,nc);
+      cnShown={title:n.title||'',content:n.content||''};
+      cnDirty=(nt!==cnShown.title||nc!==cnShown.content);
+      if(cnDirty) cnPlan();
+      cnRenderHead();
+    }
   }
-  Storage.set('influ_client_notes',clientNotes);
-  closeModal('cnoteOverlay');
-  renderClientNotes();
+  if(activeTabName()==='cnotes'&&!isMobileView()){ cnRenderSide(); cnRenderList(); }
+  if(isMobileView()&&typeof mScheduleRender==='function') mScheduleRender();
+}
+function cnPlan(){
+  if(!cnSince) cnSince=Date.now();
+  clearTimeout(cnTimer);
+  cnTimer=setTimeout(cnSaveNow,Math.min(900,Math.max(0,4000-(Date.now()-cnSince))));
+}
+function cnTouched(){ cnDirty=true; cnSetState('envoi'); cnPlan(); }
+function cnSaveNow(){
+  clearTimeout(cnTimer); cnSince=0;
+  if(cnOpenId===null||!cnDirty) return;
+  cnDirty=false;
+  const title=document.getElementById('cnTitle').value.trim(), content=cnRead(document.getElementById('cnText'));
+  const n=cnGet(cnOpenId); if(!n) return;
+  if(n===cnDraft&&!title&&!content.trim()){ cnSetState('ok'); return; }
+  if(title===(n.title||'')&&content===(n.content||'')){ if(!Object.keys(cnWait).length) cnSetState('ok'); return; }
+  cnShown={title,content};
+  cnCommit(cnOpenId,{title,content});
+  cnRenderHead(); cnRenderSide(); cnRenderList();
+  if(isMobileView()) mScheduleRender();
+}
+function cnSetState(s){
+  cnState=s; const el=document.getElementById('cnStat'); if(!el) return;
+  el.textContent=s==='ok'?'Enregistré ✓':s==='envoi'?'Enregistrement…':'Pas de réseau : gardée sur cet appareil';
+  el.classList.toggle('ko',s==='local');
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) cnSaveNow(); });
+window.addEventListener('pagehide',()=>cnSaveNow());
+
+// ── Texte ⇄ éditeur ──
+const CN_CHK=/^(\s*)((?:[-*]\s*)?)\[([ xX])\]\s?(.*)$/;
+function cnInline(t){
+  let h=escapeHtml(t);
+  h=h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,u)=>`<a href="${u}" data-md="${m}">${a}</a>`);
+  h=h.replace(/(^|[^"=>\w\/(])((?:https?:\/\/|www\.)[^\s<]+)/g,(m,p,u)=>p+`<a href="${u.startsWith('www.')?'https://':''}${u}">${u}</a>`);
+  return h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')||'<br>';
+}
+function cnLine(t){
+  const d=document.createElement('div'), m=t.match(CN_CHK); d.className='ln';
+  if(m){ d.classList.add('chk'); if(m[3]!==' ') d.classList.add('on'); d.dataset.pre=m[1]+m[2]; t=m[4]; }
+  d.innerHTML=cnInline(t);
+  return d;
+}
+function cnNodeText(n){
+  if(n.nodeType===3) return n.data.replace(/\u00a0/g,' ').replace(/\n/g,'');
+  if(n.nodeType!==1||n.tagName==='BR') return '';
+  const s=[...n.childNodes].map(cnNodeText).join('');
+  if((n.tagName==='B'||n.tagName==='STRONG')&&s.trim()) return '**'+s+'**';
+  if(n.tagName==='A'&&n.dataset.md){ const m=n.dataset.md.match(/^\[([^\]]+)\]\((.+)\)$/); return m&&s.trim()?'['+s+']('+m[2]+')':s; }
+  return s;
+}
+function cnLineText(d){
+  const s=[...d.childNodes].map(cnNodeText).join('');
+  return d.classList.contains('chk')?(d.dataset.pre||'')+'['+(d.classList.contains('on')?'x':' ')+'] '+s:s;
+}
+function cnRead(ed){ return [...ed.children].map(cnLineText).join('\n').replace(/\s+$/,''); }
+// Remplace seulement les lignes qui changent : le curseur reste où il est
+function cnWrite(ed,text){
+  const want=(text||'').split('\n'), have=[...ed.children], cur=have.map(cnLineText);
+  let p=0; while(p<want.length&&p<cur.length&&want[p]===cur[p]) p++;
+  let s=0; while(s<want.length-p&&s<cur.length-p&&want[want.length-1-s]===cur[cur.length-1-s]) s++;
+  const pos=cnCaret(ed), ref=have[have.length-s]||null;
+  have.slice(p,have.length-s).forEach(n=>n.remove());
+  want.slice(p,want.length-s).forEach(l=>ed.insertBefore(cnLine(l),ref));
+  if(!ed.children.length) ed.appendChild(cnLine(''));
+  if(pos&&pos.i>=p&&pos.i<have.length-s){
+    let i=ed.children.length>pos.i?pos.i:ed.children.length-1;
+    const same=[...ed.children].findIndex((n,k)=>k>=p&&n.textContent===pos.t); if(same>=0) i=same;
+    cnSetCaret(ed.children[i],pos.o);
+  }
+  ed.classList.toggle('vide',cnRead(ed)==='');
+}
+function cnCurLine(ed){
+  const s=getSelection(); if(!s.rangeCount||!ed.contains(s.anchorNode)) return null;
+  let n=s.anchorNode; while(n&&n.parentNode!==ed) n=n.parentNode;
+  return n&&n.nodeType===1?n:null;
+}
+function cnCaret(ed){
+  const l=cnCurLine(ed); if(!l||document.activeElement!==ed) return null;
+  const s=getSelection(), r=document.createRange(); r.selectNodeContents(l);
+  try{ r.setEnd(s.focusNode,s.focusOffset); }catch(e){ return null; }
+  return {i:[...ed.children].indexOf(l),o:r.toString().length,t:l.textContent};
+}
+function cnSetCaret(line,off){
+  if(!line) return;
+  const w=document.createTreeWalker(line,4), r=document.createRange(); let n, left=off, set=false;
+  while((n=w.nextNode())){ if(left<=n.data.length){ r.setStart(n,left); set=true; break; } left-=n.data.length; }
+  if(!set){ r.selectNodeContents(line); r.collapse(!line.textContent||off===0); }
+  r.collapse(true); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+function cnNormalise(ed){
+  [...ed.childNodes].forEach(n=>{
+    if(n.nodeType===1&&n.tagName==='DIV'){
+      n.classList.add('ln');
+      const inner=[...n.children].filter(c=>c.tagName==='DIV'||c.tagName==='P');
+      if(inner.length){ inner.forEach(c=>{ c.className='ln'; ed.insertBefore(c,n.nextSibling); }); if(!n.textContent&&!n.querySelector('br')) n.remove(); }
+      return;
+    }
+    const d=document.createElement('div'); d.className='ln';
+    ed.insertBefore(d,n); d.appendChild(n);
+  });
+  if(!ed.children.length){ ed.innerHTML=''; ed.appendChild(cnLine('')); cnSetCaret(ed.firstChild,0); }
+}
+function cnFinLigne(line,text){ const d=cnLine(text); line.replaceWith(d); return d; }
+
+(function cnBrancher(){
+  const ed=document.getElementById('cnText'), ti=document.getElementById('cnTitle'), doc=document.getElementById('cnDoc');
+  ti.addEventListener('input',cnTouched);
+  ti.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); ed.focus(); cnSetCaret(ed.firstElementChild,0); } });
+  ti.addEventListener('blur',()=>cnSaveNow());
+  ed.addEventListener('beforeinput',e=>{
+    if(/^format(?!Bold)/.test(e.inputType)||e.inputType==='insertFromDrop') e.preventDefault();
+  });
+  ed.addEventListener('keydown',e=>{
+    if(e.isComposing) return;
+    const l=cnCurLine(ed), s=getSelection(); if(!l) return;
+    if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); if(l.classList.contains('chk')){ l.classList.toggle('on'); cnTouched(); } return; }
+    if(!l.classList.contains('chk')||!s.isCollapsed) return;
+    if(e.key==='Enter'&&!l.textContent.trim()){ e.preventDefault(); l.classList.remove('chk','on'); cnTouched(); }
+    else if(e.key==='Backspace'){ const c=cnCaret(ed); if(c&&c.o===0){ e.preventDefault(); l.classList.remove('chk','on'); cnTouched(); } }
+  });
+  ed.addEventListener('input',e=>{
+    if(e.isComposing) return;
+    cnNormalise(ed);
+    if(e.inputType==='insertParagraph'){ const l=cnCurLine(ed); if(l) l.classList.remove('on'); }
+    [...ed.children].forEach(l=>{
+      if(l.classList.contains('chk')) return;
+      const t=cnLineText(l), m=t.match(/^(\s*(?:[-*]\s*)?)\[([ xX]?)\]\s(.*)$/); if(!m) return;
+      const ici=cnCurLine(ed)===l, c=ici?cnCaret(ed):null, d=cnFinLigne(l,m[1]+'['+(m[2]||' ')+'] '+m[3]);
+      if(ici) cnSetCaret(d,c?Math.max(0,c.o-(t.length-m[3].length)):0);
+    });
+    ed.classList.toggle('vide',cnRead(ed)==='');
+    cnTouched();
+  });
+  ed.addEventListener('compositionend',()=>{ cnNormalise(ed); cnTouched(); });
+  ed.addEventListener('paste',e=>{
+    e.preventDefault();
+    const t=((e.clipboardData&&e.clipboardData.getData('text/plain'))||'').replace(/\r\n?/g,'\n');
+    if(t) document.execCommand('insertText',false,t);
+  });
+  ed.addEventListener('blur',()=>{
+    [...ed.children].forEach(l=>{ const t=cnLineText(l); if(/https?:|www\.|\*\*/.test(t)){ const d=cnLine(t); if(d.innerHTML!==l.innerHTML) l.replaceWith(d); } });
+    cnSaveNow();
+  });
+  ed.addEventListener('click',e=>{
+    const a=e.target.closest('a');
+    if(a){ e.preventDefault(); if(/^https?:/.test(a.href)) window.open(a.href,'_blank','noopener'); return; }
+    const l=e.target.closest('.ln.chk');
+    if(l&&e.clientX-l.getBoundingClientRect().left<30){ l.classList.toggle('on'); cnTouched(); }
+  });
+  doc.addEventListener('mousedown',e=>{ if(e.target===doc){ e.preventDefault(); ed.focus(); const l=ed.lastElementChild; cnSetCaret(l,l?l.textContent.length:0); } });
+  document.addEventListener('mousedown',e=>{ const m=document.getElementById('cnMenuBox'); if(!m.hidden&&!e.target.closest('#cnMenuBox,#cnMenuBtn')) cnMenu(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') cnMenu(false); });
+  // Plein écran sur téléphone (classe « overlay » : le bouton retour du téléphone le ferme)
+  const mob=document.createElement('div'); mob.id='cnMob'; mob.className='overlay'; document.body.appendChild(mob);
+})();
+function cnToggleCheck(){
+  const ed=document.getElementById('cnText'); let l=cnCurLine(ed);
+  if(!l){ ed.focus(); l=ed.lastElementChild; if(l&&l.textContent.trim()){ l=ed.appendChild(cnLine('')); } cnSetCaret(l,0); }
+  if(l.classList.contains('chk')) l.classList.remove('chk','on'); else l.classList.add('chk');
+  ed.classList.toggle('vide',cnRead(ed)===''); cnTouched();
+}
+function cnBold(){ document.getElementById('cnText').focus(); document.execCommand('bold'); }
+
+// ── Libellés ──
+function cnMember(id){ return teamMembers.find(m=>m.id===id)||null; }
+function cnFirst(id){ const m=cnMember(id); return m?String(m.name||'').split(' ')[0]:''; }
+function cnAv(id){ const m=cnMember(id); return `<span class="cn-av" style="background:${m?m.color:'#6B7F84'}" title="${escapeHtml(m?m.name:'Ancien membre')}">${m&&m.avatar?`<img src="${m.avatar}" alt="">`:escapeHtml((m&&m.initials)||'?')}</span>`; }
+function cnWhen(iso,court){
+  if(!iso) return ''; const d=new Date(iso), n=new Date(), j=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
+  const e=Math.round((j(n)-j(d))/864e5), h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const o={day:'numeric',month:'short'}; if(d.getFullYear()!==n.getFullYear()) o.year='numeric';
+  if(court) return e===0?h:e===1?'Hier':d.toLocaleDateString('fr-FR',o);
+  return e===0?'aujourd\'hui à '+h:e===1?'hier à '+h:'le '+d.toLocaleDateString('fr-FR',o)+' à '+h;
+}
+function cnPlain(s){ return s.replace(CN_CHK,'$4').replace(/\*\*/g,'').replace(/\[([^\]]+)\]\(https?:[^)]+\)/g,'$1').trim(); }
+function cnTitres(n){
+  const l=(n.content||'').split('\n').map(cnPlain).filter(Boolean);
+  const t=n.title||l.shift()||'Nouvelle note';
+  return {t:t.slice(0,120),p:(l[0]||'Aucun autre texte').slice(0,140)};
+}
+const cnAlive=n=>!n.trashedAt;
+function cnMatch(n,q){ return !q||[n.title,n.content,(n.tags||[]).join(' '),n.clientId?cnoteClientName(n.clientId):''].join(' ').toLowerCase().includes(q); }
+function cnListFor(sel,q){
+  let l=clientNotes.filter(n=>sel==='trash'?!cnAlive(n):cnAlive(n));
+  if(sel==='mine') l=l.filter(n=>n.author===currentUser.id);
+  else if(sel==='free') l=l.filter(n=>!n.clientId);
+  else if(typeof sel==='number') l=l.filter(n=>n.clientId===sel);
+  return l.filter(n=>cnMatch(n,q)).sort((a,b)=>String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||'')));
+}
+function cnClientsList(){
+  return clients.filter(c=>c.status!=='Fin de contrat'||clientNotes.some(n=>cnAlive(n)&&n.clientId===c.id)).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+}
+const CN_PPL='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3.6"/><path d="M1.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="9" r="2.9"/><path d="M15.4 13.2c3.9-.8 7.1 1.400 7.1 5.100h-6c0-2-.4-3.700-1.100-5.100z"/></svg>';
+function cnIco(p){ return `<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; }
+
+// ── Colonnes ──
+function cnRenderSide(){
+  const sb=document.getElementById('cnotesSidebar'); if(!sb) return;
+  const q=(document.getElementById('cnSidebarSearch').value||'').toLowerCase().trim(), al=clientNotes.filter(cnAlive);
+  const row=(k,ic,nm,n,extra)=>`<button class="cn-nav${cnSelectedClient===k?' on':''}${extra||''}" onclick="selectCnoteClient(${typeof k==='string'?`'${k}'`:k})">${ic}<span class="nm">${escapeHtml(nm)}</span><span class="n">${n||''}</span></button>`;
+  let h='';
+  if(!q){
+    h+=row(null,cnIco('<path d="M5 3h7l4 4v10H5z"/><path d="M8 10h5M8 13h5"/>'),'Toutes les notes',al.length);
+    h+=row('free',cnIco('<path d="M3 9l7-6 7 6v8H3z"/><path d="M8 17v-5h4v5"/>'),'Influmedia (hors client)',al.filter(n=>!n.clientId).length);
+    h+=row('mine',cnIco('<circle cx="10" cy="7" r="3.200"/><path d="M4 17c.6-3.300 3-5 6-5s5.400 1.700 6 5"/>'),'Créées par moi',al.filter(n=>n.author===currentUser.id).length);
+    const tr=clientNotes.length-al.length;
+    if(tr) h+=row('trash',cnIco('<path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/>'),'Supprimées',tr);
+  }
+  const cl=cnClientsList().filter(c=>!q||c.name.toLowerCase().includes(q));
+  h+=`<div class="cn-h">Clients</div>`+(cl.map(c=>{ const n=al.filter(x=>x.clientId===c.id).length; return row(c.id,`<span class="pt" style="background:${clientColorFor(c.id)}"></span>`,c.name,n,n?'':' zero'); }).join('')||'<div class="cn-void">Aucun client trouvé</div>');
+  sb.innerHTML=h;
+}
+function cnItem(n,sel){
+  const x=cnTitres(n), pr=checklistProgress(n.content), who=cnFirst(n.updatedBy||n.author);
+  const cli=(typeof sel!=='number'&&n.clientId)?cnoteClientName(n.clientId):'';
+  return `<button class="cn-item${String(n.id)===String(cnOpenId)?' on':''}${n.done?' done':''}" data-nid="${n.id}" onclick="cnOpen(${n.id})">
+    <div class="t"><span class="cn-dot ${escapeHtml(n.color||'yellow')}"></span><span>${n.pinned?'📌 ':''}${escapeHtml(x.t)}</span></div>
+    ${cli?`<div class="k">${escapeHtml(cli)}</div>`:''}<div class="p">${escapeHtml(x.p)}</div>
+    <div class="m" title="Partagée avec l'équipe">${CN_PPL}<span class="g">${escapeHtml('Partagée · '+(who?who+' · ':'')+cnWhen(n.updatedAt||n.createdAt,true))}</span>${pr.total?`<span class="pr">${pr.faites}/${pr.total}</span>`:''}</div>
+  </button>`;
+}
+function cnGroups(l,sel,item){
+  if(sel==='trash') return l.map(n=>item(n,sel)).join('');
+  const pin=l.filter(n=>n.pinned&&!n.done), fin=l.filter(n=>n.done), std=l.filter(n=>!n.pinned&&!n.done);
+  return (pin.length?`<div class="cn-h">Épinglées</div>`+pin.map(n=>item(n,sel)).join(''):'')
+    +(std.length&&pin.length?`<div class="cn-h">Notes</div>`:'')+std.map(n=>item(n,sel)).join('')
+    +(fin.length?`<div class="cn-h">Réalisées</div>`+fin.map(n=>item(n,sel)).join(''):'');
+}
+function cnSelLabel(s){ return s===null?'Toutes les notes':s==='free'?'Influmedia (hors client)':s==='mine'?'Créées par moi':s==='trash'?'Supprimées':cnoteClientName(s); }
+function cnRenderList(){
+  const b=document.getElementById('cnotesBody'); if(!b) return;
+  const q=(document.getElementById('cnSearchAll').value||'').toLowerCase().trim(), l=cnListFor(cnSelectedClient,q);
+  document.getElementById('cnMidTitle').textContent=cnSelLabel(cnSelectedClient);
+  b.innerHTML=l.length?cnGroups(l,cnSelectedClient,cnItem):`<div class="cn-void"><b>${q?'Rien trouvé':'Aucune note'}</b>${q?'Essaie un autre mot, ou cherche dans « Toutes les notes ».':cnSelectedClient==='trash'?'':'Clique sur « Nouvelle note » : toute l\'équipe la verra.'}</div>`;
+}
+function cnRenderHead(){
+  const n=cnGet(cnOpenId); if(!n) return;
+  const eds=[...new Set([n.author,...(n.editors||[]),n.updatedBy].filter(Boolean))].slice(0,4);
+  document.getElementById('cnAvs').innerHTML=eds.map(cnAv).join('');
+  const by=cnFirst(n.updatedBy), au=cnFirst(n.author);
+  document.getElementById('cnWho').innerHTML=n===cnDraft?'<div>Nouvelle note</div>':
+    `<div>Modifiée ${by?'par <b>'+escapeHtml(by)+'</b> ':''}${escapeHtml(cnWhen(n.updatedAt||n.createdAt))}</div><div class="c">Créée ${au?'par '+escapeHtml(au)+' ':''}${escapeHtml(cnWhen(n.createdAt))}</div>`;
+  document.getElementById('cnTags').innerHTML=(n.tags||[]).map(t=>`<span>${escapeHtml(t)}</span>`).join('');
+  document.getElementById('cnTrashBar').hidden=!n.trashedAt;
+  const s=document.getElementById('cnClient');
+  if(document.activeElement!==s){ s.innerHTML='<option value="">Influmedia (hors client)</option>'+cnClientsList().map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')+(n.clientId&&!clients.some(c=>c.id===n.clientId)?`<option value="${n.clientId}">Client supprimé</option>`:''); s.value=n.clientId?String(n.clientId):''; }
+}
+function renderClientNotes(){
+  cnRenderSide(); cnRenderList();
+  if(isMobileView()) return;
+  cnPlace();
+  if(cnOpenId===null||!cnGet(cnOpenId)){ const l=cnListFor(cnSelectedClient,''); if(l.length) cnOpen(l[0].id,true); else cnCloseNote(); }
+  else cnRenderHead();
+}
+function selectCnoteClient(k){
+  cnSaveNow(); cnSelectedClient=k;
+  const l=cnListFor(k,(document.getElementById('cnSearchAll').value||'').toLowerCase().trim());
+  cnRenderSide(); cnRenderList();
+  if(l.length) cnOpen(l[0].id,true); else cnCloseNote();
 }
 
-function toggleCnotePin(id){
-  const n=clientNotes.find(x=>x.id===id);if(!n) return;
-  n.pinned=!n.pinned;
-  n.updatedAt=new Date().toISOString();
-  Storage.set('influ_client_notes',clientNotes);
-  renderClientNotes();
-  toast(n.pinned?'📌 Épinglée':'Désépinglée');
+// ── Ouvrir, créer, fermer ──
+function cnPlace(){ const ed=document.getElementById('cnEd'), to=document.getElementById(isMobileView()?'cnMob':'cnPane'); if(ed.parentNode!==to) to.appendChild(ed); }
+function cnOpen(id,calme){
+  if(String(id)!==String(cnOpenId)) cnSaveNow();
+  const n=cnGet(id); if(!n) return;
+  if(cnDraft&&n!==cnDraft) cnDraft=null;
+  cnPlace(); cnMenu(false);
+  cnOpenId=n.id; cnDirty=false; cnShown={title:n.title||'',content:n.content||''};
+  document.getElementById('cnPaneVoid').hidden=true; document.getElementById('cnEd').hidden=false;
+  document.getElementById('cnTitle').value=cnShown.title;
+  const ed=document.getElementById('cnText'); ed.innerHTML=''; cnWrite(ed,cnShown.content);
+  document.getElementById('cnDoc').scrollTop=0;
+  cnSetState(Object.keys(cnWait).length?cnState:'ok'); cnRenderHead();
+  document.querySelectorAll('.cn-item').forEach(e=>e.classList.toggle('on',e.dataset.nid===String(n.id)));
+  if(isMobileView()&&!calme) document.getElementById('cnMob').classList.add('open');
 }
+function cnCloseNote(){
+  cnOpenId=null; cnDraft=null; cnDirty=false;
+  document.getElementById('cnEd').hidden=true; document.getElementById('cnMob').classList.remove('open');
+  const v=document.getElementById('cnPaneVoid'); v.hidden=false;
+  v.innerHTML=cnSelectedClient==='trash'?'<b>Rien ici</b>Les notes supprimées peuvent être remises.':`<b>${escapeHtml(cnSelLabel(cnSelectedClient))}</b>Pas encore de note. <br><br><button class="btn-primary" onclick="openClientNoteModal()">＋ Écrire la première</button>`;
+}
+function cnMobClose(){ document.activeElement&&document.activeElement.blur(); cnSaveNow(); document.getElementById('cnMob').classList.remove('open'); if(isMobileView()) renderMobile(); }
+function openClientNoteModal(){
+  cnSaveNow();
+  if(cnSelectedClient==='trash') cnSelectedClient=null;
+  const now=new Date().toISOString();
+  cnDraft={id:Date.now()*100+Math.floor(Math.random()*100),clientId:typeof cnSelectedClient==='number'?cnSelectedClient:null,title:'',content:'',tags:[],color:'yellow',pinned:false,author:currentUser.id,createdAt:now,updatedAt:now};
+  if(!isMobileView()){ if(activeTabName()!=='cnotes') showTab('cnotes'); document.getElementById('cnSearchAll').value=''; cnRenderSide(); cnRenderList(); }
+  cnOpen(cnDraft.id);
+  document.getElementById('cnTitle').focus();
+}
+function editClientNote(id){ cnOpen(id); }
 
-function deleteClientNote(id){
-  if(!confirm('Supprimer cette idée ?')) return;
-  clientNotes=clientNotes.filter(n=>n.id!==id);
-  Storage.set('influ_client_notes',clientNotes);
-  renderClientNotes();
-  toast('Idée supprimée');
+// ── Options ──
+function cnMenu(v){
+  const b=document.getElementById('cnMenuBox'), n=cnGet(cnOpenId); if(v===undefined) v=b.hidden;
+  if(!v||!n){ b.hidden=true; return; }
+  b.innerHTML=`<button onclick="cnOpt('pinned')">${n.pinned?'Retirer l\'épingle':'Épingler en haut'}</button>
+    <button onclick="cnOpt('done')">${n.done?'Remettre à faire':'Marquer comme réalisée'}</button>
+    <button onclick="cnCopyText()">Copier le texte</button>
+    <div class="cols" role="group" aria-label="Couleur">${CNOTE_COLORS.map(c=>`<button class="${(n.color||'yellow')===c?'on':''}" onclick="cnOpt('color','${c}')" aria-label="Couleur ${({yellow:'jaune',pink:'rose',blue:'bleue',green:'verte',orange:'orange',purple:'violette',grey:'grise'})[c]}"><span class="cn-dot ${c}"></span></button>`).join('')}</div>
+    <input value="${escapeHtml((n.tags||[]).join(', '))}" placeholder="Étiquettes, séparées par des virgules" aria-label="Étiquettes" onchange="cnOpt('tags',this.value)">
+    ${n.trashedAt||n===cnDraft?'':'<button class="del" onclick="cnTrash()">Supprimer</button>'}`;
+  b.hidden=false;
 }
+function cnPatch(p){
+  cnSaveNow(); const n=cnGet(cnOpenId); if(!n) return;
+  if(n===cnDraft){ Object.assign(cnDraft,p); cnRenderHead(); return; }
+  cnCommit(n.id,p); cnRenderHead(); cnRenderSide(); cnRenderList(); if(isMobileView()) mScheduleRender();
+}
+function cnOpt(k,v){
+  const n=cnGet(cnOpenId); if(!n) return;
+  cnPatch(k==='tags'?{tags:String(v).split(',').map(t=>t.trim()).filter(Boolean)}:k==='color'?{color:v}:{[k]:!n[k]});
+  cnMenu(false);
+}
+function cnChangeClient(v){ document.getElementById('cnClient').blur(); const c=v?parseInt(v,10):null; cnPatch({clientId:c}); if(typeof cnSelectedClient==='number'&&c!==cnSelectedClient){ cnSelectedClient=c===null?'free':c; cnRenderSide(); cnRenderList(); } }
+function cnCopyText(){ const n=cnGet(cnOpenId); cnMenu(false); if(!n) return; const t=[document.getElementById('cnTitle').value,cnRead(document.getElementById('cnText'))].filter(Boolean).join('\n\n').replace(/\*\*/g,''); if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast('Texte copié ✓'),()=>toast('Copie impossible ici')); }
+function cnTrash(){
+  cnMenu(false); cnSaveNow(); const n=cnGet(cnOpenId); if(!n) return;
+  if(!confirm('Supprimer cette note pour toute l\'équipe ?\nElle reste récupérable dans « Supprimées ».')) return;
+  cnCommit(n.id,{trashedAt:new Date().toISOString()}); toast('Note supprimée. Tu peux la remettre depuis « Supprimées ».');
+  document.getElementById('cnMob').classList.remove('open'); cnOpenId=null;
+  if(isMobileView()) renderMobile(); else renderClientNotes();
+}
+function cnRestore(){ const id=cnOpenId; cnCommit(id,{trashedAt:null}); cnSelectedClient=null; if(!isMobileView()){ renderClientNotes(); cnOpen(id); } else { cnRenderHead(); mScheduleRender(); } toast('Note remise ✓'); }
 
 // ╔══════════════════════════════════════════════════════════════
 // ║ COMMERCE — Leads prospects (pipeline perso par profil)
@@ -11065,7 +11319,7 @@ const M_GROUPS=[
 const M_SHORT={clients:'Clients',fins:'Fins de contrat',contacts:'Contacts',services:'Services',avis:'Avis',todo:'To-Do',agenda:'Agenda',trips:'Déplacements',cnotes:'Notes',prospection:'Prospection',leads:'Leads',pipeline:'Pipeline',leadstats:'Stats'};
 const M_FAB={clients:'openClientModal()',prospection:'openProspModal()',leads:'openLeadEdit(null)',todo:'mNewTodo()',trips:'openTripModal()',cnotes:'openClientNoteModal()'};
 let mCurrentTab='home', mTodoBucket='mine', mHist=[], mInShow=false, mForceDesk=null;
-const mQ={clients:'',contacts:'',prospection:'',leads:'',fins:''};
+const mQ={cnotes:'',clients:'',contacts:'',prospection:'',leads:'',fins:''};
 let mClientFilter='all', mLeadFilter='all', mProspFilter='all';
 
 function isMobileView(){ return window.matchMedia('(max-width:760px)').matches; }
@@ -11258,7 +11512,7 @@ function mRenderScreen(){
 // Met à jour seulement la liste (la recherche garde le clavier ouvert)
 function mRenderList(){
   const box=document.getElementById('mList'); if(!box){ mRenderScreen(); return; }
-  const f={clients:mListClients,fins:mListFins,contacts:mListContacts,prospection:mListProsp,leads:mListLeads}[mCurrentTab];
+  const f={clients:mListClients,fins:mListFins,contacts:mListContacts,prospection:mListProsp,leads:mListLeads,cnotes:mListNotes}[mCurrentTab];
   if(f) box.innerHTML=f(); else mRenderScreen();
 }
 function mSearch(k,v){ mQ[k]=(v||'').toLowerCase().trim(); mRenderList(); }
@@ -11475,14 +11729,23 @@ function mScreenTrips(){
   return html;
 }
 
-// ── NOTES IDÉES CLIENTS ──
+// ── NOTES CLIENTS ──
 function mScreenNotes(){
-  const notes=(clientNotes||[]).slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||'')));
-  if(!notes.length) return '<div class="m-empty">Aucune note pour l\'instant 📝</div>';
-  return `<div class="m-list">${notes.slice(0,60).map(n=>{const cli=clients.find(c=>String(c.id)===String(n.clientId));const title=n.title||(cli?cli.name:'Note libre');const prev=String(n.content||'').replace(/\n/g,' ');return `<div class="m-note-card tap c-${mAttr(n.color||'yellow')}" onclick="editClientNote(${mArg(n.id)})"><div class="t">${n.pinned?'📌 ':''}${mEsc(title)}</div>${cli&&n.title?`<div class="c">${mEsc(cli.name)}</div>`:''}<div class="p">${mEsc(prev.slice(0,140))}${prev.length>140?'…':''}</div></div>`;}).join('')}</div>`;
+  const v=cnSelectedClient===null?'':String(cnSelectedClient), tr=clientNotes.some(n=>n.trashedAt);
+  const o=(k,l)=>`<option value="${k}"${k===v?' selected':''}>${mEsc(l)}</option>`;
+  return mSearchBox('cnotes','Rechercher dans les notes…')
+    +`<select class="m-cnsel" aria-label="Choisir un client" onchange="cnMobSel(this.value)">${o('','Toutes les notes')}${o('free','Influmedia (hors client)')}${o('mine','Créées par moi')}${tr?o('trash','Supprimées'):''}<optgroup label="Clients">${cnClientsList().map(c=>o(String(c.id),c.name)).join('')}</optgroup></select>`
+    +`<div id="mList">${mListNotes()}</div>`;
+}
+function cnMobSel(v){ cnSelectedClient=v===''?null:(/^\d+$/.test(v)?+v:v); mRenderList(); }
+function mListNotes(){
+  const l=cnListFor(cnSelectedClient,mQ.cnotes);
+  if(!l.length) return `<div class="m-empty">${mQ.cnotes?'Rien trouvé':'Aucune note. Touche + pour écrire la première.'}</div>`;
+  return `<div class="m-list">${cnGroups(l,cnSelectedClient,(n,sel)=>{ const x=cnTitres(n), pr=checklistProgress(n.content), who=cnFirst(n.updatedBy||n.author);
+    return `<button class="m-note-card tap c-${mAttr(n.color||'yellow')}" onclick="cnOpen(${n.id})"><div class="t">${n.pinned?'📌 ':''}${mEsc(x.t)}</div>${typeof sel!=='number'&&n.clientId?`<div class="c">${mEsc(cnoteClientName(n.clientId))}</div>`:''}<div class="p">${mEsc(x.p)}</div><div class="cm">👥 Partagée · ${mEsc((who?who+' · ':'')+cnWhen(n.updatedAt||n.createdAt,true))}${pr.total?' · '+pr.faites+'/'+pr.total:''}</div></button>`; })}</div>`;
 }
 
-window.addEventListener('resize',()=>{ if(isMobileView()) renderMobile(); else document.body.classList.remove('m-desk'); });
+window.addEventListener('resize',()=>{ if(isMobileView()) renderMobile(); else { document.body.classList.remove('m-desk'); if(activeTabName()==='cnotes') renderClientNotes(); } });
 
 // ── BOOT ──
 buildSidebar();
@@ -12528,7 +12791,7 @@ function renderMissions(){
 </script>
 <script>
 
-/* ── Portraits animés des bots (Influ One, Milo) : les vraies images de Niko,
+/* ── Portraits animés des bots (Influ One, Groot) : les vraies images de Niko,
    yeux qui suivent le pointeur, regardent autour d'eux et clignent.
    Mode calme et « réduire les animations » respectés. ── */
 (function(){
@@ -12594,7 +12857,7 @@ function renderMissions(){
 })();
 
 // ╔══════════════════════════════════════════════════════════════
-// ║ Mes bots · Influ One & Milo, fiches Google (22/12/2026)
+// ║ Mes bots · Influ One & Groot, fiches Google (22/12/2026)
 // ║ Les bots déposent leur activité depuis le Chrome de l'iMac
 // ║ (Storage.set → synchro Firestore) et lisent ici les messages
 // ║ de Niko. Le SaaS n'envoie rien lui-même. Aucune donnée client
@@ -12602,16 +12865,16 @@ function renderMissions(){
 // ╚══════════════════════════════════════════════════════════════
 (function(){
   ['influ_gbots','influ_gbot_msgs'].forEach(k=>{ if(SYNC_KEYS.indexOf(k)===-1) SYNC_KEYS.push(k); });
-  NAV_PAGES.gbots={icon:'⭐',label:'Influ One & Milo'};
+  NAV_PAGES.gbots={icon:'⭐',label:'Influ One & Groot'};
   if(ADMIN_TABS.indexOf('gbots')===-1) ADMIN_TABS.push('gbots');
-  if(!NAV_MENU.find(g=>g.id==='bots')) NAV_MENU.splice(1,0,{id:'bots',label:'Mes bots',entries:[{id:'gbots',label:'Influ One & Milo',icon:'⭐',pages:['gbots'],badge:'navGbotBadge'}]});
+  if(!NAV_MENU.find(g=>g.id==='bots')) NAV_MENU.splice(1,0,{id:'bots',label:'Mes bots',entries:[{id:'gbots',label:'Influ One & Groot',icon:'⭐',pages:['gbots'],badge:'navGbotBadge'}]});
   try{ Object.assign(M_SHORT,{gbots:'Mes bots'}); }catch(e){}
 })();
 
 const GB_BOTS={
   influone:{name:'Influ One',role:'Ta fiche Google Influmedia · avis chaque matin, post blog tous les 15 jours',hour:'8h35',
     quick:['Optimise ma fiche Google','Fais un post sur le dernier article du blog','Pourquoi cet avis n\'a pas de réponse ?']},
-  milo:{name:'Milo',role:'Les fiches Google de tes clients · avis chaque matin, posts blog au rythme de chaque fiche',hour:'8h05',
+  milo:{name:'Groot',role:'Les fiches Google de tes clients · avis chaque matin, posts blog au rythme de chaque fiche',hour:'8h05',
     quick:['Optimise la fiche de …','Passe … en avis seulement','Rythme 1 mois pour …','Quelles fiches n\'ont pas de visuel ?']}
 };
 const GB_ORDER=['influone','milo'];
