@@ -2615,6 +2615,10 @@ select.cn-midh option{font-size:14px;font-weight:500;color:#0D1F24;background:#f
 @media(max-width:760px){#cnMob .cn-pal{left:10px;right:auto!important}#cnMob .cn-pal button{width:46px;min-height:46px}}
 #toast{pointer-events:none!important}
 @media(max-width:760px){#cnMob .cn-pal{max-width:calc(100% - 20px)}#cnMob .cn-pal .cn-pr{gap:2px}#cnMob .cn-pal button{flex:0 1 46px;min-width:0}}
+#majBar{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:14px;min-height:48px;padding:6px 7px 6px 20px;border:none;border-radius:99px;background:#0D1F24;color:#fff;font:600 14px/1.2 'Barlow',sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px -14px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
+#majBar b{background:#FF5F5F;color:#0D1F24;border-radius:99px;padding:10px 16px;font-weight:700}
+#majBar:disabled{padding-right:20px;cursor:default}
+@media(max-width:760px){#majBar{top:calc(10px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -9122,7 +9126,7 @@ function cnReceive(list){
 }
 function cnAfterSync(){
   if(cnOpenId!==null){
-    const n=cnGet(cnOpenId), chez=n&&(n===cnDraft||cnNotesOf(cnSelectedClient).includes(n));
+    const n=cnGet(cnOpenId), chez=n&&(n===cnDraft||cnToutes(cnSelectedClient).includes(n));
     // note partie ailleurs, ou premier texte d'un collègue pendant que ma page est blanche
     if(!cnDirty&&(!chez||(n===cnDraft&&cnAuto&&cnNotesOf(cnSelectedClient).length))){ cnOpenId=null; selectCnoteClient(cnSelectedClient,{calme:true}); }
     else if(n){
@@ -9393,7 +9397,9 @@ const cnAlive=n=>!n.trashedAt;
 // cnSelectedClient : numéro du client, 'free' (Influmedia) ou 'trash' (supprimées)
 let cnAuto=false; // page blanche ouverte toute seule pour un client sans note
 const CN_LAST='influ_cnotes_dernier';
-function cnNotesOf(k){
+const cnVide=n=>!(n.title||'').trim()&&!cnSans(n.content).trim();
+function cnNotesOf(k){ return cnToutes(k).filter(n=>k==='trash'||!cnVide(n)); } // une note effacée ne compte pas
+function cnToutes(k){
   return clientNotes.filter(n=>k==='trash'?!cnAlive(n):cnAlive(n)&&(k==='free'?!n.clientId:n.clientId===k))
     .sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
 }
@@ -9428,12 +9434,12 @@ function cnRenderHead(){
   document.getElementById('cnName').textContent=cnName(cnSelectedClient);
   document.getElementById('cnAddBtn').hidden=tr;
   document.getElementById('cnTrashBar').hidden=!n.trashedAt;
-  const l=cnNotesOf(cnSelectedClient); if(n===cnDraft) l.push(n);
+  const l=cnNotesOf(cnSelectedClient); if(!l.includes(n)) l.push(n);
   const tb=document.getElementById('cnTabs'); tb.hidden=l.length<2;
   tb.innerHTML=l.map(x=>`<button class="cn-tab${x===n||x.id===n.id?' on':''}" data-nid="${x.id}"${x.id===n.id?' aria-current="true"':''} onclick="cnOpen(${x.id})">${escapeHtml(x===cnDraft?'Nouvelle note':cnTitres(x).t.slice(0,34))}</button>`).join('');
   const act=tb.querySelector('.on'); if(act&&isMobileView()) tb.scrollLeft=Math.max(0,act.offsetLeft-60);
   const by=cnFirst(n.updatedBy||n.author);
-  document.getElementById('cnWho').innerHTML=`<b>👥 Partagée<i class="cn-lg"> avec l'équipe</i></b>`+(n===cnDraft?'':` <span>· ${n.updatedBy?'Modifiée':'Écrite'} ${by?'par '+escapeHtml(by)+' ':''}${escapeHtml(cnWhen(n.updatedAt||n.createdAt))}${n.updatedBy&&n.author&&n.author!==n.updatedBy&&cnFirst(n.author)?' · Créée par '+escapeHtml(cnFirst(n.author)):''}</span>`);
+  document.getElementById('cnWho').innerHTML=`<b>👥 Partagée<i class="cn-lg"> avec l'équipe</i></b>`+(n===cnDraft||cnVide(n)?'':` <span>· ${n.updatedBy?'Modifiée':'Écrite'} ${by?'par '+escapeHtml(by)+' ':''}${escapeHtml(cnWhen(n.updatedAt||n.createdAt))}${n.updatedBy&&n.author&&n.author!==n.updatedBy&&cnFirst(n.author)?' · Créée par '+escapeHtml(cnFirst(n.author)):''}</span>`);
 }
 function renderClientNotes(){
   if(cnSelectedClient===null) cnSelectedClient=cnDefault();
@@ -9446,8 +9452,9 @@ function selectCnoteClient(k,o){
   o=o||{}; cnSaveNow(); cnMenu(false); cnDraft=null;
   if(k==='trash'&&!cnNotesOf('trash').length) k=cnDefault();
   cnSelectedClient=k; if(k!=='trash') try{ localStorage.setItem(CN_LAST,JSON.stringify(k)); }catch(e){}
-  const l=cnNotesOf(k), n=l.find(x=>String(x.id)===String(o.id))||cnRecent(l);
-  if(n) cnOpen(n.id); else { cnBlank(true); if(!o.calme&&!isMobileView()){ const ed=document.getElementById('cnText'); ed.focus(); cnSetCaret(ed.firstElementChild,0); } }
+  const l=cnNotesOf(k), n=cnToutes(k).find(x=>String(x.id)===String(o.id))||cnRecent(l)||cnRecent(cnToutes(k));
+  if(n) cnOpen(n.id); else cnBlank(true);
+  if(!n||cnVide(n)){ if(!o.calme&&!isMobileView()){ const ed=document.getElementById('cnText'); ed.focus(); cnSetCaret(ed.firstElementChild,0); } }
   cnRenderSide();
 }
 function cnGoNote(id){ const n=cnGet(id); if(!n) return; selectCnoteClient(n.clientId||'free',{id}); if(isMobileView()) document.getElementById('cnMob').classList.add('open'); }
@@ -9501,6 +9508,33 @@ function cnTrash(){
   selectCnoteClient(cnSelectedClient,{calme:true});
 }
 function cnRestore(){ const n=cnGet(cnOpenId); if(!n) return; cnCommit(n.id,{trashedAt:null}); selectCnoteClient(n.clientId||'free',{id:n.id}); toast('Note remise ✓'); }
+
+// ╔══════════════════════════════════════════════════════════════
+// ║ NOUVELLE VERSION (30/12/2026) — le CRM prévient quand la page ouverte
+// ║ est plus ancienne que celle en ligne. Automatique : rien à changer à
+// ║ chaque mise en ligne (on compare la date du fichier).
+// ╚══════════════════════════════════════════════════════════════
+(function majCrm(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  let vu=0;
+  function verifier(){
+    if(Date.now()-vu<60000||document.getElementById('majBar')) return; vu=Date.now();
+    fetch(location.pathname+'?maj='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{
+      const la=Date.parse(r.headers.get('last-modified')||''), ici=Date.parse(document.lastModified);
+      if(r.ok&&la&&ici&&la-ici>2000) bandeau();
+    }).catch(()=>{});
+  }
+  function bandeau(){
+    const b=document.createElement('button'); b.id='majBar'; b.type='button';
+    b.innerHTML='<span>Nouvelle version du CRM</span><b>Actualiser</b>';
+    b.onclick=()=>{ b.disabled=true; b.innerHTML='<span>Actualisation…</span>'; try{ cnSaveNow(); }catch(e){}
+      // on laisse partir les derniers enregistrements, puis on recharge sans la mémoire du navigateur
+      setTimeout(()=>{ fetch(location.href.split('#')[0],{cache:'reload'}).catch(()=>{}).then(()=>location.reload()); },1800); };
+    document.body.appendChild(b);
+  }
+  setTimeout(verifier,5000); setInterval(verifier,5*60000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verifier(); });
+})();
 
 // ╔══════════════════════════════════════════════════════════════
 // ║ COMMERCE — Leads prospects (pipeline perso par profil)
