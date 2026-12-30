@@ -4670,6 +4670,7 @@ const NAV_PAGES={
 };
 // Le menu : 5 rubriques, 8 entrées. Une entrée ouvre sa première page autorisée ;
 // les pages sœurs s'affichent en onglets en haut du contenu.
+const PROD_TABS=['todo','agenda','trips','cnotes']; // onglets du haut communs aux 4 pages de Production
 const NAV_MENU=[
   {id:'pilotage',label:'Pilotage',entries:[
     {id:'home',label:'Accueil',icon:'🏠',pages:['home']},
@@ -4680,7 +4681,10 @@ const NAV_MENU=[
     // « Avis Google » retiré du menu le 28/11/2026 (demande de Niko) : page et données gardées, hors menu
   ]},
   {id:'production',label:'Production',entries:[
-    {id:'todo',label:'To-Do',icon:'✅',pages:['todo','agenda','trips','cnotes'],badge:'navTodoBadge'}
+    {id:'todo',label:'To-Do',icon:'✅',pages:['todo'],tabs:PROD_TABS,badge:'navTodoBadge'},
+    {id:'agenda',label:'Agenda équipe',icon:'📆',pages:['agenda'],tabs:PROD_TABS},
+    {id:'trips',label:'Déplacements',icon:'🚗',pages:['trips'],tabs:PROD_TABS},
+    {id:'cnotes',label:'Notes clients',icon:'📝',pages:['cnotes'],tabs:PROD_TABS}
   ]},
   {id:'commerce',label:'Commerce',entries:[
     {id:'prospection',label:'Prospection',icon:'🎯',pages:['prospection','leads']},
@@ -4701,7 +4705,7 @@ function entryLabel(e){const ps=entryPages(e);return ps.length===1&&e.pages.leng
 function entryIcon(e){const ps=entryPages(e);return ps.length===1&&e.pages.length>1?(NAV_PAGES[ps[0]]||{}).icon||e.icon:e.icon;}
 function renderPageTabs(name){
   const el=document.getElementById('pageTabs'); if(!el) return;
-  const ent=entryForPage(name); const pages=ent?entryPages(ent):[];
+  const ent=entryForPage(name); const pages=ent?(ent.tabs?ent.tabs.filter(pageAllowed):entryPages(ent)):[];
   if(!ent||pages.length<2||pages.indexOf(name)===-1){ el.innerHTML=''; el.hidden=true; return; }
   el.hidden=false;
   el.innerHTML=pages.map(p=>{
