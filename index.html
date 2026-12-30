@@ -3312,33 +3312,6 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- ARTICLES DE BLOG -->
 
 
-<!-- AGENDA COMMUN -->
-<div id="tab-agenda" class="tab-content">
-  <div class="page-header">
-    <div class="page-title">📆 <span>Agenda commun équipe</span></div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="btn-cancel" onclick="agendaPrev()">◀</button>
-      <span id="agendaWeekLabel" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:var(--cream);min-width:240px;text-align:center"></span>
-      <button class="btn-cancel" onclick="agendaNext()">▶</button>
-      <button class="btn-cancel" onclick="agendaGoToday()" id="agendaTodayBtn">Cette semaine</button>
-    </div>
-  </div>
-  <div class="agenda-view-toggle">
-    <button class="agenda-view-btn active" data-view="week" onclick="setAgendaView('week',this)">📅 Semaine</button>
-    <button class="agenda-view-btn" data-view="month" onclick="setAgendaView('month',this)">🗓 Mois</button>
-  </div>
-  <div class="agenda-stats-row" id="agendaStats"></div>
-  <div class="agenda-grid" id="agendaGrid"></div>
-  <div class="agenda-legend">
-    <span><span class="agenda-status ag-st-office">🏢 Bureau</span></span>
-    <span><span class="agenda-status ag-st-remote">🏠 Télétravail</span></span>
-    <span><span class="agenda-status ag-st-school">🎓 École</span></span>
-    <span><span class="agenda-status ag-st-off">🏖 Congé</span></span>
-    <span><span class="agenda-status ag-st-ext">📅 RDV ext.</span></span>
-    <span><span class="agenda-status ag-st-busy">⛔ Indispo</span></span>
-    <span style="margin-left:auto;font-style:italic">💡 Clic = cycle statut · clic-droit = supprimer</span>
-  </div>
-</div>
 
 <!-- DÉPLACEMENTS -->
 <div id="tab-trips" class="tab-content">
@@ -4645,7 +4618,7 @@ function clearClientFocus(){clientFocus=null;renderClients();}
 // ╚══════════════════════════════════════════════════════════════
 const ADMIN_TABS=['dashboard','clients','fins','prospection','pipeline','tasks','contacts','quotes','invoices'];
 const COMMERCE_TABS=['prospection','pipeline'];
-function pageAllowed(p){return isAdmin()||ADMIN_TABS.indexOf(p)===-1||(isSales()&&COMMERCE_TABS.indexOf(p)!==-1);}
+function pageAllowed(p){if(p==='agenda') return false; /* page retirée le 30/12/2026, données gardées */ return isAdmin()||ADMIN_TABS.indexOf(p)===-1||(isSales()&&COMMERCE_TABS.indexOf(p)!==-1);}
 // Toutes les pages (aucune n'est supprimée : « Tâches & Relances » reste en archive, hors menu)
 const NAV_PAGES={
   home:{icon:'🏠',label:'Accueil'},
@@ -4656,7 +4629,6 @@ const NAV_PAGES={
   services:{icon:'🛍️',label:'Services par client'},
   avis:{icon:'⭐',label:'Avis Google'},
   todo:{icon:'✅',label:'To-Do'},
-  agenda:{icon:'📆',label:'Agenda équipe'},
   trips:{icon:'🚗',label:'Déplacements',badge:'navTripBadge'},
   cnotes:{icon:'📝',label:'Notes clients'},
   prospection:{icon:'🎯',label:'Prospection'},
@@ -4670,7 +4642,7 @@ const NAV_PAGES={
 };
 // Le menu : 5 rubriques, 8 entrées. Une entrée ouvre sa première page autorisée ;
 // les pages sœurs s'affichent en onglets en haut du contenu.
-const PROD_TABS=['todo','agenda','trips','cnotes']; // onglets du haut communs aux 4 pages de Production
+const PROD_TABS=['todo','trips','cnotes']; // onglets du haut communs aux pages de Production
 const NAV_MENU=[
   {id:'pilotage',label:'Pilotage',entries:[
     {id:'home',label:'Accueil',icon:'🏠',pages:['home']},
@@ -4682,7 +4654,6 @@ const NAV_MENU=[
   ]},
   {id:'production',label:'Production',entries:[
     {id:'todo',label:'To-Do',icon:'✅',pages:['todo'],tabs:PROD_TABS,badge:'navTodoBadge'},
-    {id:'agenda',label:'Agenda équipe',icon:'📆',pages:['agenda'],tabs:PROD_TABS},
     {id:'trips',label:'Déplacements',icon:'🚗',pages:['trips'],tabs:PROD_TABS},
     {id:'cnotes',label:'Notes clients',icon:'📝',pages:['cnotes'],tabs:PROD_TABS}
   ]},
@@ -7937,7 +7908,7 @@ function resetAllData(){
 let homeWidgets = Storage.get('influ_home_widgets', null);
 if(!homeWidgets){
   // Set de départ
-  homeWidgets = ['shortcuts','kpi-tasks','my-todos','agenda-today','next-trips'];
+  homeWidgets = ['shortcuts','kpi-tasks','my-todos','next-trips'];
   Storage.set('influ_home_widgets', homeWidgets);
 }
 let homeNote = Storage.get('influ_home_note', '');
@@ -7990,17 +7961,6 @@ const WIDGET_CATALOG = {
       const col={urgent:'#e74c3c',high:'#f39c12',normal:'#ffd24a',low:'#3498db'}[t.prio||'normal'];
       return `<div class="hw-list-item"><span class="li-dot" style="background:${col}"></span><span class="li-txt">${escapeHtml(t.title||'')}</span><span class="li-meta">${due.txt}</span></div>`;
     }).join('');
-  }},
-  'agenda-today':{name:"Qui est là aujourd'hui",icon:'📆',desc:'Présence équipe du jour',render(){
-    // FIX timezone : utilise todayISO() — même clé de date que celle stockée par l'agenda
-    const tk=todayISO();
-    const rows=teamMembers.map(m=>{
-      const st=(agenda[m.id]||{})[tk];
-      const info=AGENDA_STATUS.find(s=>s.k===st);
-      const dotCol={office:'#2ecc71',remote:'#3498db',school:'#f1c40f',off:'#f39c12',ext:'#9b59b6',busy:'#e74c3c'}[st]||'rgba(255,255,255,.15)';
-      return `<div class="hw-list-item"><span class="li-dot" style="background:${dotCol}"></span><span class="li-txt">${escapeHtml(m.name)}</span><span class="li-meta">${info?info.short:'—'}</span></div>`;
-    }).join('');
-    return rows;
   }},
   'next-trips':{name:'Prochains déplacements',icon:'🚗',desc:'Missions terrain à venir',render(){
     const cur=currentMonthKey();
@@ -8068,8 +8028,10 @@ function saveHomeNote(v){
 
 function moveWidget(idx,dir){
   const ni=idx+dir;
-  if(ni<0||ni>=homeWidgets.length) return;
-  const tmp=homeWidgets[idx];homeWidgets[idx]=homeWidgets[ni];homeWidgets[ni]=tmp;
+  const vis=homeWidgets.filter(widgetIsAllowed); // positions à l'écran, sans les widgets masqués
+  if(ni<0||ni>=vis.length) return;
+  const ia=homeWidgets.indexOf(vis[idx]),ib=homeWidgets.indexOf(vis[ni]);
+  homeWidgets[ia]=vis[ni];homeWidgets[ib]=vis[idx];
   Storage.set('influ_home_widgets',homeWidgets);
   renderHome();
 }
@@ -11418,10 +11380,10 @@ function toast(msg){const el=document.getElementById('toast');el.textContent=msg
 // ╚══════════════════════════════════════════════════════════════
 // Les fenêtres rangées dans la page ordinateur passent au premier plan (sinon invisibles sur téléphone)
 document.querySelectorAll('.app .overlay').forEach(o=>document.body.appendChild(o));
-const M_NATIVE={home:1,menu:1,clients:1,fins:1,contacts:1,todo:1,agenda:1,trips:1,cnotes:1,prospection:1,leads:1};
+const M_NATIVE={home:1,menu:1,clients:1,fins:1,contacts:1,todo:1,trips:1,cnotes:1,prospection:1,leads:1};
 const M_GROUPS=[
   {k:'clients', pages:['clients','fins','contacts','services']},
-  {k:'todo',    pages:['todo','agenda','trips','cnotes']},
+  {k:'todo',    pages:['todo','trips','cnotes']},
   {k:'commerce',pages:['prospection','leads','pipeline','leadstats']}
 ];
 const M_SHORT={clients:'Clients',fins:'Fins de contrat',contacts:'Contacts',services:'Services',avis:'Avis',todo:'To-Do',agenda:'Agenda',trips:'Déplacements',cnotes:'Notes',prospection:'Prospection',leads:'Leads',pipeline:'Pipeline',leadstats:'Stats'};
@@ -11648,7 +11610,7 @@ function mScreenHome(){
   }
   const urgent=mUrgentMine().sort((a,b)=>(a.due||'').localeCompare(b.due||'')).slice(0,5);
   const teamPres=teamMembers.map(m=>{const st=(agenda[m.id]||{})[tk];return {m,info:AGENDA_STATUS.find(s=>s.k===st)};});
-  const sc=['clients','leads','prospection','agenda','trips','cnotes','dashboard','pipeline','contacts'].filter(mAllowed).slice(0,8);
+  const sc=['clients','leads','prospection','trips','cnotes','dashboard','pipeline','contacts'].filter(mAllowed).slice(0,8);
   const nextTrips=(typeof trips!=='undefined'?trips:[]).filter(t=>t.status==='confirmed'||t.status==='planned').slice(0,3);
   return `${kpis}
     <div class="m-card">
@@ -11659,10 +11621,6 @@ function mScreenHome(){
       <div class="m-card-title">⚡ Accès rapide</div>
       <div class="m-shortcuts">${sc.map(p=>`<button class="m-shortcut" onclick="mGoTab('${p}')"><span class="ic">${(NAV_PAGES[p]||{}).icon||''}</span><span class="lb">${mEsc(({trips:'Déplac.',fins:'Fins',prospection:'Prospects'})[p]||M_SHORT[p]||(NAV_PAGES[p]||{}).label||p)}</span></button>`).join('')}</div>
       <button class="m-btn ghost" onclick="mGoTab('menu')">☰ Toutes les pages</button>
-    </div>
-    <div class="m-card">
-      <div class="m-card-head"><div class="m-card-title">📆 Qui est là aujourd'hui</div><button class="m-link" onclick="mGoTab('agenda')">Agenda</button></div>
-      <div class="m-team">${teamPres.map(({m,info})=>`<div class="m-mate"><div class="av" style="background:${mAttr(m.color||'var(--teal)')}">${m.avatar?`<img src="${m.avatar}" alt="">`:mEsc(m.initials)}${presenceDot(m.id)}</div><div class="nm">${mEsc((m.name||'').split(' ')[0])}</div><div class="st">${info?mEsc(info.short):'—'}</div></div>`).join('')}</div>
     </div>
     ${nextTrips.length?`<div class="m-card"><div class="m-card-head"><div class="m-card-title">🚗 Prochains déplacements</div><button class="m-link" onclick="mGoTab('trips')">Tout voir</button></div>${nextTrips.map(t=>`<div class="m-row tap" onclick="editTrip(${mArg(t.id)})"><div class="nm">${mEsc(tripClientLabel(t))}<div class="nm-sub">${mEsc(t.dateLabel||'Date libre')}${t.city?' · 📍 '+mEsc(t.city):''}</div></div><span class="m-chev">›</span></div>`).join('')}</div>`:''}`;
 }
