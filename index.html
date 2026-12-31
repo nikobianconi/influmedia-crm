@@ -14050,5 +14050,137 @@ async function dvDown(id,type){
   try{ if(document.getElementById('sidebarNav').children.length) buildSidebar(); }catch(e){}
 })();
 </script>
+<style id="mouvement-css">
+/* ── MOUVEMENT (31/12/2026) : pastille du menu qui s'étire, entrée des pages, chiffres et graphiques ──
+   Rien ici ne touche aux données. « Réduire les animations » du téléphone est respecté. */
+@property --mv-t{syntax:'<length>';inherits:false;initial-value:0px}
+@property --mv-r{syntax:'<length>';inherits:false;initial-value:0px}
+@property --mv-b{syntax:'<length>';inherits:false;initial-value:0px}
+@property --mv-l{syntax:'<length>';inherits:false;initial-value:0px}
+#sidebarNav,#pageTabs{position:relative}
+.mv-pill{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .15s}
+.mv-pill.on{opacity:1}
+.mv-pill i{position:absolute;inset:0;display:block;clip-path:inset(var(--mv-t) var(--mv-r) var(--mv-b) var(--mv-l) round var(--mv-ray,14px));
+  transition:--mv-t var(--mv-dt,.2s) cubic-bezier(.3,.8,.3,1),--mv-b var(--mv-db,.2s) cubic-bezier(.3,.8,.3,1),--mv-l var(--mv-dl,.2s) cubic-bezier(.3,.8,.3,1),--mv-r var(--mv-dr,.2s) cubic-bezier(.3,.8,.3,1)}
+.mv-pill.net,.mv-pill.net i{transition:none!important}
+#sidebarNav .nav-btn,#pageTabs .page-tab,#mNav .m-tab{position:relative;z-index:1}
+html[data-skin="studio"][data-mv] #sidebarNav .nav-btn.active,html[data-skin="studio"][data-mv] #pageTabs .page-tab.active{background:transparent!important;box-shadow:none!important}
+#sidebarNav .mv-pill{filter:drop-shadow(0 8px 10px rgba(255,95,95,.28))}
+#sidebarNav .mv-pill i{background:#FF5F5F}
+#pageTabs .mv-pill{--mv-ray:999px}
+#pageTabs .mv-pill i{background:#0D1F24;--mv-ray:999px}
+html[data-theme="night"] #pageTabs .mv-pill i{background:#F4F2ED}
+#mNav .mv-pill i{background:rgba(255,255,255,.1);--mv-ray:18px}
+@media (prefers-reduced-motion:reduce){.mv-pill i,.mv-pill{transition:none!important}}
+@media print{.mv-pill{display:none}}
+</style>
+<script>
+// ╔══════════════════════════════════════════════════════════════
+// ║ MOUVEMENT — animations du CRM (31/12/2026)
+// ║ 1 pastille du menu et des onglets qui s'étire d'une page à l'autre
+// ║ 2 les blocs d'une page arrivent l'un après l'autre (très court)
+// ║ 3 chiffres qui montent et 4 graphiques qui se dessinent :
+// ║   une seule fois par page après l'ouverture, puis tout est immédiat
+// ╚══════════════════════════════════════════════════════════════
+(function mouvement(){
+  const RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const calme=()=>RM.matches||document.hidden||!Element.prototype.animate;
+  const D=document, EASE='cubic-bezier(.2,.8,.2,1)';
+  const essai=f=>{ try{ return f(); }catch(e){ console.warn('mouvement',e); } };
+
+  // ── 1 · la pastille : le bord d'attaque part vite, l'autre le rattrape ──
+  const etat={};
+  function poser(cle,host,act,opt){
+    if(!host) return; opt=opt||{};
+    let p=host.querySelector(':scope>.mv-pill'); const neuf=!p;
+    if(neuf){ p=D.createElement('span'); p.className='mv-pill net'; p.setAttribute('aria-hidden','true'); p.appendChild(D.createElement('i')); host.insertBefore(p,host.firstChild); }
+    const i=p.firstChild;
+    if(!act||!act.offsetWidth||act.closest('.nav-group.collapsed')){ p.classList.remove('on'); etat[cle]=null; return; }
+    const W=Math.max(host.clientWidth,host.scrollWidth), H=Math.max(host.clientHeight,act.offsetTop+act.offsetHeight);
+    const m=opt.marge||0, n={t:act.offsetTop+m,l:act.offsetLeft+m,b:H-act.offsetTop-act.offsetHeight+m,r:W-act.offsetLeft-act.offsetWidth+m,H,W,sig:opt.sig||''};
+    const a=etat[cle], ecrire=x=>{ i.style.setProperty('--mv-t',x.t+'px'); i.style.setProperty('--mv-l',x.l+'px'); i.style.setProperty('--mv-b',(x.b+(H-x.H))+'px'); i.style.setProperty('--mv-r',(x.r+(W-x.W))+'px'); };
+    p.style.width=W+'px'; p.style.height=H+'px';
+    if(!a||a.sig!==n.sig||opt.net||RM.matches){ p.classList.add('net'); ecrire(n); void i.offsetWidth; }
+    else{
+      if(neuf||a.H!==H||a.W!==W){ p.classList.add('net'); ecrire(a); void i.offsetWidth; }
+      p.classList.remove('net');
+      const bas=n.t>a.t, dr=n.l>a.l, vite='.24s', lent='.4s';
+      i.style.setProperty('--mv-db',bas?vite:lent); i.style.setProperty('--mv-dt',bas?lent:vite);
+      i.style.setProperty('--mv-dr',dr?vite:lent); i.style.setProperty('--mv-dl',dr?lent:vite);
+      ecrire(n);
+    }
+    p.classList.add('on'); etat[cle]=n;
+  }
+  const nav=D.getElementById('sidebarNav'), tabs=D.getElementById('pageTabs'), mnav=D.getElementById('mNav');
+  const menu=net=>essai(()=>poser('menu',nav,nav&&nav.querySelector('.nav-btn.active'),{net}));
+  const onglets=()=>essai(()=>{
+    if(!tabs||tabs.hidden){ etat.onglets=null; return; }
+    const act=tabs.querySelector('.page-tab.active'), sig=[...tabs.querySelectorAll('.page-tab')].map(b=>b.getAttribute('onclick')).join('|'), a=etat.onglets, x=a&&act&&a.l!==act.offsetLeft&&a.sig===sig;
+    poser('onglets',tabs,act,{sig});
+    if(x&&!calme()) act.querySelectorAll('span').forEach(s=>s.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'}));
+  });
+  const bas=()=>essai(()=>{ if(mnav&&mnav.offsetWidth) poser('bas',mnav,mnav.querySelector('.m-tab.active'),{marge:4}); });
+  let suivi=0;
+  function suivre(){ const fin=performance.now()+380; cancelAnimationFrame(suivi); (function f(){ menu(true); if(performance.now()<fin) suivi=requestAnimationFrame(f); })(); }
+  const mien=n=>!!(n.classList&&n.classList.contains('mv-pill'));
+  if(nav) new MutationObserver(l=>{ l=l.filter(m=>m.type==='attributes'?!mien(m.target):[...m.addedNodes,...m.removedNodes].some(n=>!mien(n))); if(!l.length) return; l.some(m=>m.type==='attributes'&&m.target.classList.contains('nav-group'))?suivre():menu(); }).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  if(tabs) new MutationObserver(l=>{ if(l.some(m=>[...m.addedNodes].some(n=>!mien(n))||m.type==='attributes')) onglets(); }).observe(tabs,{childList:true,attributes:true,attributeFilter:['hidden']});
+  if(mnav) new MutationObserver(l=>{ if(l.some(m=>[...m.addedNodes].some(n=>!mien(n)))) bas(); }).observe(mnav,{childList:true});
+  if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ menu(true); etat.onglets=null; onglets(); etat.bas=null; bas(); }); [nav,tabs,mnav].forEach(e=>e&&ro.observe(e)); }
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(()=>{ menu(true); etat.onglets=null; onglets(); etat.bas=null; bas(); });
+  D.documentElement.setAttribute('data-mv','1');
+
+  // ── 2 · les blocs arrivent l'un après l'autre ──
+  const GRILLES='.kpi-grid,.home-grid,.dash-grid,.stats-hero,.m-kpis';
+  function blocs(root){
+    const out=[]; [...root.children].forEach(e=>{ if(!e.offsetWidth||/^(STYLE|SCRIPT)$/.test(e.tagName)) return; if(e.matches(GRILLES)) out.push(...[...e.children].filter(x=>x.offsetWidth)); else out.push(e); });
+    return out.slice(0,12);
+  }
+  function entrer(root){
+    if(!root||calme()) return;
+    blocs(root).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:240,delay:i*28,easing:EASE,fill:'backwards'}));
+  }
+
+  // ── 3 · les chiffres montent jusqu'à leur valeur exacte ──
+  function compter(el){
+    if(el.childNodes.length!==1||el.firstChild.nodeType!==3) return;
+    const n=el.firstChild, fin=n.data, m=fin.match(/^(\D*?)(\d[\d\s\u00a0\u202f]*)(\D*)$/); if(!m) return;
+    const val=parseInt(m[2].replace(/\D/g,''),10); if(!(val>1)) return;
+    const queue=m[2].match(/[\s\u00a0\u202f]*$/)[0]+m[3], t0=performance.now(), d=750; let vu=fin;
+    (function pas(t){
+      if(!el.isConnected||el.firstChild!==n||n.data!==vu) return;
+      const k=Math.min(1,Math.max(0,(t-t0)/d));
+      n.data=vu=k<1?m[1]+Math.round(val*(1-Math.pow(1-k,4))).toLocaleString('fr-FR')+queue:fin;
+      if(k<1) requestAnimationFrame(pas);
+    })(t0);
+    // filet : quoi qu'il arrive, la vraie valeur est affichée au bout d'une seconde
+    setTimeout(()=>{ if(el.isConnected&&el.firstChild===n&&n.data===vu) n.data=vu=fin; },1000);
+  }
+  // ── 4 · les graphiques se dessinent ──
+  function dessiner(root){
+    root.querySelectorAll('.ca-bar-fill,.level-bar-fill').forEach((e,i)=>e.animate([{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'scaleX(1)',transformOrigin:'0 50%'}],{duration:620,delay:120+i*45,easing:EASE,fill:'backwards'}));
+    root.querySelectorAll('.mini-bar,.stat-bar').forEach((e,i)=>e.animate([{clipPath:'inset(100% -30px 0 -30px)'},{clipPath:'inset(-34px -30px 0 -30px)'}],{duration:560,delay:140+i*45,easing:EASE,fill:'backwards'}));
+  }
+  const vues={};
+  function premiere(cle,root){
+    if(!root||vues[cle]) return; vues[cle]=1;
+    if(calme()) return;
+    root.querySelectorAll('.kpi-val,.hw-kpi-val,.m-kpi-val,.stat-hero-card .value').forEach(e=>{ if(e.offsetWidth) essai(()=>compter(e)); });
+    essai(()=>dessiner(root));
+  }
+
+  // ── Les pages, sur ordinateur puis sur téléphone ──
+  const verrou=D.getElementById('lockScreen'), ferme=()=>!!verrou&&!verrou.classList.contains('hidden')&&verrou.offsetWidth>0;
+  const actif=()=>D.querySelector('.tab-content.active');
+  const mob=()=>typeof isMobileView==='function'&&isMobileView()&&!D.body.classList.contains('m-desk');
+  const ici=()=>mob()?['m:'+mCurrentTab,D.getElementById('mScreen')]:[(actif()||{}).id||'',actif()];
+  let la='';
+  function arrive(){ essai(()=>{ if(ferme()) return; const [cle,root]=ici(); if(!root||cle===la) return; la=cle; entrer(root); premiere(cle,root); }); }
+  const _show=showTab; showTab=function(n,b){ const r=_show(n,b); if(!mob()) arrive(); return r; };
+  if(typeof mGoTab==='function'){ const _go=mGoTab; mGoTab=function(k,o){ const r=_go(k,o); arrive(); return r; }; }
+  if(verrou) new MutationObserver(()=>{ if(!ferme()) setTimeout(arrive,30); else la=''; }).observe(verrou,{attributes:true,attributeFilter:['class','style']});
+  menu(true); onglets(); bas(); setTimeout(arrive,60);
+})();
+</script>
 </body>
 </html>
