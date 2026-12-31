@@ -2706,6 +2706,10 @@ select.cn-midh option{font-size:14px;font-weight:500;color:#0D1F24;background:#f
 #dvForm .fg[hidden]{display:none}
 @media(max-width:760px){#dvList .clo-row .clo-main{flex:1 1 100%}#dvList .clo-row{justify-content:space-between}#dvList .clo-n{white-space:normal}}
 .dv-files{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}.dv-files .ux-btn{min-height:46px;justify-content:center;text-align:center}
+.dv-rem{display:flex;align-items:center;gap:8px;flex:1 0 100%;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--cream)}.dv-rem[hidden],.dv-h[hidden]{display:none}
+.dv-rem>span:first-child{margin-right:auto}.dv-rem input{width:104px!important;flex:none;text-align:right}.dv-rem .clo-seg button{min-width:44px;min-height:38px;font-size:15px}
+.dv-h{flex:1 0 100%;font-size:13px;line-height:1.45;color:var(--muted);margin:0 0 8px;text-align:right}.dv-h b{color:var(--cream)}.dv-h.ko{color:var(--red)}
+@media(max-width:760px){.dv-rem .clo-seg button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -13710,7 +13714,7 @@ const dvPlus=(iso,n)=>{ const x=new Date(iso+'T12:00:00'); x.setDate(x.getDate()
 const dvEur=d=>[(d.offers||[]).length?cloEur(cloMonth(d))+' HT par mois':'',(d.once||[]).length?cloEur(dvOnce(d))+' HT une fois':''].filter(Boolean).join(' + ')||'—';
 // Ce que verra le client. Mêmes noms courts que dans le service Cloudflare.
 function dvData(d){
-  const f=todayISO(), L=a=>(a||[]).map(o=>({n:o.name,x:+o.price||0,r:+o.ref||0,d:(o.desc!=null?o.desc:'')}));
+  const f=todayISO(), L=a=>(a||[]).map(o=>({n:o.name,x:+o.price||0,r:Math.max(+o.ref||0,+o.norm||0),d:(o.desc!=null?o.desc:'')}));
   return {k:d.num||'',f,v:dvPlus(f,+d.days||30),e:d.company,a:[d.address,d.city].filter(Boolean).join(', '),s:d.siret||'',c:d.contact||'',w:cloWho(d.owner),p:cloTel((cloCfg.tels||{})[d.owner]),x:d.msg||'',b:d.start||'',t:(d.offers||[]).length&&d.duration!=null?+d.duration:null,m:L(d.offers),u:L(d.once)};
 }
 const dvSig=d=>{ const x=dvData(d); delete x.f; delete x.v; x.j=+d.days||30; return JSON.stringify(x); };
@@ -13789,7 +13793,7 @@ function dvOpen(id){ if(!dvCan(dvGet(id))) return; dvOpenId=id; dvDraw(); docume
 function dvDraw(){
   const d=dvGet(dvOpenId), el=document.getElementById('dvDeal'); if(!dvCan(d)||d.trashedAt){ closeModal('dvOverlay'); return; }
   const s=dvStage(d), l=dvLabel(d), id=d.id, y=el.scrollTop, T=(t,n)=>`<div>${t} HT<b>${cloEur(n)}</b></div><div>${t} TTC<b>${cloEur(n*1.2)}</b></div>`;
-  const li=o=>`<li><b>${cloE(o.name)}</b> : ${+o.price<+o.ref?'<s>'+cloEur(o.ref)+'</s> ':''}${cloEur(o.price)} HT${o.desc?'<br><span>'+cloE(o.desc)+'</span>':''}</li>`;
+  const li=o=>`<li><b>${cloE(o.name)}</b> : ${+o.price<Math.max(+o.ref||0,+o.norm||0)?'<s>'+cloEur(Math.max(+o.ref||0,+o.norm||0))+'</s> ':''}${cloEur(o.price)} HT${o.desc?'<br><span>'+cloE(o.desc)+'</span>':''}</li>`;
   el.innerHTML=`<div class="clo-top"><div style="min-width:0"><h2 style="overflow-wrap:anywhere">${cloE(d.company)}</h2><span class="clo-st ${l[1]}">${cloE(l[0])}</span> <span class="clo-s">${d.num?'Devis n° '+cloE(d.num)+' · ':''}Suivi par ${cloE(cloWho(d.owner))}</span></div><button class="clo-x" aria-label="Fermer" onclick="closeModal('dvOverlay')">✕</button></div>
   ${s==='refuse'?`<div class="clo-warn">Devis refusé${d.why?' : '+cloE(d.why):''}. <button class="ux-btn" onclick="dvCommit('${id}',{refusedAt:'',why:''},cloH('Devis repris'))">Reprendre</button></div>`:''}
   ${cloNeedOk(d)&&s!=='accord'?`<div class="clo-warn"><b>Tarif sous la référence.</b> ${cloLow(d).map(o=>cloE(o.name)+' à '+cloEur(o.price)+' au lieu de '+cloEur(o.ref)).join(', ')}. ${isAdmin()?`<br><button class="ux-btn ux-main" style="margin-top:8px" onclick="dvOkPrice('${id}')">Accepter ce tarif</button>`:'La direction doit donner son accord avant l’envoi.'}</div>`:''}
@@ -13875,7 +13879,13 @@ function dvView(id){
 }
 
 // ── Formulaire ── mêmes champs que le Closing : la recherche d'entreprise est la même
-function dvLine(o){ return `<div class="dv-line" data-id="${cloE(o&&o.id||uxId('u'))}"><div class="dv-l1"><input class="clo-in dv-n" aria-label="Prestation ponctuelle" placeholder="Ex. Shooting photo" maxlength="80" value="${cloE(o&&o.name)}"><input class="clo-in dv-p" type="number" min="0" step="1" inputmode="decimal" aria-label="Prix HT" placeholder="Prix HT" value="${o?cloE(o.price):''}" oninput="dvCalc()"><button type="button" class="clo-x" aria-label="Retirer cette ligne" onclick="this.closest('.dv-line').remove();dvCalc()">✕</button></div><textarea class="clo-in dv-d" rows="2" maxlength="600" aria-label="Contenu de la prestation" placeholder="Ce que comprend la prestation">${cloE(o&&o.desc)}</textarea></div>`; }
+// Remise comme dans Pennylane : prix normal, puis remise en % ou en €. Le prix final se calcule tout seul.
+// Enregistré : price = prix final, ref (ou norm) = prix normal barré, rem = la remise telle qu'elle a été tapée.
+function dvRemLit(o){ const n=Math.max(+(o&&o.ref)||0,+(o&&o.norm)||0), p=+(o&&o.price)||0; if(!o||n<=p) return {norm:o?o.price:'',v:'',u:'%'}; return o.rem?{norm:n,v:o.rem.v,u:o.rem.u}:{norm:n,v:Math.round((n-p)*100)/100,u:'€'}; }
+const dvRemBox=(r,cache)=>`<div class="dv-rem" ${cache?'hidden':''}><span>Remise</span><input class="clo-in dv-r" type="number" min="0" step="1" inputmode="decimal" aria-label="Remise" placeholder="0" value="${cloE(r.v)}" oninput="dvCalc()"><span class="clo-seg">${['%','€'].map(u=>`<button type="button" class="${r.u===u?'on':''}" aria-pressed="${r.u===u}" data-u="${u}" onclick="dvRemU(this)">${u}</button>`).join('')}</span></div><div class="dv-h" hidden></div>`;
+function dvRemU(b){ b.parentNode.querySelectorAll('button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); dvCalc(); }
+function dvVal(l){ const norm=Math.max(0,+l.querySelector('.clo-p,.dv-p').value||0), v=Math.max(0,+l.querySelector('.dv-r').value||0), u=l.querySelector('.dv-rem .on').dataset.u, off=Math.round((u==='%'?norm*v/100:v)*100)/100; return {norm,v,u,trop:off>norm,price:Math.max(0,Math.round((norm-off)*100)/100)}; }
+function dvLine(o){ const r=dvRemLit(o); return `<div class="dv-line" data-id="${cloE(o&&o.id||uxId('u'))}"><div class="dv-l1"><input class="clo-in dv-n" aria-label="Prestation ponctuelle" placeholder="Ex. Shooting photo" maxlength="80" value="${cloE(o&&o.name)}"><input class="clo-in dv-p" type="number" min="0" step="1" inputmode="decimal" aria-label="Prix HT" placeholder="Prix HT" value="${cloE(r.norm)}" oninput="dvCalc()"><button type="button" class="clo-x" aria-label="Retirer cette ligne" onclick="this.closest('.dv-line').remove();dvCalc()">✕</button></div>${dvRemBox(r)}<textarea class="clo-in dv-d" rows="2" maxlength="600" aria-label="Contenu de la prestation" placeholder="Ce que comprend la prestation">${cloE(o&&o.desc)}</textarea></div>`; }
 function dvEdit(id){
   const d=id?dvGet(id):null; if(id&&!dvCan(d)) return; if(d&&d.accordAt){ toast('Le client a donné son accord : duplique le devis pour le changer'); return; } dvEditId=id; cloSrc=d?d.src||null:null;
   document.getElementById('cloForm').innerHTML=''; // mêmes identifiants de champs : un seul formulaire à la fois
@@ -13887,7 +13897,7 @@ function dvEdit(id){
   ${d||!(S.L.length+S.P.length)?'':`<div class="fg"><label for="clo_src">Partir d’un contact déjà dans le CRM</label><select id="clo_src" onchange="cloFill(this.value)"><option value="">Non, nouveau contact</option>${og('Leads',S.L)}${og('Prospection',S.P)}</select></div>`}
   <div class="fg-row">${I('company','Entreprise ou nom du client *','Nom de l’entreprise')}${I('contact','Contact','Prénom Nom')}</div>
   <div class="fg-row">${I('phone','Téléphone','06 …','type="tel"')}${I('email','Mail','contact@…','type="email"')}</div>
-  <div class="fg"><label>Chaque mois, prix HT</label>${cat.map(c=>{const o=own.find(x=>x.id===c.id);return `<div class="clo-offer" data-id="${cloE(c.id)}"><label><input type="checkbox" ${o?'checked':''} onchange="dvCalc()">${cloE(c.name)}</label><input class="clo-in clo-p" type="number" min="0" step="1" aria-label="Prix ${cloE(c.name)}" value="${o?o.price:c.price}" data-ref="${o?o.ref:c.price}" oninput="dvCalc()"> €<textarea class="clo-in clo-ds" rows="2" maxlength="600" aria-label="Contenu de ${cloE(c.name)}" placeholder="Ce que comprend l’offre. Ex. 8 posts et 4 réels par mois" ${o?'':'hidden'}>${cloE(o?cloDesc(o):c.desc||'')}</textarea></div>`;}).join('')}</div>
+  <div class="fg"><label>Chaque mois, prix HT</label>${cat.map(c=>{const o=own.find(x=>x.id===c.id), r=o&&(o.rem||+o.norm>0)?dvRemLit(o):{norm:o?o.price:c.price,v:'',u:'%'};return `<div class="clo-offer" data-id="${cloE(c.id)}"><label><input type="checkbox" ${o?'checked':''} onchange="dvCalc()">${cloE(c.name)}</label><input class="clo-in clo-p" type="number" min="0" step="1" aria-label="Prix ${cloE(c.name)}" value="${cloE(r.norm)}" data-ref="${o?o.ref:c.price}" oninput="dvCalc()"> €<textarea class="clo-in clo-ds" rows="2" maxlength="600" aria-label="Contenu de ${cloE(c.name)}" placeholder="Ce que comprend l’offre. Ex. 8 posts et 4 réels par mois" ${o?'':'hidden'}>${cloE(o?cloDesc(o):c.desc||'')}</textarea>${dvRemBox(r,!o)}</div>`;}).join('')}</div>
   <div class="fg"><label>Une seule fois, prix HT</label><div id="dvLines">${((d&&d.once)||[]).map(dvLine).join('')}</div><button type="button" class="ux-btn" style="min-height:44px" onclick="document.getElementById('dvLines').insertAdjacentHTML('beforeend',dvLine());document.querySelector('#dvLines .dv-line:last-child .dv-n').focus()">＋ Ajouter une prestation ponctuelle</button></div>
   <div id="cloHint"></div><div class="clo-tot" id="cloTot"></div>
   <div class="fg-row"><div class="fg" id="dvDur"><label for="clo_duration">Engagement</label><select id="clo_duration">${[['0','Sans engagement'],['3','3 mois, puis mois par mois'],['6','6 mois, puis mois par mois'],['12','12 mois, puis mois par mois']].map(o=>`<option value="${o[0]}" ${(d&&d.duration!=null?String(d.duration):'3')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>${I('start','Démarrage souhaité (facultatif)','','type="date"')}</div>
@@ -13904,11 +13914,13 @@ function dvEdit(id){
 }
 function dvRead(){
   const old=((dvEditId&&dvGet(dvEditId)||{}).offers)||[];
-  return {offers:[...document.querySelectorAll('#dvForm .clo-offer')].filter(r=>r.querySelector('[type=checkbox]').checked).map(r=>{ const id=r.dataset.id, p=r.querySelector('.clo-p'), c=cloCat(id), o=old.find(x=>x.id===id)||{}; return {id,name:(c||o).name,price:Math.max(0,+p.value||0),ref:+p.dataset.ref||0,acc:(c?c.acc:o.acc)||'',desc:r.querySelector('.clo-ds').value.trim()}; }),
-    once:[...document.querySelectorAll('#dvForm .dv-line')].map(r=>({id:r.dataset.id,name:r.querySelector('.dv-n').value.trim(),price:Math.max(0,+r.querySelector('.dv-p').value||0),desc:r.querySelector('.dv-d').value.trim(),brut:r.querySelector('.dv-p').value})).filter(o=>o.name||o.brut||o.desc)};
+  return {offers:[...document.querySelectorAll('#dvForm .clo-offer')].filter(r=>r.querySelector('[type=checkbox]').checked).map(r=>{ const id=r.dataset.id, p=r.querySelector('.clo-p'), c=cloCat(id), o=old.find(x=>x.id===id)||{}, z=dvVal(r); return {id,name:(c||o).name,price:z.price,ref:+p.dataset.ref||0,...(z.v?{norm:z.norm,rem:{v:z.v,u:z.u}}:{}),acc:(c?c.acc:o.acc)||'',desc:r.querySelector('.clo-ds').value.trim()}; }),
+    once:[...document.querySelectorAll('#dvForm .dv-line')].map(r=>[r,dvVal(r)]).map(([r,z])=>({id:r.dataset.id,name:r.querySelector('.dv-n').value.trim(),price:z.price,...(z.v?{ref:z.norm,rem:{v:z.v,u:z.u}}:{}),desc:r.querySelector('.dv-d').value.trim(),brut:r.querySelector('.dv-p').value})).filter(o=>o.name||o.brut||o.desc)};
 }
 function dvCalc(){
-  document.querySelectorAll('#dvForm .clo-offer').forEach(r=>{ r.querySelector('.clo-ds').hidden=!r.querySelector('[type=checkbox]').checked; });
+  document.querySelectorAll('#dvForm .clo-offer').forEach(r=>{ r.querySelector('.clo-ds').hidden=r.querySelector('.dv-rem').hidden=!r.querySelector('[type=checkbox]').checked; });
+  document.querySelectorAll('#dvForm .clo-offer,#dvForm .dv-line').forEach(l=>{ const h=l.querySelector('.dv-h'), z=dvVal(l), P=l.querySelector('.clo-p'), on=P?l.querySelector('[type=checkbox]').checked:true, r=Math.max(z.v?z.norm:0,P?+P.dataset.ref||0:0);
+    h.classList.toggle('ko',on&&z.trop); h.innerHTML=!on?'':z.trop?'La remise dépasse le prix.':r>z.price&&z.norm?`Le client paie <b>${cloEur(z.price)}</b> HT au lieu de ${cloEur(r)}, affiché barré`:''; h.hidden=!h.innerHTML; });
   const {offers:o,once:u}=dvRead(), m=cloMonth({offers:o}), n=dvOnce({once:u}), low=cloLow({offers:o});
   document.getElementById('dvDur').hidden=!o.length;
   document.getElementById('cloTot').innerHTML=(o.length||!u.length?`<div>Par mois HT<b>${cloEur(m)}</b></div><div>Par mois TTC<b>${cloEur(m*1.2)}</b></div>`:'')+(u.length?`<div>Une fois HT<b>${cloEur(n)}</b></div><div>Une fois TTC<b>${cloEur(n*1.2)}</b></div>`:'');
@@ -13919,6 +13931,7 @@ function dvSave(){
   if(!g('company')) return F('company','Indique le nom du client');
   if(g('siret')&&!cloSiretOk(g('siret'))) return F('siret','Ce SIRET n’est pas valable');
   if(/\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){4,7}(?:\s?[A-Z0-9]{1,3})?\b/i.test(g('notes')+' | '+g('msg'))) return toast('Retire l’IBAN : il ne doit jamais être stocké ici');
+  if([...document.querySelectorAll('#dvForm .clo-offer,#dvForm .dv-line')].some(l=>{ const c=l.querySelector('[type=checkbox]'); return (!c||c.checked)&&dvVal(l).trop; })) return toast('Une remise dépasse le prix');
   const L=dvRead(); if(!L.offers.length&&!L.once.length) return toast('Coche une prestation ou ajoute une ligne ponctuelle');
   if(L.once.some(o=>!o.name||o.brut==='')) return toast('Chaque ligne ponctuelle a besoin d’un nom et d’un prix'); L.once.forEach(o=>delete o.brut);
   const old=dvEditId?dvGet(dvEditId):null; if(old&&(!dvCan(old)||old.accordAt)) return closeModal('dvEditOverlay');
