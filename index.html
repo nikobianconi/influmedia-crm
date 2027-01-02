@@ -592,6 +592,8 @@ html[data-skin="studio"][data-theme="day"] .year-switch button.on{background:var
 .home-date{font-size:13px;color:var(--muted);margin-top:3px;text-transform:capitalize}
 .home-add-btn{background:var(--coral);color:white;border:none;border-radius:10px;padding:11px 18px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;white-space:nowrap}
 .home-add-btn:hover{background:var(--coral-dark);transform:translateY(-1px)}
+.hw.hw-loup{grid-row:span 2;padding:10px!important}.hw.hw-loup .hw-head{position:absolute;right:14px;top:-4px;z-index:3;margin:0}.hw.hw-loup .hw-ic,.hw.hw-loup .hw-title{display:none}
+.loup-place{min-height:372px}
 .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .hw{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:16px;position:relative;display:flex;flex-direction:column}
 .hw.wide{grid-column:span 2}
@@ -8147,7 +8149,7 @@ function renderHome(){
   }
   grid.innerHTML=active.map((type,idx)=>{
     const w=WIDGET_CATALOG[type];
-    return `<div class="hw ${w.wide?'wide':''}">
+    return `<div class="hw ${w.wide?'wide':''}${type==='loup'?' hw-loup':''}">
       <div class="hw-head">
         <span class="hw-ic">${w.icon}</span>
         <span class="hw-title">${escapeHtml(w.name)}</span>
@@ -11754,6 +11756,7 @@ function mScreenHome(){
       <div class="m-shortcuts">${sc.map(p=>`<button class="m-shortcut" onclick="mGoTab('${p}')"><span class="ic">${(NAV_PAGES[p]||{}).icon||''}</span><span class="lb">${mEsc(({trips:'Déplac.',fins:'Fins',prospection:'Prospects'})[p]||M_SHORT[p]||(NAV_PAGES[p]||{}).label||p)}</span></button>`).join('')}</div>
       <button class="m-btn ghost" onclick="mGoTab('menu')">☰ Toutes les pages</button>
     </div>
+    ${homeWidgets.includes('loup')?'<div class="m-card" style="padding:8px"><div class="loup-place"></div></div>':''}
     ${nextTrips.length?`<div class="m-card"><div class="m-card-head"><div class="m-card-title">🚗 Prochains déplacements</div><button class="m-link" onclick="mGoTab('trips')">Tout voir</button></div>${nextTrips.map(t=>`<div class="m-row tap" onclick="editTrip(${mArg(t.id)})"><div class="nm">${mEsc(tripClientLabel(t))}<div class="nm-sub">${mEsc(t.dateLabel||'Date libre')}${t.city?' · 📍 '+mEsc(t.city):''}</div></div><span class="m-chev">›</span></div>`).join('')}</div>`:''}`;
 }
 function mDateFr(iso){ if(!iso) return ''; const p=String(iso).slice(0,10).split('-'); return p.length===3?p[2]+'/'+p[1]:iso; }
@@ -14457,6 +14460,53 @@ html[data-theme="night"] #pageTabs .mv-pill i{background:#F4F2ED}
   setInterval(()=>{ if(!document.hidden){ charge(); if(!pas&&!force) maj(); } relance(); },6e4*5); setInterval(relance,2000);
   window.HBM={apercu(o){ force=o||null; pas=0; maj(); relance(); }};
   place(); maj(); charge();
+})();
+</script>
+<script>
+// ╔══════════════════════════════════════════════════════════════
+// ║ LE LOUP (02/01/2027) — un seul pour toute l'équipe
+// ║ Une tâche terminée = une croquette. Un lead passé en « Signé » = un steak.
+// ║ Le stock est calculé depuis les vraies tâches et les vrais leads, moins ce
+// ║ qu'il a déjà mangé : rien à régler, et personne ne peut en gagner deux fois.
+// ╚══════════════════════════════════════════════════════════════
+(function(){
+  const CLE='influ_loup', VU='influ_loup_vu';
+  if(SYNC_KEYS.indexOf(CLE)===-1) SYNC_KEYS.push(CLE);
+  let doc=Storage.get(CLE,null), host=null, loup=null, charge=false;
+  const bon=d=>d&&typeof d==='object'&&d.t>0&&d.depuis;
+  const propre=d=>{ const n=(v,x)=>Number.isFinite(+v)?+v:x; return {nom:String(d.nom||'Wolf').slice(0,14),ventre:n(d.ventre,60),joie:n(d.joie,60),energie:n(d.energie,80),t:Math.min(n(d.t,Date.now()),Date.now()),mc:n(d.mc,0),ms:n(d.ms,0),s0:n(d.s0,0),depuis:String(d.depuis),par:String(d.par||'').slice(0,20),quoi:String(d.quoi||'')}; };
+  const signes=j=>leads.filter(l=>l.status==='signe'&&String(l.signDate||'')>=j).length;
+  const gagne=()=>{ const d=doc.depuis, j=d.slice(0,10); return {c:todos.filter(t=>t.completedAt&&String(t.completedAt)>d&&todoState(t)==='done').length, s:Math.max(0,signes(j)-(+doc.s0||0))}; };
+  const api={ lit:()=>propre(doc), moi:()=>String(currentUser.name||'').split(' ')[0]||'Toi',
+    ecrit:d=>{ doc=propre(d); Storage.set(CLE,doc); },
+    stock:()=>{ const g=gagne(); return {croq:Math.max(0,5+g.c-doc.mc), steak:Math.max(0,1+g.s-doc.ms)}; } };
+  // Première fois : le loup arrive sur l'accueil de toute l'équipe
+  function naissance(){
+    if(bon(doc)||!Cloud.enabled||!Cloud._pullConfirmed||Cloud.status!=='synced') return;
+    const d=Storage.get(CLE,null); if(bon(d)){ doc=propre(d); return; }
+    doc={nom:'Wolf',ventre:55,joie:60,energie:80,t:Date.now(),mc:0,ms:0,s0:signes(todayISO()),depuis:new Date().toISOString(),par:'',quoi:''}; Storage.set(CLE,doc);
+    if(!homeWidgets.includes('loup')){ homeWidgets.push('loup'); Storage.set('influ_home_widgets',homeWidgets); if(activeTabName()==='home') renderHome(); try{ if(document.querySelector('.m-shortcuts')) renderMobile(true); }catch(e){} }
+  }
+  function pose(){
+    if(!bon(doc)) return;
+    const p=[...document.querySelectorAll('.loup-place')].find(x=>x.offsetParent!==null); if(!p) return;
+    if(!host){ host=document.createElement('div'); }
+    if(host.parentNode!==p){ p.appendChild(host); if(loup) loup.demarre(); }
+    if(loup){ nouveautes(); return; }
+    if(window.LoupCRM){ loup=window.LoupCRM(host,api); setTimeout(nouveautes,2600); window.loupCrm=loup; return; }
+    if(!charge){ charge=true; const s=document.createElement('script'); s.src='loup.js?v=18'; s.onload=pose; s.onerror=()=>{ charge=false; }; document.head.appendChild(s); }
+  }
+  let dernier=0;
+  function nouveautes(){
+    if(Date.now()-dernier<2000) return; dernier=Date.now();
+    const g=gagne(); let v=null; try{ v=JSON.parse(localStorage.getItem(VU)||'null'); }catch(e){}
+    if(v&&v.d===doc.depuis){ if(g.s>v.s) loup.fete(); else if(g.c>v.c) loup.recompense(g.c-v.c); }
+    try{ localStorage.setItem(VU,JSON.stringify({c:g.c,s:g.s,d:doc.depuis})); }catch(e){}
+  }
+  WIDGET_CATALOG.loup={name:'Le loup',icon:'🐺',desc:'La mascotte de l’équipe : une tâche faite, une croquette',wide:true,render:()=>'<div class="loup-place"></div>'};
+  const _rh=renderHome; renderHome=function(){ _rh(); pose(); };
+  const _ext=applyExternalUpdate; applyExternalUpdate=function(k){ if(k===CLE){ const d=Storage.get(CLE,null); if(bon(d)){ doc=propre(d); if(loup) loup.recoit(api.lit()); } return; } return _ext(k); };
+  setInterval(()=>{ naissance(); pose(); },700);
 })();
 </script>
 </body>
