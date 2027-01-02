@@ -4014,6 +4014,7 @@ const Storage = {
     catch(e){return fallback;}
   },
   set(key, value){
+    if(key==='influ_team') sansSecret(value);
     try{localStorage.setItem(key, JSON.stringify(value));}
     catch(e){console.error('Storage.set failed',e);return false;}
     // ── Auto-save cloud : chaque action est automatiquement synchronisée ──
@@ -4032,6 +4033,15 @@ const Storage = {
 // ║ Listener temps réel pour recevoir les changements des autres.
 // ║ L'app fonctionne normalement même sans cloud configuré.
 // ╚══════════════════════════════════════════════════════════════
+// ── Aucun mot de passe dans la base (02/01/2027) ──
+// Les mots de passe vivent chez Firebase, et nulle part ailleurs. Ce filtre retire
+// empreintes et réponses secrètes héritées des anciennes versions, à l'écriture
+// comme à la lecture. Rend true s'il a retiré quelque chose.
+function sansSecret(liste){
+  let n=0;
+  if(Array.isArray(liste)) liste.forEach(m=>{ if(m&&typeof m==='object') Object.keys(m).forEach(k=>{ if(/pwd|pass|hash|secret|answer/i.test(k)){ delete m[k]; n++; } }); });
+  return n>0;
+}
 const SYNC_KEYS = ['influ_clients3','influ_prospects3','influ_tasks3','influ_todos',
   'influ_avis_clients','influ_avis_days','influ_contacts',
   'influ_client_services','influ_client_offers','influ_service_catalog','influ_service_extras','influ_team',
@@ -4258,12 +4268,28 @@ const Cloud = {
       let n=0;
       snap.forEach(doc=>{
         const d=doc.data();
+        if(doc.id==='influ_team' && d && sansSecret(d.value)) this._equipeANettoyer=true;
         if(d && 'value' in d){ try{localStorage.setItem(doc.id, JSON.stringify(d.value));n++;}catch(e){} }
       });
       // Pull réussi → on peut maintenant pousser sans risque d'écraser la prod
       this._pullConfirmed = true;
+      if(this._equipeANettoyer) this.nettoieEquipe();
       return n;
     });
+  },
+
+  // Retire du cloud les secrets laissés par une ancienne version. Transaction :
+  // on repart de la version du serveur, donc aucune modification d'un collègue n'est perdue.
+  nettoieEquipe(){
+    if(!this.db||!this._pullConfirmed||this._nettoyage) return;
+    this._nettoyage=true;
+    const ref=this.col().doc('influ_team');
+    this.db.runTransaction(t=>t.get(ref).then(doc=>{
+      const d=doc.exists?doc.data():null;
+      if(d&&sansSecret(d.value)) t.set(ref,Object.assign({},d,{value:d.value,updatedAt:Date.now()}));
+    })).then(()=>{ this._equipeANettoyer=false; })
+      .catch(e=>console.warn('Nettoyage équipe reporté',e&&e.code))
+      .then(()=>{ this._nettoyage=false; });
   },
 
   // Pousse tout le localStorage vers le cloud (1er setup)
@@ -4272,7 +4298,7 @@ const Cloud = {
     const batch=this.db.batch(); let n=0;
     SYNC_KEYS.forEach(key=>{
       const raw=localStorage.getItem(key);
-      if(raw!=null){ try{ batch.set(this.col().doc(key),{value:JSON.parse(raw),updatedAt:Date.now(),updatedBy:(typeof currentUser!=='undefined'?currentUser.id:'?')}); n++; }catch(e){} }
+      if(raw!=null){ try{ const v=JSON.parse(raw); if(key==='influ_team') sansSecret(v); batch.set(this.col().doc(key),{value:v,updatedAt:Date.now(),updatedBy:(typeof currentUser!=='undefined'?currentUser.id:'?')}); n++; }catch(e){} }
     });
     this._suppressUntil=Date.now()+5000;
     return batch.commit().then(()=>n);
@@ -4293,6 +4319,8 @@ const Cloud = {
       snap.docChanges().forEach(ch=>{
         const d=ch.doc.data();
         if(!d||!('value' in d)) return;
+        // Un appareil resté sur l'ancienne version a pu remettre une empreinte : on la retire
+        if(ch.doc.id==='influ_team' && sansSecret(d.value)) setTimeout(()=>this.nettoieEquipe(),1500);
         const mine=d.updatedBy===(typeof currentUser!=='undefined'?currentUser.id:'?');
         // Écho de notre propre push récent : ignorer entièrement
         if(mine && Date.now()<this._suppressUntil) return;
@@ -4528,6 +4556,7 @@ function importData(event){
   reader.onload=e=>{
     try{
       const data=JSON.parse(e.target.result);
+      if(data&&data.format===SV_FORMAT){ svRestaure(data); return; }
       if(!data.clients||!data.prospects){alert('Fichier invalide.');return;}
       const nbTasks=Array.isArray(data.tasks)?data.tasks.length:0;
       const nbTodos=Array.isArray(data.todos)?data.todos.length:0;
@@ -5783,43 +5812,29 @@ function saveTeam(){Storage.set('influ_team', teamMembers);}
 })();
 
 // ╔══════════════════════════════════════════════════════════════
-// ║ SÉCURITÉ — mots de passe (hashés, défaut "0000")
+// ║ SÉCURITÉ — mots de passe gérés par Firebase, jamais stockés ici
 // ╚══════════════════════════════════════════════════════════════
-// ── HASH MOT DE PASSE ──
-// Ancien hash (DJB2) gardé pour migration uniquement.
-// Tout nouveau mot de passe est hashé en SHA-256 via Web Crypto (préfixe "s:").
-function hashPwd(str){
-  let h=5381;
-  for(let i=0;i<(str||'').length;i++){h=((h<<5)+h)+str.charCodeAt(i);h=h&h;}
-  return 'h'+(h>>>0).toString(36);
+// Seul reste un secours pour ouvrir le CRM sans internet : une empreinte propre à
+// cet appareil (sel au hasard, 600 000 tours), pour la personne qui s'y est déjà
+// connectée. Elle n'est ni synchronisée, ni exportée, ni sauvegardée.
+const HL_KEY='influ_hors_ligne', HL_TOURS=600000;
+const _hex=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+async function _hlEmpreinte(mdp,sel,tours){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(mdp),'PBKDF2',false,['deriveBits']);
+  return _hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(sel),iterations:tours},k,256));
 }
-async function hashPwdSecure(str){
-  // SHA-256 + sel statique pour ralentir un bruteforce ciblé
-  const salt='influmedia-saas-v1::';
-  const buf=new TextEncoder().encode(salt+(str||''));
-  const h=await crypto.subtle.digest('SHA-256', buf);
-  return 's:'+Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');
+async function hlGarde(id,mdp){
+  try{
+    const sel=_hex(crypto.getRandomValues(new Uint8Array(16))), e=await _hlEmpreinte(mdp,sel,HL_TOURS);
+    const o=Storage.get(HL_KEY,{})||{}; o[id]={sel,tours:HL_TOURS,e}; Storage.set(HL_KEY,o);
+  }catch(x){ console.warn('Secours hors ligne non enregistré',x); }
 }
-// Vérifie un mot de passe contre le hash stocké (formats nouveau et ancien)
-// Si l'ancien hash matche, on migre automatiquement vers SHA-256.
-async function verifyPwd(member, entered){
-  const stored=member.pwd||'';
-  if(stored.startsWith('s:')){
-    return (await hashPwdSecure(entered))===stored;
-  }
-  // Format ancien (h…) ou défaut
-  if(hashPwd(entered)===stored){
-    // Migration silencieuse vers SHA-256 sur login réussi
-    member.pwd=await hashPwdSecure(entered);
-    try{ saveTeam(); }catch(e){}
-    return true;
-  }
-  return false;
+async function hlVerifie(id,mdp){
+  const o=(Storage.get(HL_KEY,{})||{})[id]; if(!o||!o.sel||!o.e) return false;
+  return (await _hlEmpreinte(mdp,o.sel,o.tours||HL_TOURS))===o.e;
 }
-const DEFAULT_PWD_HASH=hashPwd('0000');
-// Migration : chaque membre a un mot de passe (défaut 0000)
-teamMembers.forEach(m=>{if(!m.pwd) m.pwd=DEFAULT_PWD_HASH;});
-saveTeam();
+// Efface de ce navigateur ce que les anciennes versions y avaient laissé
+if(sansSecret(teamMembers)) saveTeam();
 
 let lockUserId=currentUser.id;       // profil affiché sur l'écran de connexion
 let pwdEditMemberId=null;            // membre dont on édite le mot de passe
@@ -5932,8 +5947,8 @@ function _refreshAllFromStorage(){
 
 // Secours hors-ligne : vérification locale, sans aucune écriture cloud
 function _offlineLogin(m, entered){
-  return verifyPwd(m, entered).then(ok=>{
-    if(!ok){ _attemptLoginFail('Pas de connexion internet, et le mot de passe enregistré sur cet appareil ne correspond pas'); return; }
+  return hlVerifie(m.id, entered).then(ok=>{
+    if(!ok){ _attemptLoginFail('Pas de connexion internet. Sans internet, le CRM s’ouvre seulement sur un appareil où tu t’es déjà connecté, avec le même mot de passe'); return; }
     Cloud.enabled=false; Cloud.status='error';
     try{ Cloud.updateIndicator(); }catch(e){}
     doUnlock(m);
@@ -5941,13 +5956,12 @@ function _offlineLogin(m, entered){
   });
 }
 
-// Connexion réussie : on aligne le hash local (secours hors-ligne) puis on ouvre
+// Connexion réussie : on garde le secours hors ligne de cet appareil, puis on ouvre
 function _finishLogin(memberId, entered){
   return startCloudAfterLogin()
-    .then(()=>hashPwdSecure(entered))
-    .then(h=>{
+    .then(()=>{
       const mm=teamMembers.find(x=>x.id===memberId);
-      if(mm && mm.pwd!==h){ mm.pwd=h; try{ saveTeam(); }catch(e){} }
+      if(mm) hlGarde(mm.id, entered);
       _lockBusy(false);
       if(mm) doUnlock(mm);
       else _attemptLoginFail("Compte inconnu dans l'équipe — préviens ton admin");
@@ -6085,7 +6099,7 @@ function attemptEmailLogin(){
       const m=teamMembers.find(x=>String(x.email||'').trim().toLowerCase()===email);
       if(!m){ _askWhichProfile(email); return; }
       lockUserId=m.id;
-      hashPwdSecure(entered).then(h=>{ if(m.pwd!==h){ m.pwd=h; try{ saveTeam(); }catch(e){} } });
+      hlGarde(m.id, entered);
       lockBackToLogin();
       doUnlock(m);
     });
@@ -7763,7 +7777,7 @@ function renderSettings(){
             <div class="user-avatar" style="background:${m.color}">${m.avatar?`<img src="${m.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:m.initials}</div>
             <div>
               <input value="${escapeHtml(m.name)}" onblur="updateTeamName('${m.id}',this.value)" style="background:var(--dark);border:1px solid var(--border);border-radius:6px;color:var(--cream);padding:5px 10px;font-size:12px;width:180px">
-              <div class="settings-sub">${roleSub(m.role)}${m.pwd===DEFAULT_PWD_HASH?' · 🔓 mdp par défaut':' · 🔑 mdp défini'}</div>
+              <div class="settings-sub">${roleSub(m.role)}${hasRealEmail(m)?' · '+escapeHtml(authEmailFor(m)):' · adresse mail à renseigner'}</div>
             </div>
           </div>
           <div style="display:flex;gap:6px;align-items:center">
@@ -7924,9 +7938,9 @@ function addTeamMember(){
   if(!name) return;
   const colors=['#9b59b6','#e67e22','#27ae60','#3498db','#e74c3c','#f39c12','#1abc9c'];
   const initials=name.split(' ').filter(x=>x).slice(0,2).map(x=>x[0].toUpperCase()).join('');
-  teamMembers.push({id:'m_'+Date.now(),name,role:'team',initials,color:colors[teamMembers.length%colors.length],pwd:DEFAULT_PWD_HASH});
+  teamMembers.push({id:'m_'+Date.now(),name,role:'team',initials,color:colors[teamMembers.length%colors.length]});
   saveTeam();renderSettings();
-  toast('Membre ajouté ✓ (mdp par défaut : 0000)');
+  toast('Membre ajouté ✓ Renseigne son adresse avec 🔑. Son compte de connexion se crée dans Firebase.');
 }
 
 function removeTeamMember(id){
@@ -7957,7 +7971,7 @@ function cloudSettingsHtml(){
       <div style="display:flex;gap:6px">
         ${isAdmin()?'<button class="btn-mini" onclick="forceCloudPush()" title="ADMIN — Écraser le cloud avec mes données locales (utile une fois après migration)">↑ Tout renvoyer</button>':''}
       </div>
-    </div>`;
+    </div>${isAdmin()?svReglages():''}`;
 }
 
 // ── CLOUD : toast de rechargement quand un autre appareil modifie les données ──
@@ -11358,12 +11372,7 @@ function openRgpd(){
   const myChatsCount = (typeof chatMessages!=='undefined') ? (function(){
     let c=0; Object.values(chatMessages||{}).forEach(arr=>{(arr||[]).forEach(m=>{if(m.author===currentUser.id) c++;});}); return c;
   })() : 0;
-  const isPwdStrong = (me.pwd||'').startsWith('s:');
-  const isPwdDefault = me.pwd===DEFAULT_PWD_HASH;
-  let pwdStatus;
-  if(isPwdDefault) pwdStatus='<span style="color:var(--coral);font-weight:700">⚠ Mot de passe par défaut (0000)</span> — à changer immédiatement';
-  else if(isPwdStrong) pwdStatus='<span style="color:var(--green);font-weight:700">✓ Chiffré SHA-256</span> (sécurité forte)';
-  else pwdStatus='<span style="color:var(--orange);font-weight:700">⚠ Hash ancien</span> — sera mis à jour à ta prochaine connexion';
+  const pwdStatus='<span style="color:var(--green);font-weight:700">✓ Mot de passe géré par Firebase (Google)</span>, jamais stocké dans le CRM';
 
   document.getElementById('rgpdBody').innerHTML = `
     <div style="font-size:13px;line-height:1.6;color:var(--cream)">
@@ -11405,8 +11414,7 @@ function exportMyData(){
     rgpdRequest: 'Portabilité des données (RGPD art. 20)',
     profile: {
       id: me.id, name: me.name, role: me.role, initials: me.initials, color: me.color,
-      hasAvatar: !!me.avatar,
-      pwdAlgo: (me.pwd||'').startsWith('s:') ? 'SHA-256' : 'legacy DJB2'
+      hasAvatar: !!me.avatar
     },
     leads: leads.filter(l=>l.owner===uid),
     todos: todos.filter(t=>t.owner===uid || t.assignee===uid),
@@ -11481,14 +11489,11 @@ function savePwd(){
   // Si ça échoue, on ne touche à rien en local (pas de divergence possible).
   Auth.changeOwnPassword(np).then(r=>{
     if(!r.ok){ alert("Mot de passe inchangé : "+r.message); return; }
-    hashPwdSecure(np).then(h=>{
-      m.pwd=h;
-      if(emailChanged) m.email=em;
-      saveTeam();
-      closeModal('pwdOverlay');
-      renderSettings();
-      toast('🔑 Mot de passe mis à jour ✓');
-    });
+    hlGarde(m.id, np);
+    if(emailChanged){ m.email=em; saveTeam(); }
+    closeModal('pwdOverlay');
+    renderSettings();
+    toast('🔑 Mot de passe mis à jour ✓');
   });
 }
 
@@ -11978,6 +11983,95 @@ renderMobile(true);
     });
   }).catch(e=>console.error('Rester connecté', e));
 })();
+// ╔══════════════════════════════════════════════════════════════
+// ║ SAUVEGARDE AUTOMATIQUE (02/01/2027)
+// ║ Une fois par jour, le premier CRM ouvert envoie une copie complète de la base
+// ║ au service Cloudflare. Personne ne peut y effacer ni remplacer une copie,
+// ║ et seul le compte de l'agence peut les lire.
+// ╚══════════════════════════════════════════════════════════════
+const SV_FORMAT='influmedia-sauvegarde', SV_KEY='influ_sauvegarde_jour';
+let svListe=null, svErreur='', svEnCours=false;
+const svJour=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
+const svPret=()=>{ const l=document.getElementById('lockScreen'); return Cloud.enabled&&Cloud._pullConfirmed&&Cloud.db&&navigator.onLine!==false&&l&&l.classList.contains('hidden')&&typeof cloCfg!=='undefined'&&!!cloCfg.api; };
+async function svAppel(chemin,corps,type){
+  const u=firebase.auth().currentUser; if(!u) throw new Error('Reconnecte-toi au CRM');
+  const r=await fetch(cloCfg.api.replace(/\/+$/,'')+chemin,{method:'POST',headers:{'content-type':type||'application/json',authorization:'Bearer '+await u.getIdToken()},body:corps||'{}'});
+  if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.erreur||'Le service de sauvegarde ne répond pas'); }
+  return r;
+}
+// Copie lue sur le serveur, pas dans la mémoire de l'appareil
+async function svCopie(){
+  const snap=await Cloud.col().get({source:'server'}), docs={}; let elements=0;
+  snap.forEach(d=>{ const x=d.data(); if(!x||!('value' in x)) return; if(d.id==='influ_team') sansSecret(x.value); docs[d.id]=x.value; elements+=Array.isArray(x.value)?x.value.length:1; });
+  return {format:SV_FORMAT,version:1,le:new Date().toISOString(),par:Auth.currentEmail(),rubriques:Object.keys(docs).length,elements,docs};
+}
+async function svEnvoie(){
+  if(svEnCours||!svPret()||typeof CompressionStream!=='function') return;
+  let fait=''; try{ fait=localStorage.getItem(SV_KEY)||''; }catch(e){}
+  if(fait===svJour()) return;
+  svEnCours=true;
+  try{
+    const etat=await (await svAppel('/sauvegarde/etat')).json();
+    if(!etat.faite){
+      const c=await svCopie(); if(!c.rubriques) throw new Error('Copie vide');
+      const gz=await new Response(new Blob([JSON.stringify(c)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+      await svAppel('/sauvegarde?r='+c.rubriques+'&e='+c.elements,gz,'application/octet-stream');
+    }
+    localStorage.setItem(SV_KEY,svJour()); svListe=null;
+  }catch(e){ console.warn('Sauvegarde du jour : nouvel essai plus tard',e&&e.message); }
+  svEnCours=false;
+}
+setTimeout(svEnvoie,40000); setInterval(svEnvoie,10*60000);
+
+// ── Réglages, côté admin ──
+const svDate=c=>{ const m=/^sm?:(\d{4})-(\d\d)-?(\d\d)?$/.exec(c)||[]; return m[3]?m[3]+'/'+m[2]+'/'+m[1]:'mois '+m[2]+'/'+m[1]; };
+function svReglages(){
+  let c;
+  if(!cloCfg.api) c='Le service n’est pas branché.';
+  else if(svErreur) c=escapeHtml(svErreur);
+  else if(!svListe){ c='Lecture…'; setTimeout(svLis,0); }
+  else if(!svListe.length) c='La première copie part dans la minute qui suit la connexion.';
+  else {
+    const j=svListe.find(x=>x.cle.startsWith('s:'))||svListe[0], age=Math.round((Date.parse(svJour())-Date.parse(j.cle.slice(2)))/864e5);
+    c=(age>3?'<b style="color:var(--coral)">⚠️ Dernière copie il y a '+age+' jours</b>':'<b style="color:var(--green)">✓ Dernière copie : '+svDate(j.cle)+'</b>')+' · '+(+j.elements||0)+' éléments<br>Une copie par jour, gardée 90 jours. Une par mois, gardée 13 mois.<br>Pour restaurer : télécharge une copie, puis choisis ce fichier avec « Restaurer ».';
+  }
+  const L=svListe&&svListe.length?`<div style="display:flex;gap:6px;flex-wrap:wrap"><select id="svChoix" aria-label="Copie à télécharger" style="background:var(--dark);border:1px solid var(--border);border-radius:6px;color:var(--cream);padding:5px 8px;font-size:12px">${svListe.map(x=>`<option value="${escapeHtml(x.cle)}">${svDate(x.cle)} · ${+x.elements||0} éléments</option>`).join('')}</select><button class="btn-mini" onclick="svTelecharge()">⬇︎ Télécharger</button><button class="btn-mini" onclick="document.getElementById('importFile').click()">↩︎ Restaurer</button></div>`:'';
+  return `<div class="settings-row" id="svLigne"><div><div class="settings-label">🛟 Sauvegarde automatique</div><div class="settings-sub">${c}</div></div>${L}</div>`;
+}
+function svRedessine(){ const x=document.getElementById('svLigne'); if(x) x.outerHTML=svReglages(); }
+let svLit=false;
+async function svLis(){
+  if(svLit) return; svLit=true;
+  try{ svListe=(await (await svAppel('/sauvegarde/liste')).json()).copies||[]; svErreur=''; }
+  catch(e){ svErreur=e.message||'Liste indisponible'; setTimeout(()=>{ svErreur=''; },60000); }
+  svLit=false; svRedessine();
+}
+function svFichier(texte,nom){ const u=URL.createObjectURL(new Blob([texte],{type:'application/json'})), a=document.createElement('a'); a.href=u; a.download=nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
+async function svTelecharge(){
+  const c=(document.getElementById('svChoix')||{}).value; if(!c) return;
+  try{
+    const r=await svAppel('/sauvegarde/lire',JSON.stringify({cle:c}));
+    const t=await new Response(new Blob([await r.arrayBuffer()]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    if(JSON.parse(t).format!==SV_FORMAT) throw new Error('Copie illisible');
+    svFichier(t,'sauvegarde-crm-'+c.replace(/^sm?:/,'')+'.json'); toast('⬇︎ Copie téléchargée');
+  }catch(e){ toast('⚠️ '+(e.message||'Téléchargement impossible')); }
+}
+// Restaurer : l'état actuel est téléchargé d'abord, puis chaque rubrique est remise une par une
+async function svRestaure(copie){
+  if(!isAdmin()){ toast('⛔ Action admin uniquement'); return; }
+  if(!svPret()){ alert('Connecte-toi et attends « Synchronisé » avant de restaurer.'); return; }
+  const cles=Object.keys(copie.docs||{}).filter(k=>SYNC_KEYS.indexOf(k)>=0&&k!=='influ_presence');
+  if(!cles.length){ alert('Cette copie est vide.'); return; }
+  const n=k=>Array.isArray(copie.docs[k])?copie.docs[k].length:0;
+  if(!confirm('Restaurer la copie du '+new Date(copie.le).toLocaleString('fr-FR')+' ?\n\n'+n('influ_clients3')+' clients, '+n('influ_leads')+' leads, '+'tâches : '+n('influ_todos')+'.\n\nToute l’équipe repassera à cette version. Ce qui a été saisi depuis sera remplacé. L’état actuel est téléchargé avant, pour pouvoir revenir en arrière.')) return;
+  try{
+    const avant=await svCopie(); svFichier(JSON.stringify(avant),'avant-restauration-'+svJour()+'.json');
+    toast('Restauration en cours…');
+    for(const k of cles){ const v=copie.docs[k]; if(k==='influ_team') sansSecret(v); await Cloud.col().doc(k).set({value:v,updatedAt:Date.now(),updatedBy:'restauration'}); }
+    alert('Copie restaurée : '+cles.length+' rubriques. Le CRM va se recharger.'); location.reload();
+  }catch(e){ console.error('Restauration',e); alert('La restauration s’est arrêtée : '+(e.message||'erreur')+'\n\nRelance-la avec le même fichier.'); }
+}
+
 // ── LOCK SCREEN : page de connexion avant d'accéder au CRM ──
 renderLockScreen();
 setTimeout(()=>{const lp=document.getElementById('lockPwd');if(lp)lp.focus();},150);
@@ -12108,10 +12202,8 @@ setTimeout(()=>{const lp=document.getElementById('lockPwd');if(lp)lp.focus();},1
           return;
         }
         lockUserId = m.id;
-        return hashPwdSecure(entered).then(function(h){
-          if (m.pwd !== h){ m.pwd = h; try { saveTeam(); } catch (e) {} }
-          _lockBusy(false); doUnlock(m);
-        });
+        hlGarde(m.id, entered);
+        _lockBusy(false); doUnlock(m);
       });
     }).catch(function(err){ _lockBusy(false); console.error('emailLogin', err); _attemptLoginFail('Connexion impossible'); });
   }
